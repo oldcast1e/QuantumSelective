@@ -1,0 +1,13 @@
+[sb_cf] seeds 20  C1: fixed-sequence 20 / Bonferroni 20 -> fixed-sequence >= Bonferroni: True
+   C2 B=  64: n=18  mean -0.0204  95% t interval [-0.1300, +0.0892]  lower end above 0: False
+   C2 B= 128: n=19  mean +0.0438  95% t interval [+0.0277, +0.0600]  lower end above 0: True
+   C2 B= 256: n=20  mean +0.0563  95% t interval [+0.0440, +0.0687]  lower end above 0: True   <-- rule budget
+   C2 B= 512: n=20  mean +0.0510  95% t interval [+0.0410, +0.0611]  lower end above 0: True
+   C2 B=1024: n=20  mean +0.0496  95% t interval [+0.0397, +0.0596]  lower end above 0: True
+   C3 B=  64: test risk above alpha  fixed-sequence 1/18  Bonferroni 1/20   (A1 held=False: 1, 1)
+   C3 B= 128: test risk above alpha  fixed-sequence 2/19  Bonferroni 1/20   (A1 held=False: 2, 1)
+   C3 B= 256: test risk above alpha  fixed-sequence 2/20  Bonferroni 1/20   (A1 held=False: 2, 1)
+   C3 B= 512: test risk above alpha  fixed-sequence 2/20  Bonferroni 0/20   (A1 held=False: 2, 0)
+   C3 B=1024: test risk above alpha  fixed-sequence 3/20  Bonferroni 0/20   (A1 held=False: 3, 0)
+   rule at B=256: C1 True, C2 lower end above 0 True -> True
+wrote results\cc_s3_confirm_summary_sb_cf.json

@@ -1,0 +1,3815 @@
+{
+ "config": {
+  "tag": "sb_ts",
+  "plan": "docs/03_protocols/06_audit_response_plan_v11.md section 3.3 (S10)",
+  "role": "main seeds, descriptive values",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "families": {
+   "VQ": "validation-quantile ladder (stages 128..1024, widths from dev, R=20)",
+   "CP4": "(ga) CP ladder on the same four stages, per-stage level delta_shot/4",
+   "CPM": "(na) manuscript CP ladder, stages 64..1024, per-stage level delta_shot/5"
+  },
+  "lambda_grid": [
+   0.02,
+   0.0544,
+   0.0889,
+   0.1233,
+   0.1578,
+   0.1922,
+   0.2267,
+   0.2611,
+   0.2956,
+   0.33,
+   0.3644,
+   0.3989,
+   0.4333,
+   0.4678,
+   0.5022,
+   0.5367,
+   0.5711,
+   0.6056,
+   0.64,
+   0.6744,
+   0.7089,
+   0.7433,
+   0.7778,
+   0.8122,
+   0.8467,
+   0.8811,
+   0.9156,
+   0.95
+  ],
+  "slot_grid": [
+   0.01,
+   0.05,
+   0.1
+  ],
+  "beta_of_slot": {
+   "0.1": 0.9,
+   "0.05": 0.95,
+   "0.01": 0.99
+  },
+  "L_family": 84,
+  "delta": 0.1,
+  "alpha_scale": 0.8,
+  "vq_stages": [
+   128,
+   256,
+   512,
+   1024
+  ],
+  "cp4_stages": [
+   128,
+   256,
+   512,
+   1024
+  ],
+  "R": 20,
+  "streams": {
+   "cal": "E2.ladder_sim(p_cal, default_rng(1000+seed)), shared by VQ, CP4, CPM",
+   "test": "E2.ladder_sim(p_test, default_rng(2000+seed)), shared by VQ, CP4, CPM",
+   "widths": "default_rng(4000+seed): increments 128, 128, 256 as asvqc_validation_errors, then 512 from the same generator"
+  },
+  "tie_rule": "largest calibration acceptance; ties to the first configuration in E2.certify's loop order (slot 0.01 / beta 0.99 first, then lambda ascending)",
+  "faithfulness": {
+   "i": "accepted test inputs with |2 p_1 - 1| <= deployed lambda",
+   "ii": "accepted test inputs whose label differs from 1{p_1 >= 1/2}",
+   "iii": "(i) or (ii)",
+   "seed_mean": "mean over certified seeds with at least one acceptance",
+   "pooled": "sum of counts over certified seeds / sum of acceptances"
+  },
+  "paired": "VQ - CP4 on seeds where both are certified; all-seed coverage difference with an uncertified family's coverage set to 0",
+  "dominance": "E2.dominated on (test coverage, mean test shots), seeds where both certified",
+  "caveats": [
+   "the validation-quantile ladder has no guarantee of Theorem 1",
+   "beta is a per-stage quantile level over dev inputs and replicates, without a union bound over stages; its nominal level is not the per-input all-stage level 1 - delta_shot of the CP ladders (the beta / delta_shot pairing is a label)",
+   "widths are estimated from exact dev probabilities, which a device does not give",
+   "per-family comparison grids, not part of the deployment certification"
+  ]
+ },
+ "provenance": {
+  "script_and_modules_sha256": {
+   "cc_s10_vq_ladder.py": "4ac00dd79742c66823cfef80b62399e2f5660e62fb47268460404e20377fb2df",
+   "cc_s6_early_deferral.py": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+   "cc_e2_heterogeneity.py": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+   "cc_risk_control.py": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+   "cc_a2_real_task_gain.py": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+   "cc_a4_baselines.py": "85dd2f23d3945ac56259ebf6006e58e2a5b154ed0e2053dd013c534a977c5e4f",
+   "cc_e1_joint_grid.py": "8f3ac2344b3f0d72d99e1f50faeae50125bad23446bdaa017bc9be517696d435",
+   "cc_a1_fixed_sequence.py": "98614a513f85d544853ec1aa417f3e65951e2c72bd90020643407a936ff36a82",
+   "cc_a3_readout_noise.py": "adbccfa909bd78b52429f468d3742422b96cad2c2c922e5930f403a162c5b25c"
+  },
+  "dumps_sha256": {
+   "cc_sb_ts_seed0.npz": "c390a7ea01ddd8b70a6c360b4f446e80c04bcc5ef94ea122248d64a32cba50f2",
+   "cc_sb_ts_seed1.npz": "d4fa96ffb5716db16213d2bc14774bf287e7eee10cb20c5127c5068af60da3da",
+   "cc_sb_ts_seed2.npz": "e895d6ddea3991f9d1cff5d01bdc9c34fe0fcb15c4b6678de4bc3cc89b6fa1e5",
+   "cc_sb_ts_seed3.npz": "f6c8abd904e7cb80a59d8b2baa0dfe673d5f7aa730bd90b394b6c64836885ddd",
+   "cc_sb_ts_seed4.npz": "bab234edb946c9ae23e2e8172f7a38db803f0f45eec7c618885909bfa9148610",
+   "cc_sb_ts_seed5.npz": "ea7d274f9e3ac66e34a37d045762b72db5ad16b2fc4322d2d611523ca06644bc",
+   "cc_sb_ts_seed6.npz": "c9765ab956e476dc1dec91d596e769f33aa0d1bd6c4bcb4f99a1f438fa6939a1",
+   "cc_sb_ts_seed7.npz": "dd9dfe7ebb3b72a0ce8e4865631a5fc641b88c67a3fa229b5ca4fd9ae205cb08",
+   "cc_sb_ts_seed8.npz": "0133e37eb2e89966834d95910d0eac689abaa23b7511055af5a3d2f8e3d6ef76",
+   "cc_sb_ts_seed9.npz": "15ac5f4c878ce19bec3f28aa3dcb98cd885d06e0f694b6e2c6e8fd411076ce7d",
+   "cc_sb_ts_seed10.npz": "93949858d09205b5892c7340d579d9663f07d108315c44fd2465b34b372806cd",
+   "cc_sb_ts_seed11.npz": "49df024a8c26950809d01ae3452d6b3ffe4cdfffd68fb7db4be3938f974c0f39",
+   "cc_sb_ts_seed12.npz": "e0a88e4d578c53a2290f252c1e4aca25db0c7ab16ce4ae36ecb6b014be152c51",
+   "cc_sb_ts_seed13.npz": "adf35824c36f0e3aef09e47492bf048846ca1b5cf138644aab5f0d1937aafd42",
+   "cc_sb_ts_seed14.npz": "35d9867bfb168dca39e4c0557fa394a9bdd10d8fa488633286d2bddbd0f1ed1e",
+   "cc_sb_ts_seed15.npz": "9ac13964c6bfecbdcfa02b4194e67ad3c36db87257df01aeaee1a6a99f95c7f1",
+   "cc_sb_ts_seed16.npz": "260bbca03c95c7b3eb2241b2ee426281dcde0c7636f650750d855814b5ed798d",
+   "cc_sb_ts_seed17.npz": "e0921343212cf8c64d9fd32156a57853ae24cfd941495f8bc3646ab96b776a3b",
+   "cc_sb_ts_seed18.npz": "384e780a6589cd8c97a019c7720c321733cccce51770d0bcc38efcc4ed0f970a",
+   "cc_sb_ts_seed19.npz": "a713c9cec18d46740a790672e12f45348953caf7033002ea022172194d9fcece"
+  },
+  "stored_comparison_file": {
+   "cc_a2_real_task_gain_sb_ts.json": "32412811389145ed7f17fb1413fa6e0191e51813964c11dc5678fd3215252025"
+  },
+  "python": "3.12.13",
+  "numpy": "2.5.2",
+  "scipy": "1.18.0",
+  "omp_num_threads": "1"
+ },
+ "checks": {
+  "CPM_equals_analyze_seed_ladder_in_process": "exact, every seed (run aborts otherwise)",
+  "CPM_vs_stored": {
+   "file": "cc_a2_real_task_gain_sb_ts.json",
+   "kind": "per_seed[].ladder",
+   "max_abs_diff": 0.0,
+   "tolerance": 1e-12
+  },
+  "widths_128_256_512_equal_asvqc_margins": "exact, every seed (run aborts otherwise)"
+ },
+ "summary": {
+  "n_seeds": 20,
+  "families": {
+   "VQ": {
+    "n_certified": 20,
+    "n_seeds": 20,
+    "test_cov_certified": {
+     "mean": 0.78555,
+     "sd": 0.10530880654932001,
+     "ci95_t": [
+      0.7362639614120299,
+      0.8348360385879701
+     ],
+     "df": 19,
+     "median": 0.785,
+     "min": 0.452,
+     "max": 0.962,
+     "n": 20
+    },
+    "test_shots_certified": {
+     "mean": 226.34879999999998,
+     "sd": 41.64832742657955,
+     "ci95_t": [
+      206.85678276106688,
+      245.84081723893308
+     ],
+     "df": 19,
+     "median": 217.152,
+     "min": 176.768,
+     "max": 352.512,
+     "n": 20
+    },
+    "test_risk_certified": {
+     "mean": 0.0838495344650039,
+     "sd": 0.021343632532597776,
+     "ci95_t": [
+      0.07386040695441526,
+      0.09383866197559254
+     ],
+     "df": 19,
+     "median": 0.08089058409316602,
+     "min": 0.04691689008042895,
+     "max": 0.12008978675645342,
+     "n": 20
+    },
+    "deployments_risk_over_alpha": 2,
+    "seeds_risk_over_alpha": [
+     15,
+     18
+    ],
+    "frac_stopped_before_last_stage": {
+     "mean": 0.9167,
+     "sd": 0.03928452219654103,
+     "ci95_t": [
+      0.8983142776626957,
+      0.9350857223373042
+     ],
+     "df": 19,
+     "median": 0.9265000000000001,
+     "min": 0.801,
+     "max": 0.965,
+     "n": 20
+    },
+    "test_cov_all_seeds_uncertified_as_0": {
+     "mean": 0.78555,
+     "sd": 0.10530880654932001,
+     "ci95_t": [
+      0.7362639614120299,
+      0.8348360385879701
+     ],
+     "df": 19,
+     "median": 0.785,
+     "min": 0.452,
+     "max": 0.962,
+     "n": 20
+    },
+    "deployed_slot_counts": {
+     "0.05": 8,
+     "0.01": 8,
+     "0.1": 4
+    },
+    "faithfulness_seed_mean": {
+     "i": {
+      "mean": 0.002864063275293529,
+      "sd": 0.0025468710220258417,
+      "ci95_t": [
+       0.0016720909456920106,
+       0.004056035604895047
+      ],
+      "df": 19,
+      "median": 0.0027581160645569766,
+      "min": 0.0,
+      "max": 0.007122507122507123,
+      "n": 20
+     },
+     "ii": {
+      "mean": 5.197505197505198e-05,
+      "sd": 0.00023243949870060184,
+      "ci95_t": [
+       -5.680998203785387e-05,
+       0.00016076008598795783
+      ],
+      "df": 19,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0010395010395010396,
+      "n": 20
+     },
+     "iii": {
+      "mean": 0.002864063275293529,
+      "sd": 0.0025468710220258417,
+      "ci95_t": [
+       0.0016720909456920106,
+       0.004056035604895047
+      ],
+      "df": 19,
+      "median": 0.0027581160645569766,
+      "min": 0.0,
+      "max": 0.007122507122507123,
+      "n": 20
+     }
+    },
+    "faithfulness_pooled": {
+     "n_accepted": 15711,
+     "rate_i": 0.002927884921392655,
+     "rate_ii": 6.364967220418815e-05,
+     "rate_iii": 0.002927884921392655
+    }
+   },
+   "CP4": {
+    "n_certified": 20,
+    "n_seeds": 20,
+    "test_cov_certified": {
+     "mean": 0.78465,
+     "sd": 0.10513914339428589,
+     "ci95_t": [
+      0.7354433662128245,
+      0.8338566337871754
+     ],
+     "df": 19,
+     "median": 0.788,
+     "min": 0.446,
+     "max": 0.959,
+     "n": 20
+    },
+    "test_shots_certified": {
+     "mean": 285.6,
+     "sd": 42.827528618622715,
+     "ci95_t": [
+      265.5560996151232,
+      305.6439003848769
+     ],
+     "df": 19,
+     "median": 273.024,
+     "min": 207.872,
+     "max": 377.344,
+     "n": 20
+    },
+    "test_risk_certified": {
+     "mean": 0.08363416943010933,
+     "sd": 0.020732566570597966,
+     "ci95_t": [
+      0.07393102959300946,
+      0.0933373092672092
+     ],
+     "df": 19,
+     "median": 0.08116222760290556,
+     "min": 0.04755434782608696,
+     "max": 0.1185682326621924,
+     "n": 20
+    },
+    "deployments_risk_over_alpha": 2,
+    "seeds_risk_over_alpha": [
+     15,
+     18
+    ],
+    "frac_stopped_before_last_stage": {
+     "mean": 0.8622,
+     "sd": 0.03899743581314035,
+     "ci95_t": [
+      0.8439486382260142,
+      0.8804513617739858
+     ],
+     "df": 19,
+     "median": 0.8714999999999999,
+     "min": 0.782,
+     "max": 0.934,
+     "n": 20
+    },
+    "test_cov_all_seeds_uncertified_as_0": {
+     "mean": 0.78465,
+     "sd": 0.10513914339428589,
+     "ci95_t": [
+      0.7354433662128245,
+      0.8338566337871754
+     ],
+     "df": 19,
+     "median": 0.788,
+     "min": 0.446,
+     "max": 0.959,
+     "n": 20
+    },
+    "deployed_slot_counts": {
+     "0.01": 11,
+     "0.1": 5,
+     "0.05": 4
+    },
+    "faithfulness_seed_mean": {
+     "i": {
+      "mean": 0.00018359071600806254,
+      "sd": 0.000452129856315769,
+      "ci95_t": [
+       -2.8012570320285656e-05,
+       0.00039519400233641077
+      ],
+      "df": 19,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0014005602240896359,
+      "n": 20
+     },
+     "ii": {
+      "mean": 5.213764337851929e-05,
+      "sd": 0.00023316662956202188,
+      "ci95_t": [
+       -5.6987698352883675e-05,
+       0.00016126298510992225
+      ],
+      "df": 19,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0010427528675703858,
+      "n": 20
+     },
+     "iii": {
+      "mean": 0.00018359071600806254,
+      "sd": 0.000452129856315769,
+      "ci95_t": [
+       -2.8012570320285656e-05,
+       0.00039519400233641077
+      ],
+      "df": 19,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0014005602240896359,
+      "n": 20
+     }
+    },
+    "faithfulness_pooled": {
+     "n_accepted": 15693,
+     "rate_i": 0.00019116803670426305,
+     "rate_ii": 6.372267890142101e-05,
+     "rate_iii": 0.00019116803670426305
+    }
+   },
+   "CPM": {
+    "n_certified": 20,
+    "n_seeds": 20,
+    "test_cov_certified": {
+     "mean": 0.7852500000000001,
+     "sd": 0.10511791624546918,
+     "ci95_t": [
+      0.736053300824278,
+      0.8344466991757222
+     ],
+     "df": 19,
+     "median": 0.788,
+     "min": 0.443,
+     "max": 0.959,
+     "n": 20
+    },
+    "test_shots_certified": {
+     "mean": 246.4,
+     "sd": 47.98369856524193,
+     "ci95_t": [
+      223.94293779815595,
+      268.85706220184403
+     ],
+     "df": 19,
+     "median": 240.928,
+     "min": 159.68,
+     "max": 365.632,
+     "n": 20
+    },
+    "test_risk_certified": {
+     "mean": 0.08368969119511503,
+     "sd": 0.020490869468312942,
+     "ci95_t": [
+      0.0740996690838745,
+      0.09327971330635557
+     ],
+     "df": 19,
+     "median": 0.08151640873206893,
+     "min": 0.04825737265415549,
+     "max": 0.11851015801354402,
+     "n": 20
+    },
+    "deployments_risk_over_alpha": 2,
+    "seeds_risk_over_alpha": [
+     15,
+     18
+    ],
+    "frac_stopped_before_last_stage": {
+     "mean": 0.8622,
+     "sd": 0.03667438515252561,
+     "ci95_t": [
+      0.8450358594020252,
+      0.8793641405979747
+     ],
+     "df": 19,
+     "median": 0.8665,
+     "min": 0.778,
+     "max": 0.933,
+     "n": 20
+    },
+    "test_cov_all_seeds_uncertified_as_0": {
+     "mean": 0.7852500000000001,
+     "sd": 0.10511791624546918,
+     "ci95_t": [
+      0.736053300824278,
+      0.8344466991757222
+     ],
+     "df": 19,
+     "median": 0.788,
+     "min": 0.443,
+     "max": 0.959,
+     "n": 20
+    },
+    "deployed_slot_counts": {
+     "0.05": 4,
+     "0.1": 6,
+     "0.01": 10
+    },
+    "faithfulness_seed_mean": {
+     "i": {
+      "mean": 0.00018363687228356446,
+      "sd": 0.0004523223242568638,
+      "ci95_t": [
+       -2.805649181399005e-05,
+       0.00039533023638111894
+      ],
+      "df": 19,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0014044943820224719,
+      "n": 20
+     },
+     "ii": {
+      "mean": 5.213764337851929e-05,
+      "sd": 0.00023316662956202188,
+      "ci95_t": [
+       -5.6987698352883675e-05,
+       0.00016126298510992225
+      ],
+      "df": 19,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0010427528675703858,
+      "n": 20
+     },
+     "iii": {
+      "mean": 0.00018363687228356446,
+      "sd": 0.0004523223242568638,
+      "ci95_t": [
+       -2.805649181399005e-05,
+       0.00039533023638111894
+      ],
+      "df": 19,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0014044943820224719,
+      "n": 20
+     }
+    },
+    "faithfulness_pooled": {
+     "n_accepted": 15705,
+     "rate_i": 0.00019102196752626553,
+     "rate_ii": 6.367398917542184e-05,
+     "rate_iii": 0.00019102196752626553
+    }
+   }
+  },
+  "paired_VQ_minus_CP4": {
+   "n_seeds_both_certified": 20,
+   "cov_diff": {
+    "mean": 0.0009000000000000008,
+    "sd": 0.006422821154208441,
+    "ci95_t": [
+     -0.002105972830028166,
+     0.0039059728300281675
+    ],
+    "df": 19,
+    "median": 0.0005000000000000004,
+    "min": -0.01200000000000001,
+    "max": 0.01200000000000001,
+    "n": 20
+   },
+   "shots_diff": {
+    "mean": -59.2512,
+    "sd": 34.49556316489352,
+    "ci95_t": [
+     -75.39562051873848,
+     -43.10677948126151
+    ],
+    "df": 19,
+    "median": -54.65599999999999,
+    "min": -123.00800000000001,
+    "max": -2.687999999999988,
+    "n": 20
+   },
+   "dominance_counts_both_certified": {
+    "VQ_dominates": 12,
+    "CP4_dominates": 0,
+    "neither": 8
+   },
+   "dominance_seeds": {
+    "VQ_dominates": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     8,
+     10,
+     11,
+     15,
+     16,
+     17,
+     18
+    ],
+    "CP4_dominates": [],
+    "neither": [
+     4,
+     6,
+     7,
+     9,
+     12,
+     13,
+     14,
+     19
+    ]
+   },
+   "seeds_not_both_certified": {
+    "VQ_only_certified": [],
+    "CP4_only_certified": [],
+    "neither_certified": []
+   },
+   "cov_diff_all_seeds_uncertified_as_0": {
+    "mean": 0.0009000000000000008,
+    "sd": 0.006422821154208441,
+    "ci95_t": [
+     -0.002105972830028166,
+     0.0039059728300281675
+    ],
+    "df": 19,
+    "median": 0.0005000000000000004,
+    "min": -0.01200000000000001,
+    "max": 0.01200000000000001,
+    "n": 20
+   }
+  },
+  "wording_rule": {
+   "branch": "trade_off (only one interval excludes 0)",
+   "cov_diff_mean": 0.0009000000000000008,
+   "cov_diff_ci95_t": [
+    -0.002105972830028166,
+    0.0039059728300281675
+   ],
+   "shots_diff_mean": -59.2512,
+   "shots_diff_ci95_t": [
+    -75.39562051873848,
+    -43.10677948126151
+   ],
+   "n_seeds_both_certified": 20,
+   "dominance_counts": {
+    "VQ_dominates": 12,
+    "CP4_dominates": 0,
+    "neither": 8
+   },
+   "faithfulness_iii_seed_mean": {
+    "VQ": 0.002864063275293529,
+    "CP4": 0.00018359071600806254
+   },
+   "faithfulness_iii_pooled": {
+    "VQ": 0.002927884921392655,
+    "CP4": 0.00019116803670426305
+   },
+   "rule": "VQ_better only if the coverage-difference interval is above 0 and the shot-difference interval below 0; CP_better only for the reverse; if only one interval excludes 0 or the directions are mixed: coverage and shots trade off, with the dominance seed counts (plan 3.3)."
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 0,
+   "alpha": 0.1024,
+   "widths": {
+    "0.9": {
+     "128": 0.054031389694622324,
+     "256": 0.03812142303145513,
+     "512": 0.027189501007176712,
+     "1024": 0.01855122822013098
+    },
+    "0.95": {
+     "128": 0.06645064630003239,
+     "256": 0.04780508116398613,
+     "512": 0.03339002390498125,
+     "1024": 0.023573143356824443
+    },
+    "0.99": {
+     "128": 0.09334515508305219,
+     "256": 0.06677729819650212,
+     "512": 0.04657295092005569,
+     "1024": 0.03313267338320155
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.3644,
+     "dshot_slot": 0.05,
+     "cal_accepted": 1130,
+     "test_cov": 0.746,
+     "test_shots": 225.792,
+     "test_risk": 0.04691689008042895,
+     "test_risk_held": true,
+     "mean_shots_accepted": 161.63002680965147,
+     "mean_shots_not_accepted": 414.23622047244095,
+     "share_shots_not_accepted": 0.46598639455782315,
+     "n_accepted": 746,
+     "n_early_deferral": 186,
+     "n_not_accepted_at_last_stage": 68,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 690,
+      "256": 24,
+      "512": 13,
+      "1024": 19
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 134,
+      "256": 32,
+      "512": 20,
+      "1024": 68
+     },
+     "frac_stopped_before_last_stage": 0.913,
+     "faithfulness": {
+      "n_accepted": 746,
+      "n_i": 3,
+      "n_ii": 0,
+      "n_iii": 3,
+      "rate_i": 0.004021447721179625,
+      "rate_ii": 0.0,
+      "rate_iii": 0.004021447721179625
+     },
+     "beta": 0.95
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.33,
+     "dshot": 0.01,
+     "cal_accepted": 1110,
+     "test_cov": 0.736,
+     "test_shots": 318.336,
+     "test_risk": 0.04755434782608696,
+     "test_risk_held": true,
+     "mean_shots_accepted": 182.08695652173913,
+     "mean_shots_not_accepted": 698.1818181818181,
+     "share_shots_not_accepted": 0.5790108564535585,
+     "n_accepted": 736,
+     "n_early_deferral": 114,
+     "n_not_accepted_at_last_stage": 150,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 629,
+      "256": 51,
+      "512": 33,
+      "1024": 23
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 36,
+      "256": 54,
+      "512": 24,
+      "1024": 150
+     },
+     "frac_stopped_before_last_stage": 0.827,
+     "faithfulness": {
+      "n_accepted": 736,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.33,
+     "dshot": 0.05,
+     "cal_accepted": 1123,
+     "test_cov": 0.746,
+     "test_shots": 249.536,
+     "test_risk": 0.04825737265415549,
+     "test_risk_held": true,
+     "mean_shots_accepted": 128.686327077748,
+     "mean_shots_not_accepted": 604.4724409448819,
+     "share_shots_not_accepted": 0.6152859707617337,
+     "n_accepted": 746,
+     "n_early_deferral": 137,
+     "n_not_accepted_at_last_stage": 117,
+     "stop_stage_accepted": {
+      "64": 576,
+      "128": 82,
+      "256": 40,
+      "512": 21,
+      "1024": 27
+     },
+     "stop_stage_not_accepted": {
+      "64": 9,
+      "128": 55,
+      "256": 44,
+      "512": 29,
+      "1024": 117
+     },
+     "frac_stopped_before_last_stage": 0.856,
+     "faithfulness": {
+      "n_accepted": 746,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.010000000000000009,
+    "shots_diff": -92.54400000000001,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.746,
+    "CP4": 0.736,
+    "CPM": 0.746
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.010000000000000009
+  },
+  {
+   "seed": 1,
+   "alpha": 0.10720000000000002,
+   "widths": {
+    "0.9": {
+     "128": 0.056042420338122886,
+     "256": 0.03911504383822441,
+     "512": 0.02711187026950325,
+     "1024": 0.019357167872085457
+    },
+    "0.95": {
+     "128": 0.06819080341545104,
+     "256": 0.04794142998296418,
+     "512": 0.033516809356345434,
+     "1024": 0.02409298589626861
+    },
+    "0.99": {
+     "128": 0.09275301207341026,
+     "256": 0.06492411284772125,
+     "512": 0.04668848647506413,
+     "1024": 0.033335059115399114
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.4333,
+     "dshot_slot": 0.05,
+     "cal_accepted": 1026,
+     "test_cov": 0.686,
+     "test_shots": 234.496,
+     "test_risk": 0.061224489795918366,
+     "test_risk_held": true,
+     "mean_shots_accepted": 169.04956268221574,
+     "mean_shots_not_accepted": 377.4777070063694,
+     "share_shots_not_accepted": 0.5054585152838428,
+     "n_accepted": 686,
+     "n_early_deferral": 240,
+     "n_not_accepted_at_last_stage": 74,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 606,
+      "256": 38,
+      "512": 28,
+      "1024": 14
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 190,
+      "256": 28,
+      "512": 22,
+      "1024": 74
+     },
+     "frac_stopped_before_last_stage": 0.912,
+     "faithfulness": {
+      "n_accepted": 686,
+      "n_i": 2,
+      "n_ii": 0,
+      "n_iii": 2,
+      "rate_i": 0.0029154518950437317,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0029154518950437317
+     },
+     "beta": 0.95
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.3989,
+     "dshot": 0.01,
+     "cal_accepted": 1005,
+     "test_cov": 0.677,
+     "test_shots": 347.136,
+     "test_risk": 0.060561299852289516,
+     "test_risk_held": true,
+     "mean_shots_accepted": 203.2496307237814,
+     "mean_shots_not_accepted": 648.71826625387,
+     "share_shots_not_accepted": 0.6036135693215339,
+     "n_accepted": 677,
+     "n_early_deferral": 159,
+     "n_not_accepted_at_last_stage": 164,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 529,
+      "256": 75,
+      "512": 47,
+      "1024": 26
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 65,
+      "256": 58,
+      "512": 36,
+      "1024": 164
+     },
+     "frac_stopped_before_last_stage": 0.81,
+     "faithfulness": {
+      "n_accepted": 677,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.3989,
+     "dshot": 0.05,
+     "cal_accepted": 1029,
+     "test_cov": 0.696,
+     "test_shots": 277.248,
+     "test_risk": 0.06321839080459771,
+     "test_risk_held": true,
+     "mean_shots_accepted": 151.17241379310346,
+     "mean_shots_not_accepted": 565.8947368421053,
+     "share_shots_not_accepted": 0.6204986149584487,
+     "n_accepted": 696,
+     "n_early_deferral": 171,
+     "n_not_accepted_at_last_stage": 133,
+     "stop_stage_accepted": {
+      "64": 458,
+      "128": 121,
+      "256": 48,
+      "512": 44,
+      "1024": 25
+     },
+     "stop_stage_not_accepted": {
+      "64": 36,
+      "128": 62,
+      "256": 46,
+      "512": 27,
+      "1024": 133
+     },
+     "frac_stopped_before_last_stage": 0.842,
+     "faithfulness": {
+      "n_accepted": 696,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.009000000000000008,
+    "shots_diff": -112.64000000000001,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.686,
+    "CP4": 0.677,
+    "CPM": 0.696
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.009000000000000008
+  },
+  {
+   "seed": 2,
+   "alpha": 0.11040000000000001,
+   "widths": {
+    "0.9": {
+     "128": 0.05151080730350783,
+     "256": 0.036337055600086654,
+     "512": 0.026041616537701963,
+     "1024": 0.018030513697642785
+    },
+    "0.95": {
+     "128": 0.06473831222285391,
+     "256": 0.046332086631733535,
+     "512": 0.03277183683794857,
+     "1024": 0.022808184147502228
+    },
+    "0.99": {
+     "128": 0.09388660981792485,
+     "256": 0.06773036488478305,
+     "512": 0.04693083696312644,
+     "1024": 0.032364959283397984
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.3644,
+     "dshot_slot": 0.01,
+     "cal_accepted": 1191,
+     "test_cov": 0.769,
+     "test_shots": 240.768,
+     "test_risk": 0.08842652795838751,
+     "test_risk_held": true,
+     "mean_shots_accepted": 170.2782834850455,
+     "mean_shots_not_accepted": 475.42857142857144,
+     "share_shots_not_accepted": 0.45614035087719296,
+     "n_accepted": 769,
+     "n_early_deferral": 154,
+     "n_not_accepted_at_last_stage": 77,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 679,
+      "256": 44,
+      "512": 28,
+      "1024": 18
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 102,
+      "256": 34,
+      "512": 18,
+      "1024": 77
+     },
+     "frac_stopped_before_last_stage": 0.905,
+     "faithfulness": {
+      "n_accepted": 769,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     },
+     "beta": 0.99
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.3644,
+     "dshot": 0.1,
+     "cal_accepted": 1186,
+     "test_cov": 0.768,
+     "test_shots": 243.456,
+     "test_risk": 0.08723958333333333,
+     "test_risk_held": true,
+     "mean_shots_accepted": 169.16666666666666,
+     "mean_shots_not_accepted": 489.37931034482756,
+     "share_shots_not_accepted": 0.46635120925341744,
+     "n_accepted": 768,
+     "n_early_deferral": 152,
+     "n_not_accepted_at_last_stage": 80,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 679,
+      "256": 44,
+      "512": 28,
+      "1024": 17
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 91,
+      "256": 44,
+      "512": 17,
+      "1024": 80
+     },
+     "frac_stopped_before_last_stage": 0.903,
+     "faithfulness": {
+      "n_accepted": 768,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.3644,
+     "dshot": 0.1,
+     "cal_accepted": 1183,
+     "test_cov": 0.767,
+     "test_shots": 202.048,
+     "test_risk": 0.08604954367666232,
+     "test_risk_held": true,
+     "mean_shots_accepted": 120.32333767926988,
+     "mean_shots_not_accepted": 471.07296137339057,
+     "share_shots_not_accepted": 0.5432372505543237,
+     "n_accepted": 767,
+     "n_early_deferral": 154,
+     "n_not_accepted_at_last_stage": 79,
+     "stop_stage_accepted": {
+      "64": 614,
+      "128": 68,
+      "256": 37,
+      "512": 28,
+      "1024": 20
+     },
+     "stop_stage_not_accepted": {
+      "64": 41,
+      "128": 55,
+      "256": 41,
+      "512": 17,
+      "1024": 79
+     },
+     "frac_stopped_before_last_stage": 0.901,
+     "faithfulness": {
+      "n_accepted": 767,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.0010000000000000009,
+    "shots_diff": -2.687999999999988,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.769,
+    "CP4": 0.768,
+    "CPM": 0.767
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.0010000000000000009
+  },
+  {
+   "seed": 3,
+   "alpha": 0.11359999999999999,
+   "widths": {
+    "0.9": {
+     "128": 0.05378991271539457,
+     "256": 0.038101726800207805,
+     "512": 0.027356351787231333,
+     "1024": 0.018831715027933918
+    },
+    "0.95": {
+     "128": 0.0672315419578941,
+     "256": 0.047270290893796134,
+     "512": 0.0335918450105843,
+     "1024": 0.023714414481169205
+    },
+    "0.99": {
+     "128": 0.09093395243843917,
+     "256": 0.06521164609822772,
+     "512": 0.047142297924556195,
+     "1024": 0.033150290282112325
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.2611,
+     "dshot_slot": 0.01,
+     "cal_accepted": 1223,
+     "test_cov": 0.805,
+     "test_shots": 260.224,
+     "test_risk": 0.08571428571428572,
+     "test_risk_held": true,
+     "mean_shots_accepted": 176.01987577639753,
+     "mean_shots_not_accepted": 607.8358974358974,
+     "share_shots_not_accepted": 0.45548450565666504,
+     "n_accepted": 805,
+     "n_early_deferral": 103,
+     "n_not_accepted_at_last_stage": 92,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 719,
+      "256": 32,
+      "512": 27,
+      "1024": 27
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 54,
+      "256": 30,
+      "512": 19,
+      "1024": 92
+     },
+     "frac_stopped_before_last_stage": 0.881,
+     "faithfulness": {
+      "n_accepted": 805,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     },
+     "beta": 0.99
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.2611,
+     "dshot": 0.1,
+     "cal_accepted": 1222,
+     "test_cov": 0.8,
+     "test_shots": 272.768,
+     "test_risk": 0.085,
+     "test_risk_held": true,
+     "mean_shots_accepted": 175.84,
+     "mean_shots_not_accepted": 660.48,
+     "share_shots_not_accepted": 0.48427968090098544,
+     "n_accepted": 800,
+     "n_early_deferral": 97,
+     "n_not_accepted_at_last_stage": 103,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 715,
+      "256": 28,
+      "512": 32,
+      "1024": 25
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 36,
+      "256": 36,
+      "512": 25,
+      "1024": 103
+     },
+     "frac_stopped_before_last_stage": 0.872,
+     "faithfulness": {
+      "n_accepted": 800,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.2611,
+     "dshot": 0.1,
+     "cal_accepted": 1221,
+     "test_cov": 0.798,
+     "test_shots": 234.496,
+     "test_risk": 0.08521303258145363,
+     "test_risk_held": true,
+     "mean_shots_accepted": 123.82957393483709,
+     "mean_shots_not_accepted": 671.6831683168317,
+     "share_shots_not_accepted": 0.5786026200873362,
+     "n_accepted": 798,
+     "n_early_deferral": 95,
+     "n_not_accepted_at_last_stage": 107,
+     "stop_stage_accepted": {
+      "64": 644,
+      "128": 72,
+      "256": 27,
+      "512": 29,
+      "1024": 26
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 36,
+      "256": 34,
+      "512": 25,
+      "1024": 107
+     },
+     "frac_stopped_before_last_stage": 0.867,
+     "faithfulness": {
+      "n_accepted": 798,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.0050000000000000044,
+    "shots_diff": -12.543999999999983,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.805,
+    "CP4": 0.8,
+    "CPM": 0.798
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.0050000000000000044
+  },
+  {
+   "seed": 4,
+   "alpha": 0.1216,
+   "widths": {
+    "0.9": {
+     "128": 0.05289983941213382,
+     "256": 0.03707178207725075,
+     "512": 0.026247348102918604,
+     "1024": 0.01838301585548925
+    },
+    "0.95": {
+     "128": 0.06596211478460386,
+     "256": 0.045967480922950756,
+     "512": 0.03286840415441549,
+     "1024": 0.022943716714213386
+    },
+    "0.99": {
+     "128": 0.0923771743292564,
+     "256": 0.06675104278695983,
+     "512": 0.04595270248187234,
+     "1024": 0.03190731103296333
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.2267,
+     "dshot_slot": 0.05,
+     "cal_accepted": 1302,
+     "test_cov": 0.85,
+     "test_shots": 208.0,
+     "test_risk": 0.11176470588235295,
+     "test_risk_held": true,
+     "mean_shots_accepted": 156.91294117647058,
+     "mean_shots_not_accepted": 497.49333333333334,
+     "share_shots_not_accepted": 0.3587692307692308,
+     "n_accepted": 850,
+     "n_early_deferral": 100,
+     "n_not_accepted_at_last_stage": 50,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 780,
+      "256": 39,
+      "512": 16,
+      "1024": 15
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 55,
+      "256": 26,
+      "512": 19,
+      "1024": 50
+     },
+     "frac_stopped_before_last_stage": 0.935,
+     "faithfulness": {
+      "n_accepted": 850,
+      "n_i": 6,
+      "n_ii": 0,
+      "n_iii": 6,
+      "rate_i": 0.007058823529411765,
+      "rate_ii": 0.0,
+      "rate_iii": 0.007058823529411765
+     },
+     "beta": 0.95
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.1922,
+     "dshot": 0.1,
+     "cal_accepted": 1302,
+     "test_cov": 0.855,
+     "test_shots": 259.456,
+     "test_risk": 0.1111111111111111,
+     "test_risk_held": true,
+     "mean_shots_accepted": 176.50526315789475,
+     "mean_shots_not_accepted": 748.5793103448276,
+     "share_shots_not_accepted": 0.41835224469659593,
+     "n_accepted": 855,
+     "n_early_deferral": 60,
+     "n_not_accepted_at_last_stage": 85,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 751,
+      "256": 50,
+      "512": 26,
+      "1024": 28
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 36,
+      "512": 24,
+      "1024": 85
+     },
+     "frac_stopped_before_last_stage": 0.887,
+     "faithfulness": {
+      "n_accepted": 855,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.1922,
+     "dshot": 0.1,
+     "cal_accepted": 1300,
+     "test_cov": 0.85,
+     "test_shots": 216.896,
+     "test_risk": 0.11058823529411765,
+     "test_risk_held": true,
+     "mean_shots_accepted": 119.04,
+     "mean_shots_not_accepted": 771.4133333333333,
+     "share_shots_not_accepted": 0.5334907052227795,
+     "n_accepted": 850,
+     "n_early_deferral": 58,
+     "n_not_accepted_at_last_stage": 92,
+     "stop_stage_accepted": {
+      "64": 691,
+      "128": 67,
+      "256": 41,
+      "512": 28,
+      "1024": 23
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 32,
+      "512": 26,
+      "1024": 92
+     },
+     "frac_stopped_before_last_stage": 0.885,
+     "faithfulness": {
+      "n_accepted": 850,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": -0.0050000000000000044,
+    "shots_diff": -51.45600000000002,
+    "dominance": "neither"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.85,
+    "CP4": 0.855,
+    "CPM": 0.85
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": -0.0050000000000000044
+  },
+  {
+   "seed": 5,
+   "alpha": 0.09280000000000001,
+   "widths": {
+    "0.9": {
+     "128": 0.053000389627188775,
+     "256": 0.037272648666931564,
+     "512": 0.026433498958223698,
+     "1024": 0.01858326447542989
+    },
+    "0.95": {
+     "128": 0.06608416575499547,
+     "256": 0.046430804876429484,
+     "512": 0.03298975385589656,
+     "1024": 0.023068633298524596
+    },
+    "0.99": {
+     "128": 0.09158489203804886,
+     "256": 0.06509283030507426,
+     "512": 0.045196895367973784,
+     "1024": 0.03313017793907759
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.6744,
+     "dshot_slot": 0.01,
+     "cal_accepted": 721,
+     "test_cov": 0.452,
+     "test_shots": 352.512,
+     "test_risk": 0.05309734513274336,
+     "test_risk_held": true,
+     "mean_shots_accepted": 255.1504424778761,
+     "mean_shots_not_accepted": 432.8175182481752,
+     "share_shots_not_accepted": 0.6728395061728395,
+     "n_accepted": 452,
+     "n_early_deferral": 382,
+     "n_not_accepted_at_last_stage": 166,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 301,
+      "256": 68,
+      "512": 50,
+      "1024": 33
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 307,
+      "256": 41,
+      "512": 34,
+      "1024": 166
+     },
+     "frac_stopped_before_last_stage": 0.801,
+     "faithfulness": {
+      "n_accepted": 452,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     },
+     "beta": 0.99
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.6744,
+     "dshot": 0.01,
+     "cal_accepted": 716,
+     "test_cov": 0.446,
+     "test_shots": 377.344,
+     "test_risk": 0.053811659192825115,
+     "test_risk_held": true,
+     "mean_shots_accepted": 275.2286995515695,
+     "mean_shots_not_accepted": 459.5523465703971,
+     "share_shots_not_accepted": 0.6746947082767978,
+     "n_accepted": 446,
+     "n_early_deferral": 372,
+     "n_not_accepted_at_last_stage": 182,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 265,
+      "256": 87,
+      "512": 58,
+      "1024": 36
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 285,
+      "256": 50,
+      "512": 37,
+      "1024": 182
+     },
+     "frac_stopped_before_last_stage": 0.782,
+     "faithfulness": {
+      "n_accepted": 446,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.6744,
+     "dshot": 0.01,
+     "cal_accepted": 712,
+     "test_cov": 0.443,
+     "test_shots": 365.632,
+     "test_risk": 0.05417607223476298,
+     "test_risk_held": true,
+     "mean_shots_accepted": 261.3453724604966,
+     "mean_shots_not_accepted": 448.57450628366246,
+     "share_shots_not_accepted": 0.6833537545947839,
+     "n_accepted": 443,
+     "n_early_deferral": 368,
+     "n_not_accepted_at_last_stage": 189,
+     "stop_stage_accepted": {
+      "64": 89,
+      "128": 178,
+      "256": 77,
+      "512": 66,
+      "1024": 33
+     },
+     "stop_stage_not_accepted": {
+      "64": 204,
+      "128": 70,
+      "256": 54,
+      "512": 40,
+      "1024": 189
+     },
+     "frac_stopped_before_last_stage": 0.778,
+     "faithfulness": {
+      "n_accepted": 443,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.006000000000000005,
+    "shots_diff": -24.831999999999994,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.452,
+    "CP4": 0.446,
+    "CPM": 0.443
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.006000000000000005
+  },
+  {
+   "seed": 6,
+   "alpha": 0.10880000000000001,
+   "widths": {
+    "0.9": {
+     "128": 0.054221042620104576,
+     "256": 0.037718437161200734,
+     "512": 0.0270888882013908,
+     "1024": 0.018900998645298088
+    },
+    "0.95": {
+     "128": 0.06669477474947845,
+     "256": 0.04774662127724436,
+     "512": 0.033489916979866356,
+     "1024": 0.02352352706034972
+    },
+    "0.99": {
+     "128": 0.09502985778048455,
+     "256": 0.067894270045916,
+     "512": 0.046201219410665115,
+     "1024": 0.03327679360648308
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.2611,
+     "dshot_slot": 0.01,
+     "cal_accepted": 1231,
+     "test_cov": 0.795,
+     "test_shots": 265.984,
+     "test_risk": 0.07924528301886792,
+     "test_risk_held": true,
+     "mean_shots_accepted": 170.82767295597483,
+     "mean_shots_not_accepted": 635.0048780487805,
+     "share_shots_not_accepted": 0.48941289701636187,
+     "n_accepted": 795,
+     "n_early_deferral": 104,
+     "n_not_accepted_at_last_stage": 101,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 703,
+      "256": 41,
+      "512": 33,
+      "1024": 18
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 47,
+      "256": 33,
+      "512": 24,
+      "1024": 101
+     },
+     "frac_stopped_before_last_stage": 0.881,
+     "faithfulness": {
+      "n_accepted": 795,
+      "n_i": 1,
+      "n_ii": 0,
+      "n_iii": 1,
+      "rate_i": 0.0012578616352201257,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0012578616352201257
+     },
+     "beta": 0.99
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.2267,
+     "dshot": 0.01,
+     "cal_accepted": 1234,
+     "test_cov": 0.8,
+     "test_shots": 321.92,
+     "test_risk": 0.08,
+     "test_risk_held": true,
+     "mean_shots_accepted": 185.12,
+     "mean_shots_not_accepted": 869.12,
+     "share_shots_not_accepted": 0.5399602385685884,
+     "n_accepted": 800,
+     "n_early_deferral": 53,
+     "n_not_accepted_at_last_stage": 147,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 683,
+      "256": 51,
+      "512": 39,
+      "1024": 27
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 15,
+      "512": 38,
+      "1024": 147
+     },
+     "frac_stopped_before_last_stage": 0.826,
+     "faithfulness": {
+      "n_accepted": 800,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.2267,
+     "dshot": 0.01,
+     "cal_accepted": 1234,
+     "test_cov": 0.799,
+     "test_shots": 286.72,
+     "test_risk": 0.08010012515644556,
+     "test_risk_held": true,
+     "mean_shots_accepted": 140.01501877346684,
+     "mean_shots_not_accepted": 869.8905472636816,
+     "share_shots_not_accepted": 0.6098214285714286,
+     "n_accepted": 799,
+     "n_early_deferral": 53,
+     "n_not_accepted_at_last_stage": 148,
+     "stop_stage_accepted": {
+      "64": 576,
+      "128": 110,
+      "256": 46,
+      "512": 38,
+      "1024": 29
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 15,
+      "512": 38,
+      "1024": 148
+     },
+     "frac_stopped_before_last_stage": 0.823,
+     "faithfulness": {
+      "n_accepted": 799,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": -0.0050000000000000044,
+    "shots_diff": -55.936000000000035,
+    "dominance": "neither"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.795,
+    "CP4": 0.8,
+    "CPM": 0.799
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": -0.0050000000000000044
+  },
+  {
+   "seed": 7,
+   "alpha": 0.10720000000000002,
+   "widths": {
+    "0.9": {
+     "128": 0.051322934235256225,
+     "256": 0.03580516141936789,
+     "512": 0.025481127829351868,
+     "1024": 0.018005509066682794
+    },
+    "0.95": {
+     "128": 0.06370338819746213,
+     "256": 0.0446560456415056,
+     "512": 0.03131322579729774,
+     "1024": 0.02212608791132284
+    },
+    "0.99": {
+     "128": 0.0878275198091816,
+     "256": 0.06346309832958255,
+     "512": 0.04387623894113507,
+     "1024": 0.03139676398312136
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.4333,
+     "dshot_slot": 0.1,
+     "cal_accepted": 1144,
+     "test_cov": 0.775,
+     "test_shots": 194.048,
+     "test_risk": 0.07612903225806451,
+     "test_risk_held": true,
+     "mean_shots_accepted": 158.38967741935483,
+     "mean_shots_not_accepted": 316.87111111111113,
+     "share_shots_not_accepted": 0.36741424802110817,
+     "n_accepted": 775,
+     "n_early_deferral": 186,
+     "n_not_accepted_at_last_stage": 39,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 713,
+      "256": 27,
+      "512": 22,
+      "1024": 13
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 159,
+      "256": 11,
+      "512": 16,
+      "1024": 39
+     },
+     "frac_stopped_before_last_stage": 0.948,
+     "faithfulness": {
+      "n_accepted": 775,
+      "n_i": 5,
+      "n_ii": 0,
+      "n_iii": 5,
+      "rate_i": 0.0064516129032258064,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0064516129032258064
+     },
+     "beta": 0.9
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.3989,
+     "dshot": 0.1,
+     "cal_accepted": 1139,
+     "test_cov": 0.776,
+     "test_shots": 249.088,
+     "test_risk": 0.07474226804123711,
+     "test_risk_held": true,
+     "mean_shots_accepted": 179.79381443298968,
+     "mean_shots_not_accepted": 489.14285714285717,
+     "share_shots_not_accepted": 0.4398766700924974,
+     "n_accepted": 776,
+     "n_early_deferral": 147,
+     "n_not_accepted_at_last_stage": 77,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 684,
+      "256": 33,
+      "512": 33,
+      "1024": 26
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 96,
+      "256": 30,
+      "512": 21,
+      "1024": 77
+     },
+     "frac_stopped_before_last_stage": 0.897,
+     "faithfulness": {
+      "n_accepted": 776,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.3989,
+     "dshot": 0.01,
+     "cal_accepted": 1116,
+     "test_cov": 0.753,
+     "test_shots": 262.208,
+     "test_risk": 0.07304116865869854,
+     "test_risk_held": true,
+     "mean_shots_accepted": 144.40371845949537,
+     "mean_shots_not_accepted": 621.3441295546559,
+     "share_shots_not_accepted": 0.585306321698804,
+     "n_accepted": 753,
+     "n_early_deferral": 129,
+     "n_not_accepted_at_last_stage": 118,
+     "stop_stage_accepted": {
+      "64": 547,
+      "128": 84,
+      "256": 62,
+      "512": 28,
+      "1024": 32
+     },
+     "stop_stage_not_accepted": {
+      "64": 8,
+      "128": 53,
+      "256": 37,
+      "512": 31,
+      "1024": 118
+     },
+     "frac_stopped_before_last_stage": 0.85,
+     "faithfulness": {
+      "n_accepted": 753,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": -0.0010000000000000009,
+    "shots_diff": -55.03999999999999,
+    "dominance": "neither"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.775,
+    "CP4": 0.776,
+    "CPM": 0.753
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": -0.0010000000000000009
+  },
+  {
+   "seed": 8,
+   "alpha": 0.10560000000000001,
+   "widths": {
+    "0.9": {
+     "128": 0.052685996497922355,
+     "256": 0.03757853147136885,
+     "512": 0.026667413796908467,
+     "1024": 0.018604945819205094
+    },
+    "0.95": {
+     "128": 0.0654210551182921,
+     "256": 0.04674232058234871,
+     "512": 0.033747954994728414,
+     "1024": 0.02315768696716145
+    },
+    "0.99": {
+     "128": 0.09366572141453933,
+     "256": 0.06635868014450706,
+     "512": 0.04599134778788923,
+     "1024": 0.03294879767939577
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.2611,
+     "dshot_slot": 0.05,
+     "cal_accepted": 1229,
+     "test_cov": 0.814,
+     "test_shots": 211.072,
+     "test_risk": 0.08722358722358722,
+     "test_risk_held": true,
+     "mean_shots_accepted": 152.37346437346437,
+     "mean_shots_not_accepted": 467.9569892473118,
+     "share_shots_not_accepted": 0.41237113402061853,
+     "n_accepted": 814,
+     "n_early_deferral": 127,
+     "n_not_accepted_at_last_stage": 59,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 755,
+      "256": 29,
+      "512": 21,
+      "1024": 9
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 82,
+      "256": 27,
+      "512": 18,
+      "1024": 59
+     },
+     "frac_stopped_before_last_stage": 0.932,
+     "faithfulness": {
+      "n_accepted": 814,
+      "n_i": 1,
+      "n_ii": 0,
+      "n_iii": 1,
+      "rate_i": 0.0012285012285012285,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0012285012285012285
+     },
+     "beta": 0.95
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.2267,
+     "dshot": 0.1,
+     "cal_accepted": 1236,
+     "test_cov": 0.814,
+     "test_shots": 262.144,
+     "test_risk": 0.08722358722358722,
+     "test_risk_held": true,
+     "mean_shots_accepted": 154.73218673218673,
+     "mean_shots_not_accepted": 732.2150537634409,
+     "share_shots_not_accepted": 0.51953125,
+     "n_accepted": 814,
+     "n_early_deferral": 77,
+     "n_not_accepted_at_last_stage": 109,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 736,
+      "256": 46,
+      "512": 25,
+      "1024": 7
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 16,
+      "256": 34,
+      "512": 27,
+      "1024": 109
+     },
+     "frac_stopped_before_last_stage": 0.884,
+     "faithfulness": {
+      "n_accepted": 814,
+      "n_i": 1,
+      "n_ii": 0,
+      "n_iii": 1,
+      "rate_i": 0.0012285012285012285,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0012285012285012285
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.2267,
+     "dshot": 0.1,
+     "cal_accepted": 1234,
+     "test_cov": 0.816,
+     "test_shots": 219.264,
+     "test_risk": 0.08700980392156862,
+     "test_risk_held": true,
+     "mean_shots_accepted": 103.05882352941177,
+     "mean_shots_not_accepted": 734.6086956521739,
+     "share_shots_not_accepted": 0.6164623467600701,
+     "n_accepted": 816,
+     "n_early_deferral": 75,
+     "n_not_accepted_at_last_stage": 109,
+     "stop_stage_accepted": {
+      "64": 678,
+      "128": 66,
+      "256": 34,
+      "512": 30,
+      "1024": 8
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 16,
+      "256": 34,
+      "512": 25,
+      "1024": 109
+     },
+     "frac_stopped_before_last_stage": 0.883,
+     "faithfulness": {
+      "n_accepted": 816,
+      "n_i": 1,
+      "n_ii": 0,
+      "n_iii": 1,
+      "rate_i": 0.0012254901960784314,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0012254901960784314
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.0,
+    "shots_diff": -51.072,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.814,
+    "CP4": 0.814,
+    "CPM": 0.816
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.0
+  },
+  {
+   "seed": 9,
+   "alpha": 0.11040000000000001,
+   "widths": {
+    "0.9": {
+     "128": 0.05218533999625929,
+     "256": 0.03722962051003078,
+     "512": 0.026481818229063446,
+     "1024": 0.018913275157873
+    },
+    "0.95": {
+     "128": 0.06599993288012652,
+     "256": 0.04641127507920906,
+     "512": 0.03303746750191022,
+     "1024": 0.023183609374540615
+    },
+    "0.99": {
+     "128": 0.0955428015832544,
+     "256": 0.06588645877247781,
+     "512": 0.0461152506003013,
+     "1024": 0.032521280999503833
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.3644,
+     "dshot_slot": 0.1,
+     "cal_accepted": 1162,
+     "test_cov": 0.763,
+     "test_shots": 197.76,
+     "test_risk": 0.07732634338138926,
+     "test_risk_held": true,
+     "mean_shots_accepted": 148.96985583224117,
+     "mean_shots_not_accepted": 354.8354430379747,
+     "share_shots_not_accepted": 0.42524271844660194,
+     "n_accepted": 763,
+     "n_early_deferral": 189,
+     "n_not_accepted_at_last_stage": 48,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 714,
+      "256": 29,
+      "512": 11,
+      "1024": 9
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 141,
+      "256": 30,
+      "512": 18,
+      "1024": 48
+     },
+     "frac_stopped_before_last_stage": 0.943,
+     "faithfulness": {
+      "n_accepted": 763,
+      "n_i": 4,
+      "n_ii": 0,
+      "n_iii": 4,
+      "rate_i": 0.005242463958060288,
+      "rate_ii": 0.0,
+      "rate_iii": 0.005242463958060288
+     },
+     "beta": 0.9
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.2956,
+     "dshot": 0.01,
+     "cal_accepted": 1162,
+     "test_cov": 0.767,
+     "test_shots": 313.216,
+     "test_risk": 0.07822685788787484,
+     "test_risk_held": true,
+     "mean_shots_accepted": 186.40938722294655,
+     "mean_shots_not_accepted": 730.6437768240344,
+     "share_shots_not_accepted": 0.5435226808336738,
+     "n_accepted": 767,
+     "n_early_deferral": 98,
+     "n_not_accepted_at_last_stage": 135,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 645,
+      "256": 72,
+      "512": 18,
+      "1024": 32
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 14,
+      "256": 50,
+      "512": 34,
+      "1024": 135
+     },
+     "frac_stopped_before_last_stage": 0.833,
+     "faithfulness": {
+      "n_accepted": 767,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.2956,
+     "dshot": 0.01,
+     "cal_accepted": 1161,
+     "test_cov": 0.766,
+     "test_shots": 280.064,
+     "test_risk": 0.07702349869451697,
+     "test_risk_held": true,
+     "mean_shots_accepted": 141.36814621409923,
+     "mean_shots_not_accepted": 734.0854700854701,
+     "share_shots_not_accepted": 0.613345521023766,
+     "n_accepted": 766,
+     "n_early_deferral": 97,
+     "n_not_accepted_at_last_stage": 137,
+     "stop_stage_accepted": {
+      "64": 554,
+      "128": 93,
+      "256": 64,
+      "512": 23,
+      "1024": 32
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 14,
+      "256": 50,
+      "512": 33,
+      "1024": 137
+     },
+     "frac_stopped_before_last_stage": 0.831,
+     "faithfulness": {
+      "n_accepted": 766,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": -0.0040000000000000036,
+    "shots_diff": -115.45600000000002,
+    "dominance": "neither"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.763,
+    "CP4": 0.767,
+    "CPM": 0.766
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": -0.0040000000000000036
+  },
+  {
+   "seed": 10,
+   "alpha": 0.12480000000000001,
+   "widths": {
+    "0.9": {
+     "128": 0.05267305444904198,
+     "256": 0.03664483810649338,
+     "512": 0.026043855019702262,
+     "1024": 0.018626700059969803
+    },
+    "0.95": {
+     "128": 0.06496755672206182,
+     "256": 0.04590186868672797,
+     "512": 0.03229854689786666,
+     "1024": 0.023443797949686786
+    },
+    "0.99": {
+     "128": 0.09410021538981492,
+     "256": 0.06519297279576898,
+     "512": 0.04485898079964041,
+     "1024": 0.033280300697312484
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.0544,
+     "dshot_slot": 0.01,
+     "cal_accepted": 1413,
+     "test_cov": 0.962,
+     "test_shots": 190.72,
+     "test_risk": 0.11642411642411643,
+     "test_risk_held": true,
+     "mean_shots_accepted": 157.8045738045738,
+     "mean_shots_not_accepted": 1024.0,
+     "share_shots_not_accepted": 0.2040268456375839,
+     "n_accepted": 962,
+     "n_early_deferral": 0,
+     "n_not_accepted_at_last_stage": 38,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 884,
+      "256": 37,
+      "512": 25,
+      "1024": 16
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 0,
+      "512": 0,
+      "1024": 38
+     },
+     "frac_stopped_before_last_stage": 0.946,
+     "faithfulness": {
+      "n_accepted": 962,
+      "n_i": 3,
+      "n_ii": 1,
+      "n_iii": 3,
+      "rate_i": 0.0031185031185031187,
+      "rate_ii": 0.0010395010395010396,
+      "rate_iii": 0.0031185031185031187
+     },
+     "beta": 0.99
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.02,
+     "dshot": 0.01,
+     "cal_accepted": 1410,
+     "test_cov": 0.959,
+     "test_shots": 207.872,
+     "test_risk": 0.11574556830031282,
+     "test_risk_held": true,
+     "mean_shots_accepted": 172.98018769551615,
+     "mean_shots_not_accepted": 1024.0,
+     "share_shots_not_accepted": 0.2019704433497537,
+     "n_accepted": 959,
+     "n_early_deferral": 0,
+     "n_not_accepted_at_last_stage": 41,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 852,
+      "256": 42,
+      "512": 40,
+      "1024": 25
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 0,
+      "512": 0,
+      "1024": 41
+     },
+     "frac_stopped_before_last_stage": 0.934,
+     "faithfulness": {
+      "n_accepted": 959,
+      "n_i": 1,
+      "n_ii": 1,
+      "n_iii": 1,
+      "rate_i": 0.0010427528675703858,
+      "rate_ii": 0.0010427528675703858,
+      "rate_iii": 0.0010427528675703858
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.02,
+     "dshot": 0.01,
+     "cal_accepted": 1409,
+     "test_cov": 0.959,
+     "test_shots": 159.68,
+     "test_risk": 0.11574556830031282,
+     "test_risk_held": true,
+     "mean_shots_accepted": 122.72784150156413,
+     "mean_shots_not_accepted": 1024.0,
+     "share_shots_not_accepted": 0.2629258517034068,
+     "n_accepted": 959,
+     "n_early_deferral": 0,
+     "n_not_accepted_at_last_stage": 41,
+     "stop_stage_accepted": {
+      "64": 781,
+      "128": 61,
+      "256": 52,
+      "512": 39,
+      "1024": 26
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 0,
+      "512": 0,
+      "1024": 41
+     },
+     "frac_stopped_before_last_stage": 0.933,
+     "faithfulness": {
+      "n_accepted": 959,
+      "n_i": 1,
+      "n_ii": 1,
+      "n_iii": 1,
+      "rate_i": 0.0010427528675703858,
+      "rate_ii": 0.0010427528675703858,
+      "rate_iii": 0.0010427528675703858
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.0030000000000000027,
+    "shots_diff": -17.152000000000015,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.962,
+    "CP4": 0.959,
+    "CPM": 0.959
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.0030000000000000027
+  },
+  {
+   "seed": 11,
+   "alpha": 0.12480000000000001,
+   "widths": {
+    "0.9": {
+     "128": 0.054886686722844746,
+     "256": 0.038183488499226335,
+     "512": 0.027625236548796856,
+     "1024": 0.019308739002588973
+    },
+    "0.95": {
+     "128": 0.06807650859815356,
+     "256": 0.0474960528606221,
+     "512": 0.033959072919454984,
+     "1024": 0.024079167503769965
+    },
+    "0.99": {
+     "128": 0.0949227923956285,
+     "256": 0.06588641106405164,
+     "512": 0.04676731696898321,
+     "1024": 0.03314040294148882
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.2611,
+     "dshot_slot": 0.05,
+     "cal_accepted": 1244,
+     "test_cov": 0.842,
+     "test_shots": 206.08,
+     "test_risk": 0.08907363420427554,
+     "test_risk_held": true,
+     "mean_shots_accepted": 150.80285035629453,
+     "mean_shots_not_accepted": 500.65822784810126,
+     "share_shots_not_accepted": 0.3838509316770186,
+     "n_accepted": 842,
+     "n_early_deferral": 105,
+     "n_not_accepted_at_last_stage": 53,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 778,
+      "256": 35,
+      "512": 22,
+      "1024": 7
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 52,
+      "256": 35,
+      "512": 18,
+      "1024": 53
+     },
+     "frac_stopped_before_last_stage": 0.94,
+     "faithfulness": {
+      "n_accepted": 842,
+      "n_i": 1,
+      "n_ii": 0,
+      "n_iii": 1,
+      "rate_i": 0.0011876484560570072,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0011876484560570072
+     },
+     "beta": 0.95
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.2267,
+     "dshot": 0.05,
+     "cal_accepted": 1244,
+     "test_cov": 0.841,
+     "test_shots": 264.064,
+     "test_risk": 0.089179548156956,
+     "test_risk_held": true,
+     "mean_shots_accepted": 162.7015457788347,
+     "mean_shots_not_accepted": 800.2012578616352,
+     "share_shots_not_accepted": 0.4818225884634028,
+     "n_accepted": 841,
+     "n_early_deferral": 57,
+     "n_not_accepted_at_last_stage": 102,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 747,
+      "256": 51,
+      "512": 31,
+      "1024": 12
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 4,
+      "256": 19,
+      "512": 34,
+      "1024": 102
+     },
+     "frac_stopped_before_last_stage": 0.886,
+     "faithfulness": {
+      "n_accepted": 841,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.2267,
+     "dshot": 0.1,
+     "cal_accepted": 1252,
+     "test_cov": 0.843,
+     "test_shots": 207.36,
+     "test_risk": 0.08896797153024912,
+     "test_risk_held": true,
+     "mean_shots_accepted": 106.59074733096085,
+     "mean_shots_not_accepted": 748.4331210191083,
+     "share_shots_not_accepted": 0.5666666666666667,
+     "n_accepted": 843,
+     "n_early_deferral": 62,
+     "n_not_accepted_at_last_stage": 95,
+     "stop_stage_accepted": {
+      "64": 692,
+      "128": 64,
+      "256": 48,
+      "512": 29,
+      "1024": 10
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 10,
+      "256": 30,
+      "512": 22,
+      "1024": 95
+     },
+     "frac_stopped_before_last_stage": 0.895,
+     "faithfulness": {
+      "n_accepted": 843,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.0010000000000000009,
+    "shots_diff": -57.98400000000001,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.842,
+    "CP4": 0.841,
+    "CPM": 0.843
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.0010000000000000009
+  },
+  {
+   "seed": 12,
+   "alpha": 0.11040000000000001,
+   "widths": {
+    "0.9": {
+     "128": 0.052291681385914765,
+     "256": 0.03724270773091536,
+     "512": 0.02638378721960015,
+     "1024": 0.018874776314442787
+    },
+    "0.95": {
+     "128": 0.06554892274426798,
+     "256": 0.04670751834116683,
+     "512": 0.03255752187259672,
+     "1024": 0.023440008855438232
+    },
+    "0.99": {
+     "128": 0.09068413858070286,
+     "256": 0.06428655935805716,
+     "512": 0.04558737490033275,
+     "1024": 0.03280931250683145
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.4333,
+     "dshot_slot": 0.01,
+     "cal_accepted": 1060,
+     "test_cov": 0.729,
+     "test_shots": 257.664,
+     "test_risk": 0.06858710562414266,
+     "test_risk_held": true,
+     "mean_shots_accepted": 176.28532235939645,
+     "mean_shots_not_accepted": 476.57564575645756,
+     "share_shots_not_accepted": 0.5012419274714357,
+     "n_accepted": 729,
+     "n_early_deferral": 179,
+     "n_not_accepted_at_last_stage": 92,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 638,
+      "256": 49,
+      "512": 17,
+      "1024": 25
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 129,
+      "256": 28,
+      "512": 22,
+      "1024": 92
+     },
+     "frac_stopped_before_last_stage": 0.883,
+     "faithfulness": {
+      "n_accepted": 729,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     },
+     "beta": 0.99
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.3989,
+     "dshot": 0.01,
+     "cal_accepted": 1077,
+     "test_cov": 0.734,
+     "test_shots": 311.936,
+     "test_risk": 0.06948228882833787,
+     "test_risk_held": true,
+     "mean_shots_accepted": 189.20980926430516,
+     "mean_shots_not_accepted": 650.5864661654135,
+     "share_shots_not_accepted": 0.5547804677882643,
+     "n_accepted": 734,
+     "n_early_deferral": 131,
+     "n_not_accepted_at_last_stage": 135,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 611,
+      "256": 67,
+      "512": 27,
+      "1024": 29
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 58,
+      "256": 39,
+      "512": 34,
+      "1024": 135
+     },
+     "frac_stopped_before_last_stage": 0.836,
+     "faithfulness": {
+      "n_accepted": 734,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.3989,
+     "dshot": 0.01,
+     "cal_accepted": 1071,
+     "test_cov": 0.733,
+     "test_shots": 277.248,
+     "test_risk": 0.06957708049113233,
+     "test_risk_held": true,
+     "mean_shots_accepted": 143.01773533424284,
+     "mean_shots_not_accepted": 645.7528089887641,
+     "share_shots_not_accepted": 0.6218836565096952,
+     "n_accepted": 733,
+     "n_early_deferral": 132,
+     "n_not_accepted_at_last_stage": 135,
+     "stop_stage_accepted": {
+      "64": 532,
+      "128": 83,
+      "256": 63,
+      "512": 24,
+      "1024": 31
+     },
+     "stop_stage_not_accepted": {
+      "64": 8,
+      "128": 53,
+      "256": 37,
+      "512": 34,
+      "1024": 135
+     },
+     "frac_stopped_before_last_stage": 0.834,
+     "faithfulness": {
+      "n_accepted": 733,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": -0.0050000000000000044,
+    "shots_diff": -54.27199999999999,
+    "dominance": "neither"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.729,
+    "CP4": 0.734,
+    "CPM": 0.733
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": -0.0050000000000000044
+  },
+  {
+   "seed": 13,
+   "alpha": 0.11359999999999999,
+   "widths": {
+    "0.9": {
+     "128": 0.052701724071279224,
+     "256": 0.03722194896148964,
+     "512": 0.026407798961000064,
+     "1024": 0.018375935422801488
+    },
+    "0.95": {
+     "128": 0.06624638188500655,
+     "256": 0.04647440533476518,
+     "512": 0.033120471410411155,
+     "1024": 0.02353677856699298
+    },
+    "0.99": {
+     "128": 0.0936785659460059,
+     "256": 0.06670917194461011,
+     "512": 0.04747436512638173,
+     "1024": 0.03417643888135504
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.3644,
+     "dshot_slot": 0.05,
+     "cal_accepted": 1146,
+     "test_cov": 0.769,
+     "test_shots": 223.232,
+     "test_risk": 0.07022106631989597,
+     "test_risk_held": true,
+     "mean_shots_accepted": 155.96358907672303,
+     "mean_shots_not_accepted": 447.16883116883116,
+     "share_shots_not_accepted": 0.46272935779816515,
+     "n_accepted": 769,
+     "n_early_deferral": 163,
+     "n_not_accepted_at_last_stage": 68,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 709,
+      "256": 28,
+      "512": 21,
+      "1024": 11
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 111,
+      "256": 28,
+      "512": 24,
+      "1024": 68
+     },
+     "frac_stopped_before_last_stage": 0.921,
+     "faithfulness": {
+      "n_accepted": 769,
+      "n_i": 2,
+      "n_ii": 0,
+      "n_iii": 2,
+      "rate_i": 0.002600780234070221,
+      "rate_ii": 0.0,
+      "rate_iii": 0.002600780234070221
+     },
+     "beta": 0.95
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.33,
+     "dshot": 0.05,
+     "cal_accepted": 1146,
+     "test_cov": 0.772,
+     "test_shots": 286.976,
+     "test_risk": 0.06865284974093264,
+     "test_risk_held": true,
+     "mean_shots_accepted": 175.2538860103627,
+     "mean_shots_not_accepted": 665.2631578947369,
+     "share_shots_not_accepted": 0.5285459411239964,
+     "n_accepted": 772,
+     "n_early_deferral": 104,
+     "n_not_accepted_at_last_stage": 124,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 673,
+      "256": 48,
+      "512": 30,
+      "1024": 21
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 57,
+      "256": 26,
+      "512": 21,
+      "1024": 124
+     },
+     "frac_stopped_before_last_stage": 0.855,
+     "faithfulness": {
+      "n_accepted": 772,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.33,
+     "dshot": 0.1,
+     "cal_accepted": 1151,
+     "test_cov": 0.778,
+     "test_shots": 234.816,
+     "test_risk": 0.06940874035989718,
+     "test_risk_held": true,
+     "mean_shots_accepted": 120.10282776349614,
+     "mean_shots_not_accepted": 636.8288288288288,
+     "share_shots_not_accepted": 0.6020714091032979,
+     "n_accepted": 778,
+     "n_early_deferral": 107,
+     "n_not_accepted_at_last_stage": 115,
+     "stop_stage_accepted": {
+      "64": 628,
+      "128": 58,
+      "256": 43,
+      "512": 30,
+      "1024": 19
+     },
+     "stop_stage_not_accepted": {
+      "64": 29,
+      "128": 30,
+      "256": 26,
+      "512": 22,
+      "1024": 115
+     },
+     "frac_stopped_before_last_stage": 0.866,
+     "faithfulness": {
+      "n_accepted": 778,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": -0.0030000000000000027,
+    "shots_diff": -63.744,
+    "dominance": "neither"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.769,
+    "CP4": 0.772,
+    "CPM": 0.778
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": -0.0030000000000000027
+  },
+  {
+   "seed": 14,
+   "alpha": 0.11040000000000001,
+   "widths": {
+    "0.9": {
+     "128": 0.05451993506795333,
+     "256": 0.03956428235875736,
+     "512": 0.027862941415040532,
+     "1024": 0.01976649357004028
+    },
+    "0.95": {
+     "128": 0.06799115468213708,
+     "256": 0.04851104787856368,
+     "512": 0.03445054584130759,
+     "1024": 0.024458704402689352
+    },
+    "0.99": {
+     "128": 0.09496272673867225,
+     "256": 0.06726541147796539,
+     "512": 0.04832639595081858,
+     "1024": 0.03411172811762569
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.4333,
+     "dshot_slot": 0.1,
+     "cal_accepted": 1031,
+     "test_cov": 0.702,
+     "test_shots": 207.104,
+     "test_risk": 0.06695156695156695,
+     "test_risk_held": true,
+     "mean_shots_accepted": 166.83760683760684,
+     "mean_shots_not_accepted": 301.9597315436242,
+     "share_shots_not_accepted": 0.43448702101359704,
+     "n_accepted": 702,
+     "n_early_deferral": 250,
+     "n_not_accepted_at_last_stage": 48,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 631,
+      "256": 32,
+      "512": 23,
+      "1024": 16
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 209,
+      "256": 27,
+      "512": 14,
+      "1024": 48
+     },
+     "frac_stopped_before_last_stage": 0.936,
+     "faithfulness": {
+      "n_accepted": 702,
+      "n_i": 5,
+      "n_ii": 0,
+      "n_iii": 5,
+      "rate_i": 0.007122507122507123,
+      "rate_ii": 0.0,
+      "rate_iii": 0.007122507122507123
+     },
+     "beta": 0.9
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.3644,
+     "dshot": 0.01,
+     "cal_accepted": 1045,
+     "test_cov": 0.714,
+     "test_shots": 330.112,
+     "test_risk": 0.0700280112044818,
+     "test_risk_held": true,
+     "mean_shots_accepted": 215.48459383753502,
+     "mean_shots_not_accepted": 616.2797202797203,
+     "share_shots_not_accepted": 0.5339278790228771,
+     "n_accepted": 714,
+     "n_early_deferral": 149,
+     "n_not_accepted_at_last_stage": 137,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 540,
+      "256": 87,
+      "512": 52,
+      "1024": 35
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 67,
+      "256": 57,
+      "512": 25,
+      "1024": 137
+     },
+     "frac_stopped_before_last_stage": 0.828,
+     "faithfulness": {
+      "n_accepted": 714,
+      "n_i": 1,
+      "n_ii": 0,
+      "n_iii": 1,
+      "rate_i": 0.0014005602240896359,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0014005602240896359
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.3644,
+     "dshot": 0.01,
+     "cal_accepted": 1043,
+     "test_cov": 0.712,
+     "test_shots": 304.192,
+     "test_risk": 0.0702247191011236,
+     "test_risk_held": true,
+     "mean_shots_accepted": 172.85393258426967,
+     "mean_shots_not_accepted": 628.8888888888889,
+     "share_shots_not_accepted": 0.5954134231011993,
+     "n_accepted": 712,
+     "n_early_deferral": 147,
+     "n_not_accepted_at_last_stage": 141,
+     "stop_stage_accepted": {
+      "64": 443,
+      "128": 100,
+      "256": 84,
+      "512": 52,
+      "1024": 33
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 67,
+      "256": 50,
+      "512": 30,
+      "1024": 141
+     },
+     "frac_stopped_before_last_stage": 0.826,
+     "faithfulness": {
+      "n_accepted": 712,
+      "n_i": 1,
+      "n_ii": 0,
+      "n_iii": 1,
+      "rate_i": 0.0014044943820224719,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0014044943820224719
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": -0.01200000000000001,
+    "shots_diff": -123.00800000000001,
+    "dominance": "neither"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.702,
+    "CP4": 0.714,
+    "CPM": 0.712
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": -0.01200000000000001
+  },
+  {
+   "seed": 15,
+   "alpha": 0.1168,
+   "widths": {
+    "0.9": {
+     "128": 0.052744253284044404,
+     "256": 0.03703489666672034,
+     "512": 0.026133196882217172,
+     "1024": 0.01888005658502261
+    },
+    "0.95": {
+     "128": 0.06548933031035015,
+     "256": 0.045519425173702666,
+     "512": 0.03238219358260735,
+     "1024": 0.02321142119463023
+    },
+    "0.99": {
+     "128": 0.0912963992842488,
+     "256": 0.0635749548008826,
+     "512": 0.04494618198770595,
+     "1024": 0.03223117101545943
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.2267,
+     "dshot_slot": 0.05,
+     "cal_accepted": 1331,
+     "test_cov": 0.891,
+     "test_shots": 177.92,
+     "test_risk": 0.12008978675645342,
+     "test_risk_held": false,
+     "mean_shots_accepted": 145.81369248035915,
+     "mean_shots_not_accepted": 440.3669724770642,
+     "share_shots_not_accepted": 0.2697841726618705,
+     "n_accepted": 891,
+     "n_early_deferral": 78,
+     "n_not_accepted_at_last_stage": 31,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 837,
+      "256": 35,
+      "512": 11,
+      "1024": 8
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 47,
+      "256": 22,
+      "512": 9,
+      "1024": 31
+     },
+     "frac_stopped_before_last_stage": 0.961,
+     "faithfulness": {
+      "n_accepted": 891,
+      "n_i": 3,
+      "n_ii": 0,
+      "n_iii": 3,
+      "rate_i": 0.003367003367003367,
+      "rate_ii": 0.0,
+      "rate_iii": 0.003367003367003367
+     },
+     "beta": 0.95
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.1922,
+     "dshot": 0.05,
+     "cal_accepted": 1331,
+     "test_cov": 0.888,
+     "test_shots": 231.68,
+     "test_risk": 0.11824324324324324,
+     "test_risk_held": false,
+     "mean_shots_accepted": 157.981981981982,
+     "mean_shots_not_accepted": 816.0,
+     "share_shots_not_accepted": 0.39447513812154694,
+     "n_accepted": 888,
+     "n_early_deferral": 38,
+     "n_not_accepted_at_last_stage": 74,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 810,
+      "256": 41,
+      "512": 23,
+      "1024": 14
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 15,
+      "512": 23,
+      "1024": 74
+     },
+     "frac_stopped_before_last_stage": 0.912,
+     "faithfulness": {
+      "n_accepted": 888,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.1922,
+     "dshot": 0.05,
+     "cal_accepted": 1328,
+     "test_cov": 0.886,
+     "test_shots": 187.968,
+     "test_risk": 0.11851015801354402,
+     "test_risk_held": false,
+     "mean_shots_accepted": 103.80135440180587,
+     "mean_shots_not_accepted": 842.1052631578947,
+     "share_shots_not_accepted": 0.5107252298263534,
+     "n_accepted": 886,
+     "n_early_deferral": 36,
+     "n_not_accepted_at_last_stage": 78,
+     "stop_stage_accepted": {
+      "64": 747,
+      "128": 65,
+      "256": 38,
+      "512": 21,
+      "1024": 15
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 9,
+      "512": 27,
+      "1024": 78
+     },
+     "frac_stopped_before_last_stage": 0.907,
+     "faithfulness": {
+      "n_accepted": 886,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.0030000000000000027,
+    "shots_diff": -53.76000000000002,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.891,
+    "CP4": 0.888,
+    "CPM": 0.886
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.0030000000000000027
+  },
+  {
+   "seed": 16,
+   "alpha": 0.11200000000000002,
+   "widths": {
+    "0.9": {
+     "128": 0.053102560184331016,
+     "256": 0.03790294613898026,
+     "512": 0.026479461869918976,
+     "1024": 0.019039489917246417
+    },
+    "0.95": {
+     "128": 0.0655620990058264,
+     "256": 0.0465642068183557,
+     "512": 0.03309724407732685,
+     "1024": 0.023501911177214868
+    },
+    "0.99": {
+     "128": 0.09274913570420042,
+     "256": 0.06466778316497689,
+     "512": 0.04695965176184177,
+     "1024": 0.03336631908737941
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.2956,
+     "dshot_slot": 0.1,
+     "cal_accepted": 1229,
+     "test_cov": 0.836,
+     "test_shots": 176.768,
+     "test_risk": 0.08253588516746412,
+     "test_risk_held": true,
+     "mean_shots_accepted": 150.20095693779905,
+     "mean_shots_not_accepted": 312.1951219512195,
+     "share_shots_not_accepted": 0.28964518464880523,
+     "n_accepted": 836,
+     "n_early_deferral": 139,
+     "n_not_accepted_at_last_stage": 25,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 783,
+      "256": 27,
+      "512": 16,
+      "1024": 10
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 102,
+      "256": 25,
+      "512": 12,
+      "1024": 25
+     },
+     "frac_stopped_before_last_stage": 0.965,
+     "faithfulness": {
+      "n_accepted": 836,
+      "n_i": 3,
+      "n_ii": 0,
+      "n_iii": 3,
+      "rate_i": 0.0035885167464114833,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0035885167464114833
+     },
+     "beta": 0.9
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.2611,
+     "dshot": 0.05,
+     "cal_accepted": 1224,
+     "test_cov": 0.826,
+     "test_shots": 255.616,
+     "test_risk": 0.08232445520581114,
+     "test_risk_held": true,
+     "mean_shots_accepted": 170.3050847457627,
+     "mean_shots_not_accepted": 660.5977011494252,
+     "share_shots_not_accepted": 0.4496745117676515,
+     "n_accepted": 826,
+     "n_early_deferral": 89,
+     "n_not_accepted_at_last_stage": 85,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 733,
+      "256": 45,
+      "512": 27,
+      "1024": 21
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 20,
+      "256": 39,
+      "512": 30,
+      "1024": 85
+     },
+     "frac_stopped_before_last_stage": 0.894,
+     "faithfulness": {
+      "n_accepted": 826,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.2267,
+     "dshot": 0.01,
+     "cal_accepted": 1234,
+     "test_cov": 0.832,
+     "test_shots": 247.04,
+     "test_risk": 0.0829326923076923,
+     "test_risk_held": true,
+     "mean_shots_accepted": 129.84615384615384,
+     "mean_shots_not_accepted": 827.4285714285714,
+     "share_shots_not_accepted": 0.5626943005181347,
+     "n_accepted": 832,
+     "n_early_deferral": 56,
+     "n_not_accepted_at_last_stage": 112,
+     "stop_stage_accepted": {
+      "64": 612,
+      "128": 106,
+      "256": 54,
+      "512": 39,
+      "1024": 21
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 17,
+      "512": 39,
+      "1024": 112
+     },
+     "frac_stopped_before_last_stage": 0.867,
+     "faithfulness": {
+      "n_accepted": 832,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.010000000000000009,
+    "shots_diff": -78.84800000000001,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.836,
+    "CP4": 0.826,
+    "CPM": 0.832
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.010000000000000009
+  },
+  {
+   "seed": 17,
+   "alpha": 0.1216,
+   "widths": {
+    "0.9": {
+     "128": 0.05333892051117639,
+     "256": 0.0376380475913972,
+     "512": 0.026608811770207092,
+     "1024": 0.019290387466369924
+    },
+    "0.95": {
+     "128": 0.06624156438122271,
+     "256": 0.047303395277085714,
+     "512": 0.033336332058308826,
+     "1024": 0.024320891411098836
+    },
+    "0.99": {
+     "128": 0.09451969050180341,
+     "256": 0.0657568803127553,
+     "512": 0.04664998519531533,
+     "1024": 0.033422386914075154
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.2267,
+     "dshot_slot": 0.05,
+     "cal_accepted": 1287,
+     "test_cov": 0.885,
+     "test_shots": 184.832,
+     "test_risk": 0.10508474576271186,
+     "test_risk_held": true,
+     "mean_shots_accepted": 151.43050847457627,
+     "mean_shots_not_accepted": 441.8782608695652,
+     "share_shots_not_accepted": 0.27493074792243766,
+     "n_accepted": 885,
+     "n_early_deferral": 84,
+     "n_not_accepted_at_last_stage": 31,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 827,
+      "256": 28,
+      "512": 19,
+      "1024": 11
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 49,
+      "256": 20,
+      "512": 15,
+      "1024": 31
+     },
+     "frac_stopped_before_last_stage": 0.958,
+     "faithfulness": {
+      "n_accepted": 885,
+      "n_i": 6,
+      "n_ii": 0,
+      "n_iii": 6,
+      "rate_i": 0.006779661016949152,
+      "rate_ii": 0.0,
+      "rate_iii": 0.006779661016949152
+     },
+     "beta": 0.95
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.1922,
+     "dshot": 0.01,
+     "cal_accepted": 1268,
+     "test_cov": 0.873,
+     "test_shots": 273.28,
+     "test_risk": 0.10194730813287514,
+     "test_risk_held": true,
+     "mean_shots_accepted": 181.3699885452463,
+     "mean_shots_not_accepted": 905.0708661417323,
+     "share_shots_not_accepted": 0.4206088992974239,
+     "n_accepted": 873,
+     "n_early_deferral": 28,
+     "n_not_accepted_at_last_stage": 99,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 757,
+      "256": 52,
+      "512": 34,
+      "1024": 30
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 3,
+      "512": 25,
+      "1024": 99
+     },
+     "frac_stopped_before_last_stage": 0.871,
+     "faithfulness": {
+      "n_accepted": 873,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.1922,
+     "dshot": 0.05,
+     "cal_accepted": 1277,
+     "test_cov": 0.88,
+     "test_shots": 201.984,
+     "test_risk": 0.10227272727272728,
+     "test_risk_held": true,
+     "mean_shots_accepted": 115.78181818181818,
+     "mean_shots_not_accepted": 834.1333333333333,
+     "share_shots_not_accepted": 0.4955640050697085,
+     "n_accepted": 880,
+     "n_early_deferral": 38,
+     "n_not_accepted_at_last_stage": 82,
+     "stop_stage_accepted": {
+      "64": 728,
+      "128": 60,
+      "256": 40,
+      "512": 31,
+      "1024": 21
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 13,
+      "512": 25,
+      "1024": 82
+     },
+     "frac_stopped_before_last_stage": 0.897,
+     "faithfulness": {
+      "n_accepted": 880,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.01200000000000001,
+    "shots_diff": -88.44799999999998,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.885,
+    "CP4": 0.873,
+    "CPM": 0.88
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.01200000000000001
+  },
+  {
+   "seed": 18,
+   "alpha": 0.1168,
+   "widths": {
+    "0.9": {
+     "128": 0.053342742586908944,
+     "256": 0.037944667191438713,
+     "512": 0.026869693008954476,
+     "1024": 0.018980530466123035
+    },
+    "0.95": {
+     "128": 0.06737826264629,
+     "256": 0.047056154465306345,
+     "512": 0.03377660352963342,
+     "1024": 0.023555431698071887
+    },
+    "0.99": {
+     "128": 0.09589905751700527,
+     "256": 0.06756528751065113,
+     "512": 0.046577359704197574,
+     "1024": 0.03338939378096706
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.1233,
+     "dshot_slot": 0.01,
+     "cal_accepted": 1346,
+     "test_cov": 0.894,
+     "test_shots": 243.968,
+     "test_risk": 0.1185682326621924,
+     "test_risk_held": false,
+     "mean_shots_accepted": 160.64429530201343,
+     "mean_shots_not_accepted": 946.7169811320755,
+     "share_shots_not_accepted": 0.41133263378803775,
+     "n_accepted": 894,
+     "n_early_deferral": 16,
+     "n_not_accepted_at_last_stage": 90,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 812,
+      "256": 35,
+      "512": 34,
+      "1024": 13
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 0,
+      "512": 16,
+      "1024": 90
+     },
+     "frac_stopped_before_last_stage": 0.897,
+     "faithfulness": {
+      "n_accepted": 894,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     },
+     "beta": 0.99
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.0889,
+     "dshot": 0.01,
+     "cal_accepted": 1344,
+     "test_cov": 0.894,
+     "test_shots": 263.296,
+     "test_risk": 0.1185682326621924,
+     "test_risk_held": false,
+     "mean_shots_accepted": 173.1006711409396,
+     "mean_shots_not_accepted": 1024.0,
+     "share_shots_not_accepted": 0.4122508507535245,
+     "n_accepted": 894,
+     "n_early_deferral": 0,
+     "n_not_accepted_at_last_stage": 106,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 777,
+      "256": 56,
+      "512": 42,
+      "1024": 19
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 0,
+      "512": 0,
+      "1024": 106
+     },
+     "frac_stopped_before_last_stage": 0.875,
+     "faithfulness": {
+      "n_accepted": 894,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.0889,
+     "dshot": 0.01,
+     "cal_accepted": 1345,
+     "test_cov": 0.895,
+     "test_shots": 219.584,
+     "test_risk": 0.11843575418994413,
+     "test_risk_held": false,
+     "mean_shots_accepted": 125.21117318435755,
+     "mean_shots_not_accepted": 1024.0,
+     "share_shots_not_accepted": 0.4896531623433401,
+     "n_accepted": 895,
+     "n_early_deferral": 0,
+     "n_not_accepted_at_last_stage": 105,
+     "stop_stage_accepted": {
+      "64": 689,
+      "128": 91,
+      "256": 48,
+      "512": 48,
+      "1024": 19
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 0,
+      "256": 0,
+      "512": 0,
+      "1024": 105
+     },
+     "frac_stopped_before_last_stage": 0.876,
+     "faithfulness": {
+      "n_accepted": 895,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": 0.0,
+    "shots_diff": -19.328000000000003,
+    "dominance": "VQ_dominates"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.894,
+    "CP4": 0.894,
+    "CPM": 0.895
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": 0.0
+  },
+  {
+   "seed": 19,
+   "alpha": 0.09280000000000001,
+   "widths": {
+    "0.9": {
+     "128": 0.052823325453362546,
+     "256": 0.03694029015179173,
+     "512": 0.025783884277722737,
+     "1024": 0.01832077405941305
+    },
+    "0.95": {
+     "128": 0.06566248810148063,
+     "256": 0.0460521972979814,
+     "512": 0.032105202664264386,
+     "1024": 0.02286119659596478
+    },
+    "0.99": {
+     "128": 0.09083967770455781,
+     "256": 0.06414934157099801,
+     "512": 0.04425686624899885,
+     "1024": 0.03296366197330592
+    }
+   },
+   "families": {
+    "VQ": {
+     "certified": true,
+     "lambda": 0.3644,
+     "dshot_slot": 0.01,
+     "cal_accepted": 1133,
+     "test_cov": 0.746,
+     "test_shots": 268.032,
+     "test_risk": 0.07238605898123325,
+     "test_risk_held": true,
+     "mean_shots_accepted": 175.87131367292224,
+     "mean_shots_not_accepted": 538.7086614173228,
+     "share_shots_not_accepted": 0.5105062082139447,
+     "n_accepted": 746,
+     "n_early_deferral": 151,
+     "n_not_accepted_at_last_stage": 103,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 651,
+      "256": 45,
+      "512": 29,
+      "1024": 21
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 99,
+      "256": 31,
+      "512": 21,
+      "1024": 103
+     },
+     "frac_stopped_before_last_stage": 0.876,
+     "faithfulness": {
+      "n_accepted": 746,
+      "n_i": 1,
+      "n_ii": 0,
+      "n_iii": 1,
+      "rate_i": 0.0013404825737265416,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0013404825737265416
+     },
+     "beta": 0.99
+    },
+    "CP4": {
+     "certified": true,
+     "lambda": 0.33,
+     "dshot": 0.01,
+     "cal_accepted": 1141,
+     "test_cov": 0.753,
+     "test_shots": 322.304,
+     "test_risk": 0.07304116865869854,
+     "test_risk_held": true,
+     "mean_shots_accepted": 201.26427622841965,
+     "mean_shots_not_accepted": 691.3036437246964,
+     "share_shots_not_accepted": 0.5297855440826053,
+     "n_accepted": 753,
+     "n_early_deferral": 111,
+     "n_not_accepted_at_last_stage": 136,
+     "stop_stage_accepted": {
+      "64": 0,
+      "128": 608,
+      "256": 66,
+      "512": 47,
+      "1024": 32
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 38,
+      "256": 42,
+      "512": 31,
+      "1024": 136
+     },
+     "frac_stopped_before_last_stage": 0.832,
+     "faithfulness": {
+      "n_accepted": 753,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    },
+    "CPM": {
+     "certified": true,
+     "lambda": 0.33,
+     "dshot": 0.01,
+     "cal_accepted": 1139,
+     "test_cov": 0.753,
+     "test_shots": 294.016,
+     "test_risk": 0.07304116865869854,
+     "test_risk_held": true,
+     "mean_shots_accepted": 159.7875166002656,
+     "mean_shots_not_accepted": 703.2226720647774,
+     "share_shots_not_accepted": 0.5907705703090989,
+     "n_accepted": 753,
+     "n_early_deferral": 107,
+     "n_not_accepted_at_last_stage": 140,
+     "stop_stage_accepted": {
+      "64": 486,
+      "128": 125,
+      "256": 64,
+      "512": 45,
+      "1024": 33
+     },
+     "stop_stage_not_accepted": {
+      "64": 0,
+      "128": 33,
+      "256": 46,
+      "512": 28,
+      "1024": 140
+     },
+     "frac_stopped_before_last_stage": 0.827,
+     "faithfulness": {
+      "n_accepted": 753,
+      "n_i": 0,
+      "n_ii": 0,
+      "n_iii": 0,
+      "rate_i": 0.0,
+      "rate_ii": 0.0,
+      "rate_iii": 0.0
+     }
+    }
+   },
+   "paired_VQ_minus_CP4": {
+    "cov_diff": -0.007000000000000006,
+    "shots_diff": -54.27199999999999,
+    "dominance": "neither"
+   },
+   "cov_uncertified_as_0": {
+    "VQ": 0.746,
+    "CP4": 0.753,
+    "CPM": 0.753
+   },
+   "cov_diff_VQ_minus_CP4_uncertified_as_0": -0.007000000000000006
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+# Versions that produced the stored results (Python 3.12.13, Windows 10).
+# Core: enough for reproduce.py, the analysis scripts, the tests and retraining.
+numpy==2.5.2
+scipy==1.18.0
+scikit-learn==1.9.0
+pandas==3.0.5
+matplotlib==3.11.1
+pennylane==0.45.1
+torch==2.13.0
+joblib==1.5.3
+psutil==7.2.2
+pytest==9.1.1
+
+# The stored results were produced with the CUDA 12.6 build of PyTorch (2.13.0+cu126); the training
+# runner pins CPU threads and does not need a GPU.
+#
+# Not needed for the paper's tables and figures:
+#   qiskit, qiskit-ibm-runtime   hardware scripts (scripts/10_experiments/qpu_*.py, cc_s41_*)
+#   pymupdf, python-pptx, lxml, pillow   editable-slide tooling for the schematic figures

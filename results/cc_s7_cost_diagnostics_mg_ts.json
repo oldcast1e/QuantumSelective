@@ -1,0 +1,1787 @@
+{
+ "config": {
+  "tag": "mg_ts",
+  "plan": "docs/03_protocols/06_audit_response_plan_v10.md section 4 (S7)",
+  "split": "test (descriptive statistic, used once)",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "skipped_seeds_ladder_not_certified": [],
+  "source_of_lambda_dshot": "cc_a2_real_task_gain_mg_ts.json per_seed[].ladder",
+  "fixed_Ms": [
+   64,
+   128,
+   256,
+   512,
+   1024
+  ],
+  "no_information_tolerance": 1e-09,
+  "theory": {
+   "note_files_sha256": {
+    "docs/01_narrative/03_theory_measurement_cost_v01.md": "d39445ffb382b7218ff78e5f0e5a2980666db23ae41b25b45ba61a6b9e232daa",
+    "docs/01_narrative/03_theory_measurement_cost_v02.md": "37f9d2afa3056349804c8b44d1d55e85ad52e6f993d4770399b0b3cf8aa11975"
+   },
+   "proof_audit": "docs/05_review/09_fable_proof_audit_measurement_cost_v01.md",
+   "item_c_form": "theorem F1 (b) of note v02 = proof-audit 09 R3 (a), kappa-free Phi form; dual form F1 (a) not computed (not re-audited)"
+  },
+  "labels": {
+   "c_F1_phi.empirical_plugin_value": "empirical plug-in value (test-split distribution)",
+   "c_F1_phi.asymptotic_baseline_Phi_B_over_Lambda": "asymptotic baseline: the delta -> 0 limit baseline, not a limit that holds at the experiment's delta",
+   "b_U.*.U": "same-lambda slack (common-threshold caveat of proposition A); not a bound on the gain at the certified threshold; computed without Monte Carlo error over the measurement randomness, estimates the population U",
+   "d_shots": "exact by the dynamic programme; the one-sided identity M_S (1 - cov) is not used for E"
+  }
+ },
+ "provenance": {
+  "script_and_modules_sha256": {
+   "cc_s7_cost_diagnostics.py": "32a852af29ebf9ec5b7c677e61bda9cbf150f19bfb2367dc5ec588c077ab2290",
+   "cc_ladder_dp.py": "ce9fb7c3d94ca5d464848e225f045d0dc08a41e8953c9c2ac821959349cc8f47",
+   "cc_e2_heterogeneity.py": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+   "cc_risk_control.py": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a"
+  },
+  "dumps_sha256": {
+   "cc_mg_ts_seed0.npz": "6534083bc6e98ac4f7c7d257250f9b0b71de2953ac082b0791389f8796777555",
+   "cc_mg_ts_seed1.npz": "d790e56130a59bec9108d2540ecb2ccc57e0137c60edaf6f49ab6acf75f81a31",
+   "cc_mg_ts_seed2.npz": "420b90443186b940133b5125c81a0bb02d8322f58466e21c57388754e2c6d59e",
+   "cc_mg_ts_seed3.npz": "4c6bfd5f54ad2ee2c5a91ddf0ccd7ba15d8bbd769baf7c9e6e80946f4a060b68",
+   "cc_mg_ts_seed4.npz": "518dd2e643a0cd53fbd23f4b372ff635f1a509622d970a4cc7cb685fce197e89",
+   "cc_mg_ts_seed5.npz": "c5608762c469b0b2656c1d54f445d323834df36b5d598cfa02670bd4a978847f",
+   "cc_mg_ts_seed6.npz": "ab32618b99c36fef4a913d15f2c54e731672d57f7a4554a6421691d2c3c701e0",
+   "cc_mg_ts_seed7.npz": "ef75c53efcdec1625f83b7c88be61213370c57bdf8845a86e9062bc648c6f8fe",
+   "cc_mg_ts_seed8.npz": "6d168776e1d1c7f904c5bf0b1add57662d48e3dc9b9d8ee15ddc36af8b4a929e",
+   "cc_mg_ts_seed9.npz": "4c9f720c7d3ec9ec08260d9ee86664712bea665d1389c42c0ec829634128cde6",
+   "cc_mg_ts_seed10.npz": "04e72683ddb0b4031c1fa1f6616d66b5f619fdc3b2ce19d317338dbc8b9e9b4b",
+   "cc_mg_ts_seed11.npz": "cc484c5d9b2597ba7afea75b561b3cc8de3c1454a8fcc18ccd6ba5a28426fa6b",
+   "cc_mg_ts_seed12.npz": "59e9df89bb2c4c1403e822c7fb9561fb9795f5e4c4b0a1692ecbbb43c37444ff",
+   "cc_mg_ts_seed13.npz": "80c5889ef83fd93b0010b501f24835a5c627d476704ebc5d2df36059a2f292a5",
+   "cc_mg_ts_seed14.npz": "6466d26797ee1f5e0f6d017068ef399688d2639a0c2a4708dd6b0ad7d824c979",
+   "cc_mg_ts_seed15.npz": "a9d4826f28e1936e6f5c46b360ebeb4ab785e16d8bb585c54cf03a7e6256c7c7",
+   "cc_mg_ts_seed16.npz": "29dc06a721ed02046478e97b88d432d3de90982b0521c690b0aac62078b7941f",
+   "cc_mg_ts_seed17.npz": "1be1b90e30ff3fc79727e52d23bf8d566fb9f07578387ef97c22d1783b2fe999",
+   "cc_mg_ts_seed18.npz": "4ffbba51187270b0d0978bd86fe04a665caea378c7da1b319ffd2c5d0a6502cb",
+   "cc_mg_ts_seed19.npz": "1ed2b35ccc413f4065a847200f99a3ac2ffae6a79d28fac04f7536968d4570e8"
+  },
+  "a2_file_sha256": "b16c39ab3cfc4a9b73804cf4c6d21f91a24ab178932aa24703742ecc20123ee1",
+  "python": "3.12.13",
+  "numpy": "2.5.2",
+  "scipy": "1.18.0",
+  "omp_num_threads": "1",
+  "elapsed_sec": 144.8
+ },
+ "summary": {
+  "n_seeds": 20,
+  "C_star": {
+   "mean": 0.8371010638297871,
+   "sd": 0.045811792387657056,
+   "min": 0.7402925531914893,
+   "max": 0.8997340425531914
+  },
+  "U": {
+   "ladder_E": {
+    "mean": 0.08009474534196938,
+    "sd": 0.013202518668412428,
+    "min": 0.056522564748789667,
+    "max": 0.10552495851605827
+   },
+   "fixed_M64": {
+    "mean": 0.29303189253915657,
+    "sd": 0.04315951505570043,
+    "min": 0.2106352249730494,
+    "max": 0.36167692844716154
+   },
+   "fixed_M128": {
+    "mean": 0.1937781090352452,
+    "sd": 0.030992553187163215,
+    "min": 0.12603085085350135,
+    "max": 0.2322368743669522
+   },
+   "fixed_M256": {
+    "mean": 0.1367185189133455,
+    "sd": 0.02273031757394756,
+    "min": 0.09229890995992243,
+    "max": 0.16997382984270734
+   },
+   "fixed_M512": {
+    "mean": 0.09608691044950446,
+    "sd": 0.01729862954961956,
+    "min": 0.06228997627889862,
+    "max": 0.12446703658280209
+   },
+   "fixed_M1024": {
+    "mean": 0.06696606640425198,
+    "sd": 0.012368581078380007,
+    "min": 0.04474438109096222,
+    "max": 0.09116838292916127
+   }
+  },
+  "cov_exact": {
+   "ladder_E": {
+    "mean": 0.7571723861317783,
+    "sd": 0.04484901094232455,
+    "min": 0.6563664837716857,
+    "max": 0.8216615557743936
+   },
+   "fixed_M64": {
+    "mean": 0.5443791786771801,
+    "sd": 0.06232591168291112,
+    "min": 0.383920961375711,
+    "max": 0.640706970879958
+   },
+   "fixed_M128": {
+    "mean": 0.6436444350293486,
+    "sd": 0.05122920621226188,
+    "min": 0.5156868418626757,
+    "max": 0.7265157022745151
+   },
+   "fixed_M256": {
+    "mean": 0.7006014561863501,
+    "sd": 0.04781703917269312,
+    "min": 0.5855762708047448,
+    "max": 0.7745722843231021
+   },
+   "fixed_M512": {
+    "mean": 0.741177097741178,
+    "sd": 0.04611835260625384,
+    "min": 0.6347423131818825,
+    "max": 0.8118007039260845
+   },
+   "fixed_M1024": {
+    "mean": 0.7702597126690826,
+    "sd": 0.04498137556338939,
+    "min": 0.6703460563459704,
+    "max": 0.8334764162411012
+   }
+  },
+  "E_N_accepted": {
+   "mean": 126.12852048074812,
+   "sd": 10.478464327307176,
+   "min": 105.86608072608479,
+   "max": 141.2449177294211
+  },
+  "W": {
+   "mean": 218.09926908044764,
+   "sd": 30.884890187423526,
+   "min": 167.3311157843102,
+   "max": 275.4729158841367
+  },
+  "B": {
+   "mean": 344.2277895611958,
+   "sd": 35.383481376848145,
+   "min": 286.6422865766111,
+   "max": 405.59836777109035
+  },
+  "share_not_accepted": {
+   "mean": 0.6316362181178803,
+   "sd": 0.03169790719995867,
+   "min": 0.5837628417731292,
+   "max": 0.6974388504866491
+  },
+  "F1_phi": {
+   "mean": 0.8285966314854832,
+   "sd": 0.043755931388113095,
+   "min": 0.7310366885929489,
+   "max": 0.8828239428485074
+  },
+  "trivial": {
+   "mean": 0.8415121675531914,
+   "sd": 0.04469471032003918,
+   "min": 0.7428896276595744,
+   "max": 0.9007367021276595
+  },
+  "difference": {
+   "mean": 0.012915536067708122,
+   "sd": 0.0043933516391614896,
+   "min": 0.0059172179644055856,
+   "max": 0.02141256526359736
+  },
+  "asymptotic_baseline": {
+   "mean": 0.8182498690255405,
+   "sd": 0.04404699311622089,
+   "min": 0.7239970057225638,
+   "max": 0.873893256310533
+  },
+  "n_no_information": 0,
+  "n_bound_holds": 20,
+  "max_abs_propA_residual": 1.942890293094024e-16
+ },
+ "per_seed": [
+  {
+   "lambda": 0.2611,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.7454787234042554,
+   "a_K": {
+    "P_K_pos": 0.7454787234042554,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 2.0054547211772214e-11,
+     "0.1": 0.0032812315100554344,
+     "0.25": 0.018300803578143718,
+     "0.5": 0.05934381113340267,
+     "0.75": 0.12220422705297954,
+     "0.9": 0.17979635920033266,
+     "1.0": 0.29192501931604264
+    },
+    "mean_K_given_K_pos": 0.0770738776784332,
+    "W0plus_mean_1_over_K": 6656255.357332011,
+    "K_max_theory": 0.46116282458025365
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.08916890364068712,
+     "cov_exact": 0.6563664837716857,
+     "eps": 5.666400811759465e-05,
+     "propA_residual": 1.1102230246251565e-16
+    },
+    "fixed_M64": {
+     "U": 0.36167692844716154,
+     "cov_exact": 0.383920961375711,
+     "eps": 0.00011916641861712895,
+     "propA_residual": -5.551115123125783e-17
+    },
+    "fixed_M128": {
+     "U": 0.22992547610455624,
+     "cov_exact": 0.5156868418626757,
+     "eps": 0.00013359456297656856,
+     "propA_residual": 2.7755575615628914e-17
+    },
+    "fixed_M256": {
+     "U": 0.1599807186652933,
+     "cov_exact": 0.5855762708047448,
+     "eps": 7.826606578273282e-05,
+     "propA_residual": -2.7755575615628914e-17
+    },
+    "fixed_M512": {
+     "U": 0.1107893980244375,
+     "cov_exact": 0.6347423131818825,
+     "eps": 5.298780206473656e-05,
+     "propA_residual": 1.3877787807814457e-16
+    },
+    "fixed_M1024": {
+     "U": 0.07517688723066347,
+     "cov_exact": 0.6703460563459704,
+     "eps": 4.422017237858692e-05,
+     "propA_residual": 2.7755575615628914e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 137.18811577551858,
+    "W_E_N_not_accepted": 268.41025199557174,
+    "B_expected_shots": 405.59836777109035,
+    "share_not_accepted": 0.6617636394115269
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.7343916540120475,
+    "trivial_ceiling": 0.7480239361702128,
+    "difference": 0.013632282158165254,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.7269042440864205,
+    "ladder_exact_coverage": 0.6563664837716857,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 0,
+   "a2_ladder_test_cov_one_draw": 0.6554521276595745,
+   "a2_ladder_test_shots_one_draw": 407.4297872340426
+  },
+  {
+   "lambda": 0.2611,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.7402925531914893,
+   "a_K": {
+    "P_K_pos": 0.7402925531914893,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 9.750072735143747e-09,
+     "0.1": 0.004137881549137977,
+     "0.25": 0.02354449764827323,
+     "0.5": 0.07755787614231241,
+     "0.75": 0.15805263065653197,
+     "0.9": 0.23214362773729283,
+     "1.0": 0.39272039525792085
+    },
+    "mean_K_given_K_pos": 0.09979462178015235,
+    "W0plus_mean_1_over_K": 19284.038640877716,
+    "K_max_theory": 0.46116282458025365
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.07870959399573808,
+     "cov_exact": 0.6616382725719613,
+     "eps": 5.5313376210042466e-05,
+     "propA_residual": 1.3877787807814457e-17
+    },
+    "fixed_M64": {
+     "U": 0.31115496424922856,
+     "cov_exact": 0.4292558456252467,
+     "eps": 0.00011825668298592538,
+     "propA_residual": 0.0
+    },
+    "fixed_M128": {
+     "U": 0.19887178104208114,
+     "cov_exact": 0.5415515668078806,
+     "eps": 0.0001307946584724164,
+     "propA_residual": -2.7755575615628914e-17
+    },
+    "fixed_M256": {
+     "U": 0.13971492253639625,
+     "cov_exact": 0.600653324248828,
+     "eps": 7.569359373492109e-05,
+     "propA_residual": 0.0
+    },
+    "fixed_M512": {
+     "U": 0.09764744521302844,
+     "cov_exact": 0.6426962055438792,
+     "eps": 5.1097565418259395e-05,
+     "propA_residual": -2.7755575615628914e-17
+    },
+    "fixed_M1024": {
+     "U": 0.06657385717367756,
+     "cov_exact": 0.6737618173587471,
+     "eps": 4.312134093529924e-05,
+     "propA_residual": 1.3877787807814457e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 124.1306346648882,
+    "W_E_N_not_accepted": 262.2858639347205,
+    "B_expected_shots": 386.4164985996087,
+    "share_not_accepted": 0.6787646616675443
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.7310366885929489,
+    "trivial_ceiling": 0.7428896276595744,
+    "difference": 0.011852939066625545,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.7239970057225638,
+    "ladder_exact_coverage": 0.6616382725719613,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 1,
+   "a2_ladder_test_cov_one_draw": 0.6614361702127659,
+   "a2_ladder_test_shots_one_draw": 384.78297872340426
+  },
+  {
+   "lambda": 0.1578,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.8485372340425532,
+   "a_K": {
+    "P_K_pos": 0.8485372340425532,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 3.218858309082996e-10,
+     "0.1": 0.003359761962447437,
+     "0.25": 0.023349730801897506,
+     "0.5": 0.08760069183901062,
+     "0.75": 0.1737231657852075,
+     "0.9": 0.24652040062150968,
+     "1.0": 0.40276091740761594
+    },
+    "mean_K_given_K_pos": 0.10803931117181689,
+    "W0plus_mean_1_over_K": 420181.97138678475,
+    "K_max_theory": 0.5466255278971781
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.09561967011035034,
+     "cov_exact": 0.7529771908702363,
+     "eps": 5.962693803353814e-05,
+     "propA_residual": 1.1102230246251565e-16
+    },
+    "fixed_M64": {
+     "U": 0.33609055836980184,
+     "cov_exact": 0.5125715001816754,
+     "eps": 0.00012482450892401753,
+     "propA_residual": 0.0
+    },
+    "fixed_M128": {
+     "U": 0.22537170333345624,
+     "cov_exact": 0.6232846638879547,
+     "eps": 0.00011913317885767647,
+     "propA_residual": -2.7755575615628914e-17
+    },
+    "fixed_M256": {
+     "U": 0.1591074666982182,
+     "cov_exact": 0.6895190542849257,
+     "eps": 8.928694059071241e-05,
+     "propA_residual": 5.551115123125783e-17
+    },
+    "fixed_M512": {
+     "U": 0.11520437185080809,
+     "cov_exact": 0.7333897074700038,
+     "eps": 5.684527825852431e-05,
+     "propA_residual": -1.1102230246251565e-16
+    },
+    "fixed_M1024": {
+     "U": 0.08240360362169465,
+     "cov_exact": 0.766177304592574,
+     "eps": 4.367417171543473e-05,
+     "propA_residual": -4.163336342344337e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 134.64873613377608,
+    "W_E_N_not_accepted": 242.4948129458161,
+    "B_expected_shots": 377.14354907959216,
+    "share_not_accepted": 0.6429774910312469
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8314448809729886,
+    "trivial_ceiling": 0.8500518617021277,
+    "difference": 0.018606980729139022,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8228351932402528,
+    "ladder_exact_coverage": 0.7529771908702363,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 2,
+   "a2_ladder_test_cov_one_draw": 0.7522606382978724,
+   "a2_ladder_test_shots_one_draw": 376.74893617021274
+  },
+  {
+   "lambda": 0.1922,
+   "dshot": 0.05,
+   "n_test": 7520,
+   "Lambda": 2.995732273553991,
+   "C_star": 0.8320478723404255,
+   "a_K": {
+    "P_K_pos": 0.8320478723404255,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 1.0145820667337342e-09,
+     "0.1": 0.0035091210094022212,
+     "0.25": 0.019623597751063204,
+     "0.5": 0.06007219774000949,
+     "0.75": 0.1357815404569852,
+     "0.9": 0.2190068235239435,
+     "1.0": 0.4681251638827139
+    },
+    "mean_K_given_K_pos": 0.08803900597600926,
+    "W0plus_mean_1_over_K": 157379.8831262694,
+    "K_max_theory": 0.5173468407562563
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.07843293079249412,
+     "cov_exact": 0.7539119800455241,
+     "eps": 0.0002970384975927005,
+     "propA_residual": 5.551115123125783e-17
+    },
+    "fixed_M64": {
+     "U": 0.3066701432753642,
+     "cov_exact": 0.5259481247405752,
+     "eps": 0.0005703956755139097,
+     "propA_residual": 1.1102230246251565e-16
+    },
+    "fixed_M128": {
+     "U": 0.19378903424597696,
+     "cov_exact": 0.6388222126152798,
+     "eps": 0.0005633745208313581,
+     "propA_residual": 1.1102230246251565e-16
+    },
+    "fixed_M256": {
+     "U": 0.13132442556504847,
+     "cov_exact": 0.7011154580145136,
+     "eps": 0.0003920112391365066,
+     "propA_residual": 0.0
+    },
+    "fixed_M512": {
+     "U": 0.09006030420147795,
+     "cov_exact": 0.7422801247834562,
+     "eps": 0.0002925566445085934,
+     "propA_residual": 1.3877787807814457e-17
+    },
+    "fixed_M1024": {
+     "U": 0.06197741323549762,
+     "cov_exact": 0.770297143523114,
+     "eps": 0.00022668441818606382,
+     "propA_residual": 2.7755575615628914e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 131.68849375612191,
+    "W_E_N_not_accepted": 210.70733153361755,
+    "B_expected_shots": 342.3958252897395,
+    "share_not_accepted": 0.615391064874446
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8309938037981092,
+    "trivial_ceiling": 0.8404454787234042,
+    "difference": 0.009451674925295084,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8150202476287772,
+    "ladder_exact_coverage": 0.7539119800455241,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 3,
+   "a2_ladder_test_cov_one_draw": 0.7526595744680851,
+   "a2_ladder_test_shots_one_draw": 341.07234042553193
+  },
+  {
+   "lambda": 0.1578,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.856781914893617,
+   "a_K": {
+    "P_K_pos": 0.856781914893617,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 5.18451328519558e-12,
+     "0.1": 0.003859888001227607,
+     "0.25": 0.02314818443038276,
+     "0.5": 0.08527169170712962,
+     "0.75": 0.18390410146571967,
+     "0.9": 0.2679139806699405,
+     "1.0": 0.4397973313207063
+    },
+    "mean_K_given_K_pos": 0.1125979679801773,
+    "W0plus_mean_1_over_K": 25663234.227887694,
+    "K_max_theory": 0.5466255278971781
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.09253772414678135,
+     "cov_exact": 0.7643021645028877,
+     "eps": 5.7973756052122704e-05,
+     "propA_residual": 8.326672684688674e-17
+    },
+    "fixed_M64": {
+     "U": 0.3450370096944083,
+     "cov_exact": 0.5118640612354598,
+     "eps": 0.00011915603625097762,
+     "propA_residual": -1.6653345369377348e-16
+    },
+    "fixed_M128": {
+     "U": 0.2322368743669522,
+     "cov_exact": 0.6246595581125106,
+     "eps": 0.00011451758584572831,
+     "propA_residual": -8.326672684688674e-17
+    },
+    "fixed_M256": {
+     "U": 0.16103577510971173,
+     "cov_exact": 0.6958328279913915,
+     "eps": 8.668820748630365e-05,
+     "propA_residual": 1.1102230246251565e-16
+    },
+    "fixed_M512": {
+     "U": 0.11405791455916618,
+     "cov_exact": 0.7427799310586986,
+     "eps": 5.593072424768334e-05,
+     "propA_residual": -5.551115123125783e-17
+    },
+    "fixed_M1024": {
+     "U": 0.07804148745743784,
+     "cov_exact": 0.7787841805489971,
+     "eps": 4.375311281798754e-05,
+     "propA_residual": 1.3877787807814457e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 141.2449177294211,
+    "W_E_N_not_accepted": 231.44097645840728,
+    "B_expected_shots": 372.68589418782835,
+    "share_not_accepted": 0.6210081467203702
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8434972393406877,
+    "trivial_ceiling": 0.8582140957446808,
+    "difference": 0.014716856403993117,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8360035418408033,
+    "ladder_exact_coverage": 0.7643021645028877,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 4,
+   "a2_ladder_test_cov_one_draw": 0.7631648936170212,
+   "a2_ladder_test_shots_one_draw": 371.17446808510635
+  },
+  {
+   "lambda": 0.1922,
+   "dshot": 0.05,
+   "n_test": 7520,
+   "Lambda": 2.995732273553991,
+   "C_star": 0.8276595744680851,
+   "a_K": {
+    "P_K_pos": 0.8276595744680851,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 1.1494106513439421e-10,
+     "0.1": 0.0051249294232012235,
+     "0.25": 0.027551450156841597,
+     "0.5": 0.08418382984659994,
+     "0.75": 0.16654480189215265,
+     "0.9": 0.26432067378513024,
+     "1.0": 0.47648311039191826
+    },
+    "mean_K_given_K_pos": 0.11029101926289939,
+    "W0plus_mean_1_over_K": 1211223.5219430744,
+    "K_max_theory": 0.5173468407562563
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.06510466053881367,
+     "cov_exact": 0.7628556103581078,
+     "eps": 0.00030069642883637075,
+     "propA_residual": 5.551115123125783e-17
+    },
+    "fixed_M64": {
+     "U": 0.25254044898887373,
+     "cov_exact": 0.5756948664857435,
+     "eps": 0.0005757410065321528,
+     "propA_residual": 0.0
+    },
+    "fixed_M128": {
+     "U": 0.15825445405641683,
+     "cov_exact": 0.6699740838901916,
+     "eps": 0.000568963478523412,
+     "propA_residual": 8.326672684688674e-17
+    },
+    "fixed_M256": {
+     "U": 0.10860713859020438,
+     "cov_exact": 0.7194497538396872,
+     "eps": 0.000397317961806518,
+     "propA_residual": 4.163336342344337e-17
+    },
+    "fixed_M512": {
+     "U": 0.07478535745701415,
+     "cov_exact": 0.7531721509920096,
+     "eps": 0.0002979339809386873,
+     "propA_residual": 5.551115123125783e-17
+    },
+    "fixed_M1024": {
+     "U": 0.05166379365662724,
+     "cov_exact": 0.7762268517865155,
+     "eps": 0.00023107097505767232,
+     "propA_residual": 5.551115123125783e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 117.35980896711915,
+    "W_E_N_not_accepted": 199.47072981731333,
+    "B_expected_shots": 316.83053878443246,
+    "share_not_accepted": 0.6295817650110765
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8279459400262649,
+    "trivial_ceiling": 0.8362765957446808,
+    "difference": 0.008330655718415958,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8137837721297236,
+    "ladder_exact_coverage": 0.7628556103581078,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 5,
+   "a2_ladder_test_cov_one_draw": 0.7601063829787233,
+   "a2_ladder_test_shots_one_draw": 317.6595744680851
+  },
+  {
+   "lambda": 0.2267,
+   "dshot": 0.05,
+   "n_test": 7520,
+   "Lambda": 2.995732273553991,
+   "C_star": 0.8022606382978723,
+   "a_K": {
+    "P_K_pos": 0.8022606382978723,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 2.2163281378009283e-09,
+     "0.1": 0.00423656280819948,
+     "0.25": 0.025553992956797486,
+     "0.5": 0.09458980032147896,
+     "0.75": 0.19206914265383182,
+     "0.9": 0.2657673221602005,
+     "1.0": 0.3995825519857549
+    },
+    "mean_K_given_K_pos": 0.11679585271056457,
+    "W0plus_mean_1_over_K": 72246.67927194937,
+    "K_max_theory": 0.4888195435033759
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.06696305523968374,
+     "cov_exact": 0.7356367724197446,
+     "eps": 0.00033918936155591124,
+     "propA_residual": -8.326672684688674e-17
+    },
+    "fixed_M64": {
+     "U": 0.241961111198945,
+     "cov_exact": 0.5609010799205566,
+     "eps": 0.0006015528216292806,
+     "propA_residual": -2.7755575615628914e-17
+    },
+    "fixed_M128": {
+     "U": 0.157820487524427,
+     "cov_exact": 0.6450697570333809,
+     "eps": 0.0006296062599355244,
+     "propA_residual": -5.551115123125783e-17
+    },
+    "fixed_M256": {
+     "U": 0.10927419299685553,
+     "cov_exact": 0.6934578949414342,
+     "eps": 0.00047144964041743174,
+     "propA_residual": 2.7755575615628914e-17
+    },
+    "fixed_M512": {
+     "U": 0.0784744564099039,
+     "cov_exact": 0.72408874079626,
+     "eps": 0.00030255890829153565,
+     "propA_residual": -1.3877787807814457e-17
+    },
+    "fixed_M1024": {
+     "U": 0.053222626773164014,
+     "cov_exact": 0.7493211982877669,
+     "eps": 0.00028318676305866405,
+     "propA_residual": 6.938893903907228e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 112.90769591320915,
+    "W_E_N_not_accepted": 205.399440246269,
+    "B_expected_shots": 318.30713615947815,
+    "share_not_accepted": 0.6452869474574388
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8037428590446973,
+    "trivial_ceiling": 0.8121476063829787,
+    "difference": 0.008404747338281338,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.7880974659301175,
+    "ladder_exact_coverage": 0.7356367724197446,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 6,
+   "a2_ladder_test_cov_one_draw": 0.7356382978723405,
+   "a2_ladder_test_shots_one_draw": 316.68936170212766
+  },
+  {
+   "lambda": 0.0889,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.8997340425531914,
+   "a_K": {
+    "P_K_pos": 0.8997340425531914,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 1.5326919282503712e-08,
+     "0.1": 0.004053432082416042,
+     "0.25": 0.029652334342196076,
+     "0.5": 0.11071932400305666,
+     "0.75": 0.22923159634540258,
+     "0.9": 0.32551432171079075,
+     "1.0": 0.5563193185070002
+    },
+    "mean_K_given_K_pos": 0.14116911560200623,
+    "W0plus_mean_1_over_K": 17654.016437024537,
+    "K_max_theory": 0.607979168190067
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.0944895799719173,
+     "cov_exact": 0.8053098338686767,
+     "eps": 6.537128740252799e-05,
+     "propA_residual": -4.163336342344337e-17
+    },
+    "fixed_M64": {
+     "U": 0.3160342091570415,
+     "cov_exact": 0.5838378398215068,
+     "eps": 0.00013800642535684546,
+     "propA_residual": -5.551115123125783e-17
+    },
+    "fixed_M128": {
+     "U": 0.21789359581288592,
+     "cov_exact": 0.6819605596622886,
+     "eps": 0.00012011292198294853,
+     "propA_residual": -1.6653345369377348e-16
+    },
+    "fixed_M256": {
+     "U": 0.1578019855029892,
+     "cov_exact": 0.7420129472874266,
+     "eps": 8.089023722436725e-05,
+     "propA_residual": 0.0
+    },
+    "fixed_M512": {
+     "U": 0.11387619856046317,
+     "cov_exact": 0.7859179770217324,
+     "eps": 6.013302900411378e-05,
+     "propA_residual": 0.0
+    },
+    "fixed_M1024": {
+     "U": 0.07962137083126498,
+     "cov_exact": 0.8201656895036281,
+     "eps": 5.301778170159145e-05,
+     "propA_residual": -5.551115123125783e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 131.78649790459514,
+    "W_E_N_not_accepted": 199.36273011847553,
+    "B_expected_shots": 331.1492280230707,
+    "share_not_accepted": 0.6020329001177264
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8819793093512903,
+    "trivial_ceiling": 0.9007367021276595,
+    "difference": 0.01875739277636923,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.873893256310533,
+    "ladder_exact_coverage": 0.8053098338686767,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 7,
+   "a2_ladder_test_cov_one_draw": 0.8074468085106383,
+   "a2_ladder_test_shots_one_draw": 330.2893617021277
+  },
+  {
+   "lambda": 0.1578,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.8781914893617021,
+   "a_K": {
+    "P_K_pos": 0.8781914893617021,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 3.450170163502269e-10,
+     "0.1": 0.006102730486095415,
+     "0.25": 0.03193231661799538,
+     "0.5": 0.0912821564002805,
+     "0.75": 0.16173862391576738,
+     "0.9": 0.23910355312509085,
+     "1.0": 0.45911023981205473
+    },
+    "mean_K_given_K_pos": 0.1079570972608426,
+    "W0plus_mean_1_over_K": 393974.8282764002,
+    "K_max_theory": 0.5466255278971781
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.07475317605815994,
+     "cov_exact": 0.8034878961029562,
+     "eps": 4.9582799414052574e-05,
+     "propA_residual": -1.3877787807814457e-17
+    },
+    "fixed_M64": {
+     "U": 0.32919305506584556,
+     "cov_exact": 0.5491000950733417,
+     "eps": 0.00010166077748509768,
+     "propA_residual": -5.551115123125783e-17
+    },
+    "fixed_M128": {
+     "U": 0.20369907546204002,
+     "cov_exact": 0.6745903608390001,
+     "eps": 9.794693933804204e-05,
+     "propA_residual": -2.7755575615628914e-17
+    },
+    "fixed_M256": {
+     "U": 0.1343054837600202,
+     "cov_exact": 0.7439603185615922,
+     "eps": 7.431295991025509e-05,
+     "propA_residual": 0.0
+    },
+    "fixed_M512": {
+     "U": 0.0926297677511473,
+     "cov_exact": 0.7856096569417708,
+     "eps": 4.793533121600298e-05,
+     "propA_residual": 4.163336342344337e-17
+    },
+    "fixed_M1024": {
+     "U": 0.06349630441337778,
+     "cov_exact": 0.8147325363101694,
+     "eps": 3.735136184512584e-05,
+     "propA_residual": 5.551115123125783e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 136.97415124764143,
+    "W_E_N_not_accepted": 192.73792416863998,
+    "B_expected_shots": 329.71207541628144,
+    "share_not_accepted": 0.5845643473181766
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8662409817289387,
+    "trivial_ceiling": 0.8794095744680851,
+    "difference": 0.01316859273914639,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8601107977801506,
+    "ladder_exact_coverage": 0.8034878961029562,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 8,
+   "a2_ladder_test_cov_one_draw": 0.8018617021276596,
+   "a2_ladder_test_shots_one_draw": 329.131914893617
+  },
+  {
+   "lambda": 0.2267,
+   "dshot": 0.1,
+   "n_test": 7520,
+   "Lambda": 2.302585092994046,
+   "C_star": 0.7852393617021277,
+   "a_K": {
+    "P_K_pos": 0.7852393617021277,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 1.2149471597479094e-08,
+     "0.1": 0.004776709102346144,
+     "0.25": 0.025008604036426296,
+     "0.5": 0.0853283240192366,
+     "0.75": 0.17179506229493,
+     "0.9": 0.24644575259152415,
+     "1.0": 0.3660535556926543
+    },
+    "mean_K_given_K_pos": 0.10661175970204674,
+    "W0plus_mean_1_over_K": 18022.044514217418,
+    "K_max_theory": 0.4888195435033759
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.056522564748789667,
+     "cov_exact": 0.729365067281059,
+     "eps": 0.0006482703277209796,
+     "propA_residual": 4.163336342344337e-17
+    },
+    "fixed_M64": {
+     "U": 0.2106352249730494,
+     "cov_exact": 0.5757807621850952,
+     "eps": 0.001176625456017033,
+     "propA_residual": 1.3877787807814457e-16
+    },
+    "fixed_M128": {
+     "U": 0.12603085085350135,
+     "cov_exact": 0.6607105846754926,
+     "eps": 0.0015020738268661518,
+     "propA_residual": -8.326672684688674e-17
+    },
+    "fixed_M256": {
+     "U": 0.09229890995992243,
+     "cov_exact": 0.6937776084116976,
+     "eps": 0.0008371566694922805,
+     "propA_residual": 1.3877787807814457e-17
+    },
+    "fixed_M512": {
+     "U": 0.06228997627889862,
+     "cov_exact": 0.7236397397457836,
+     "eps": 0.0006903543225545313,
+     "propA_residual": 6.938893903907228e-17
+    },
+    "fixed_M1024": {
+     "U": 0.04474438109096222,
+     "cov_exact": 0.7409714865866703,
+     "eps": 0.0004765059755048986,
+     "propA_residual": 6.245004513516506e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 105.86608072608479,
+    "W_E_N_not_accepted": 183.593561085501,
+    "B_expected_shots": 289.4596418115858,
+    "share_not_accepted": 0.6342630701001322
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8007982075675093,
+    "trivial_ceiling": 0.8067154255319149,
+    "difference": 0.0059172179644055856,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.773140128596991,
+    "ladder_exact_coverage": 0.729365067281059,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 9,
+   "a2_ladder_test_cov_one_draw": 0.7303191489361702,
+   "a2_ladder_test_shots_one_draw": 285.5659574468085
+  },
+  {
+   "lambda": 0.2611,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.8025265957446809,
+   "a_K": {
+    "P_K_pos": 0.8025265957446809,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 2.7845701788348437e-09,
+     "0.1": 0.00560278503296838,
+     "0.25": 0.032213139717084505,
+     "0.5": 0.10810041338611859,
+     "0.75": 0.19538277528713627,
+     "0.9": 0.25998131981491024,
+     "1.0": 0.4010140361492951
+    },
+    "mean_K_given_K_pos": 0.12105598477635843,
+    "W0plus_mean_1_over_K": 54918.94126206254,
+    "K_max_theory": 0.46116282458025365
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.07328980501306182,
+     "cov_exact": 0.7292836688949624,
+     "eps": 4.687816334345585e-05,
+     "propA_residual": 8.326672684688674e-17
+    },
+    "fixed_M64": {
+     "U": 0.2779544130506507,
+     "cov_exact": 0.5246699878100402,
+     "eps": 9.780511601012845e-05,
+     "propA_residual": 1.6653345369377348e-16
+    },
+    "fixed_M128": {
+     "U": 0.17964963171453444,
+     "cov_exact": 0.6229870427707662,
+     "eps": 0.00011007874061995695,
+     "propA_residual": 1.942890293094024e-16
+    },
+    "fixed_M256": {
+     "U": 0.128377742924096,
+     "cov_exact": 0.6742136496219542,
+     "eps": 6.479680136936722e-05,
+     "propA_residual": 5.551115123125783e-17
+    },
+    "fixed_M512": {
+     "U": 0.09014808948517335,
+     "cov_exact": 0.7124225806972193,
+     "eps": 4.4074437711840655e-05,
+     "propA_residual": 6.938893903907228e-17
+    },
+    "fixed_M1024": {
+     "U": 0.06250494364302461,
+     "cov_exact": 0.7400585418259549,
+     "eps": 3.688972429859954e-05,
+     "propA_residual": -6.938893903907228e-18
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 119.59887554261879,
+    "W_E_N_not_accepted": 215.32247495851846,
+    "B_expected_shots": 334.9213505011372,
+    "share_not_accepted": 0.6429045942766415
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.7923191525250165,
+    "trivial_ceiling": 0.8045013297872341,
+    "difference": 0.012182177262217597,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.7860278378756087,
+    "ladder_exact_coverage": 0.7292836688949624,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 10,
+   "a2_ladder_test_cov_one_draw": 0.7271276595744681,
+   "a2_ladder_test_shots_one_draw": 337.4212765957447
+  },
+  {
+   "lambda": 0.1233,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.836436170212766,
+   "a_K": {
+    "P_K_pos": 0.836436170212766,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 3.408343974637746e-10,
+     "0.1": 0.002734485964307939,
+     "0.25": 0.02109442435895445,
+     "0.5": 0.10640718525399112,
+     "0.75": 0.2499849947372787,
+     "0.9": 0.3597074530736559,
+     "1.0": 0.5057093828888894
+    },
+    "mean_K_given_K_pos": 0.14655345570829942,
+    "W0plus_mean_1_over_K": 540659.9993667982,
+    "K_max_theory": 0.5768763988945589
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.10552495851605827,
+     "cov_exact": 0.7309834805818983,
+     "eps": 7.226888519063067e-05,
+     "propA_residual": -1.3877787807814457e-17
+    },
+    "fixed_M64": {
+     "U": 0.31123587026136645,
+     "cov_exact": 0.5253591249253848,
+     "eps": 0.0001588249739852762,
+     "propA_residual": -5.551115123125783e-17
+    },
+    "fixed_M128": {
+     "U": 0.22594372144311115,
+     "cov_exact": 0.6106335286098941,
+     "eps": 0.0001410798402392677,
+     "propA_residual": 0.0
+    },
+    "fixed_M256": {
+     "U": 0.16997382984270734,
+     "cov_exact": 0.6665601058781507,
+     "eps": 9.776550809223228e-05,
+     "propA_residual": 1.1102230246251565e-16
+    },
+    "fixed_M512": {
+     "U": 0.12446703658280209,
+     "cov_exact": 0.7120451774377984,
+     "eps": 7.604380783444103e-05,
+     "propA_residual": -8.326672684688674e-17
+    },
+    "fixed_M1024": {
+     "U": 0.09116838292916127,
+     "cov_exact": 0.745315841067505,
+     "eps": 4.8053783900379764e-05,
+     "propA_residual": 2.7755575615628914e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 127.10125801783929,
+    "W_E_N_not_accepted": 275.4729158841367,
+    "B_expected_shots": 402.574173901976,
+    "share_not_accepted": 0.6842786590458543
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.816659243247041,
+    "trivial_ceiling": 0.8380718085106383,
+    "difference": 0.02141256526359736,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8075273951409511,
+    "ladder_exact_coverage": 0.7309834805818983,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 11,
+   "a2_ladder_test_cov_one_draw": 0.7336436170212766,
+   "a2_ladder_test_shots_one_draw": 402.78297872340426
+  },
+  {
+   "lambda": 0.1578,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.8001329787234043,
+   "a_K": {
+    "P_K_pos": 0.8001329787234043,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 3.5894191022708684e-09,
+     "0.1": 0.004951265030768842,
+     "0.25": 0.03388462463553718,
+     "0.5": 0.1228562868649363,
+     "0.75": 0.23677373142175528,
+     "0.9": 0.3252145321372631,
+     "1.0": 0.4805331208498464
+    },
+    "mean_K_given_K_pos": 0.1451494156734095,
+    "W0plus_mean_1_over_K": 52672.771356755446,
+    "K_max_theory": 0.5466255278971781
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.0759435274898009,
+     "cov_exact": 0.7242512290767473,
+     "eps": 6.177784314397311e-05,
+     "propA_residual": 1.3877787807814457e-17
+    },
+    "fixed_M64": {
+     "U": 0.2638717938516084,
+     "cov_exact": 0.5363946104164209,
+     "eps": 0.0001334255446251253,
+     "propA_residual": 1.1102230246251565e-16
+    },
+    "fixed_M128": {
+     "U": 0.17879433692409283,
+     "cov_exact": 0.6214618025675768,
+     "eps": 0.00012316076826551816,
+     "propA_residual": 1.942890293094024e-16
+    },
+    "fixed_M256": {
+     "U": 0.12660143400132207,
+     "cov_exact": 0.6736227345902085,
+     "eps": 9.11898681262386e-05,
+     "propA_residual": -5.551115123125783e-17
+    },
+    "fixed_M512": {
+     "U": 0.09206125157788851,
+     "cov_exact": 0.7081299012168509,
+     "eps": 5.817407133519001e-05,
+     "propA_residual": 2.7755575615628914e-17
+    },
+    "fixed_M1024": {
+     "U": 0.06501797271210585,
+     "cov_exact": 0.7351602106430979,
+     "eps": 4.520463179954317e-05,
+     "propA_residual": 6.938893903907228e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 114.98431210945623,
+    "W_E_N_not_accepted": 265.05229303433265,
+    "B_expected_shots": 380.03660514378885,
+    "share_not_accepted": 0.6974388504866491
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.7905933102557098,
+    "trivial_ceiling": 0.8021316489361703,
+    "difference": 0.011538338680460503,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.7843322505596146,
+    "ladder_exact_coverage": 0.7242512290767473,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 12,
+   "a2_ladder_test_cov_one_draw": 0.7252659574468086,
+   "a2_ladder_test_shots_one_draw": 379.4382978723404
+  },
+  {
+   "lambda": 0.1578,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.8593085106382978,
+   "a_K": {
+    "P_K_pos": 0.8593085106382978,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 5.639593132610997e-09,
+     "0.1": 0.005071298404866837,
+     "0.25": 0.0300237782733892,
+     "0.5": 0.09969372016945259,
+     "0.75": 0.21026706953502428,
+     "0.9": 0.3026221922838565,
+     "1.0": 0.49792818619771034
+    },
+    "mean_K_given_K_pos": 0.12948239905625097,
+    "W0plus_mean_1_over_K": 31615.89711664976,
+    "K_max_theory": 0.5466255278971781
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.08133655172338712,
+     "cov_exact": 0.77803205356014,
+     "eps": 6.0094645229279434e-05,
+     "propA_residual": -5.551115123125783e-17
+    },
+    "fixed_M64": {
+     "U": 0.31188688067427933,
+     "cov_exact": 0.5475422043958116,
+     "eps": 0.00012057443179296247,
+     "propA_residual": -1.1102230246251565e-16
+    },
+    "fixed_M128": {
+     "U": 0.20409363815266615,
+     "cov_exact": 0.6553317146930303,
+     "eps": 0.00011684220739865748,
+     "propA_residual": 2.7755575615628914e-17
+    },
+    "fixed_M256": {
+     "U": 0.13910123412777092,
+     "cov_exact": 0.720296811732255,
+     "eps": 8.953522172803829e-05,
+     "propA_residual": -8.326672684688674e-17
+    },
+    "fixed_M512": {
+     "U": 0.09879360722108511,
+     "cov_exact": 0.7605738408814467,
+     "eps": 5.893746423397466e-05,
+     "propA_residual": -5.551115123125783e-17
+    },
+    "fixed_M1024": {
+     "U": 0.06983133442308137,
+     "cov_exact": 0.7895244214326045,
+     "eps": 4.7245217388015764e-05,
+     "propA_residual": -1.3877787807814457e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 130.30981651099066,
+    "W_E_N_not_accepted": 217.92279705298333,
+    "B_expected_shots": 348.232613563974,
+    "share_not_accepted": 0.6257966329536467
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8466338908236372,
+    "trivial_ceiling": 0.8607154255319148,
+    "difference": 0.014081534708277665,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8394599037870026,
+    "ladder_exact_coverage": 0.77803205356014,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 13,
+   "a2_ladder_test_cov_one_draw": 0.7776595744680851,
+   "a2_ladder_test_shots_one_draw": 348.72340425531917
+  },
+  {
+   "lambda": 0.1922,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.839627659574468,
+   "a_K": {
+    "P_K_pos": 0.839627659574468,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 3.8657919109629435e-08,
+     "0.1": 0.004524484847623168,
+     "0.25": 0.022350103948117064,
+     "0.5": 0.08831615888638952,
+     "0.75": 0.1752739937720696,
+     "0.9": 0.24165839968882707,
+     "1.0": 0.35989104810126865
+    },
+    "mean_K_given_K_pos": 0.10643318628384844,
+    "W0plus_mean_1_over_K": 10254.368233509478,
+    "K_max_theory": 0.5173468407562563
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.08676331654191619,
+     "cov_exact": 0.752913878774307,
+     "eps": 4.953574175527809e-05,
+     "propA_residual": 9.71445146547012e-17
+    },
+    "fixed_M64": {
+     "U": 0.33516438796767195,
+     "cov_exact": 0.5045718538340302,
+     "eps": 0.00010858222723411874,
+     "propA_residual": 0.0
+    },
+    "fixed_M128": {
+     "U": 0.22494874981658056,
+     "cov_exact": 0.6147878866506451,
+     "eps": 0.00010897689275759626,
+     "propA_residual": 0.0
+    },
+    "fixed_M256": {
+     "U": 0.16198247390544196,
+     "cov_exact": 0.6777023734053379,
+     "eps": 5.718773631170986e-05,
+     "propA_residual": -8.326672684688674e-17
+    },
+    "fixed_M512": {
+     "U": 0.10874841126331629,
+     "cov_exact": 0.7309245394257069,
+     "eps": 4.529111455511841e-05,
+     "propA_residual": -1.3877787807814457e-17
+    },
+    "fixed_M1024": {
+     "U": 0.07351023938809184,
+     "cov_exact": 0.7661528082121641,
+     "eps": 3.5388025787846326e-05,
+     "propA_residual": -8.326672684688674e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 140.508994185738,
+    "W_E_N_not_accepted": 229.3535449080963,
+    "B_expected_shots": 369.8625390938343,
+    "share_not_accepted": 0.620104824538365
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8267134033635266,
+    "trivial_ceiling": 0.8412313829787234,
+    "difference": 0.014517979615196741,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8195485416642899,
+    "ladder_exact_coverage": 0.752913878774307,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 14,
+   "a2_ladder_test_cov_one_draw": 0.7566489361702128,
+   "a2_ladder_test_shots_one_draw": 369.3787234042553
+  },
+  {
+   "lambda": 0.1578,
+   "dshot": 0.05,
+   "n_test": 7520,
+   "Lambda": 2.995732273553991,
+   "C_star": 0.8845744680851064,
+   "a_K": {
+    "P_K_pos": 0.8845744680851064,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 4.758548907336953e-09,
+     "0.1": 0.005694383316097083,
+     "0.25": 0.03121886846462221,
+     "0.5": 0.10647856428507833,
+     "0.75": 0.20725135867084266,
+     "0.9": 0.2775489519583428,
+     "1.0": 0.43471702876798224
+    },
+    "mean_K_given_K_pos": 0.1258442295499768,
+    "W0plus_mean_1_over_K": 37862.44607707158,
+    "K_max_theory": 0.5466255278971781
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.06318401090963408,
+     "cov_exact": 0.8216615557743936,
+     "eps": 0.00027109859892130925,
+     "propA_residual": 6.938893903907228e-17
+    },
+    "fixed_M64": {
+     "U": 0.2443478779577057,
+     "cov_exact": 0.640706970879958,
+     "eps": 0.00048038075255725905,
+     "propA_residual": 0.0
+    },
+    "fixed_M128": {
+     "U": 0.15851928762743092,
+     "cov_exact": 0.7265157022745151,
+     "eps": 0.00046052181683965823,
+     "propA_residual": 5.551115123125783e-17
+    },
+    "fixed_M256": {
+     "U": 0.11030787789308263,
+     "cov_exact": 0.7745722843231021,
+     "eps": 0.0003056941310782547,
+     "propA_residual": -5.551115123125783e-17
+    },
+    "fixed_M512": {
+     "U": 0.07304404902312606,
+     "cov_exact": 0.8118007039260845,
+     "eps": 0.0002702848641042119,
+     "propA_residual": 8.326672684688674e-17
+    },
+    "fixed_M1024": {
+     "U": 0.051273437036564444,
+     "cov_exact": 0.8334764162411012,
+     "eps": 0.0001753851925594008,
+     "propA_residual": 1.3183898417423734e-16
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 119.31117079230089,
+    "W_E_N_not_accepted": 167.3311157843102,
+    "B_expected_shots": 286.6422865766111,
+    "share_not_accepted": 0.5837628417731292
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8828239428485074,
+    "trivial_ceiling": 0.8903457446808511,
+    "difference": 0.007521801832343744,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8719293334569825,
+    "ladder_exact_coverage": 0.8216615557743936,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 15,
+   "a2_ladder_test_cov_one_draw": 0.8223404255319149,
+   "a2_ladder_test_shots_one_draw": 286.0936170212766
+  },
+  {
+   "lambda": 0.0889,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.8961436170212767,
+   "a_K": {
+    "P_K_pos": 0.8961436170212767,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 1.5342214303826858e-07,
+     "0.1": 0.00391890209877801,
+     "0.25": 0.02617881817022716,
+     "0.5": 0.10880516078432204,
+     "0.75": 0.22202634477319338,
+     "0.9": 0.3271795002329844,
+     "1.0": 0.5484292993230212
+    },
+    "mean_K_given_K_pos": 0.13812309088634453,
+    "W0plus_mean_1_over_K": 4078.9252268361483,
+    "K_max_theory": 0.607979168190067
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.09809976869689548,
+     "cov_exact": 0.7981088526079516,
+     "eps": 6.500428357042367e-05,
+     "propA_residual": -1.3877787807814457e-17
+    },
+    "fixed_M64": {
+     "U": 0.3254504323236813,
+     "cov_exact": 0.570833352008148,
+     "eps": 0.00014016731055267604,
+     "propA_residual": 0.0
+    },
+    "fixed_M128": {
+     "U": 0.22816233692778673,
+     "cov_exact": 0.6681017703035791,
+     "eps": 0.0001204902100893255,
+     "propA_residual": 1.6653345369377348e-16
+    },
+    "fixed_M256": {
+     "U": 0.1656616136075042,
+     "cov_exact": 0.7305618891840493,
+     "eps": 7.98857702770127e-05,
+     "propA_residual": 1.6653345369377348e-16
+    },
+    "fixed_M512": {
+     "U": 0.11868490061387396,
+     "cov_exact": 0.7775173616459223,
+     "eps": 5.8645238519670274e-05,
+     "propA_residual": 2.7755575615628914e-17
+    },
+    "fixed_M1024": {
+     "U": 0.08279334708867311,
+     "cov_exact": 0.8134019901221926,
+     "eps": 5.1720189589190565e-05,
+     "propA_residual": 1.249000902703301e-16
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 135.20191727290646,
+    "W_E_N_not_accepted": 206.7365349294581,
+    "B_expected_shots": 341.93845220236454,
+    "share_not_accepted": 0.6046015989073618
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8764043668066089,
+    "trivial_ceiling": 0.8971821808510639,
+    "difference": 0.020777814044455,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8681259412503332,
+    "ladder_exact_coverage": 0.7981088526079516,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 16,
+   "a2_ladder_test_cov_one_draw": 0.7966755319148936,
+   "a2_ladder_test_shots_one_draw": 342.72340425531917
+  },
+  {
+   "lambda": 0.1922,
+   "dshot": 0.01,
+   "n_test": 7520,
+   "Lambda": 4.605170185988092,
+   "C_star": 0.861436170212766,
+   "a_K": {
+    "P_K_pos": 0.861436170212766,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 4.337707241563581e-08,
+     "0.1": 0.005967959520183447,
+     "0.25": 0.030124456021238047,
+     "0.5": 0.11043693164647048,
+     "0.75": 0.21607347449292658,
+     "0.9": 0.30408520638495457,
+     "1.0": 0.46977828788138487
+    },
+    "mean_K_given_K_pos": 0.1338855602945056,
+    "W0plus_mean_1_over_K": 6404.746580342259,
+    "K_max_theory": 0.5173468407562563
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.07507882844421102,
+     "cov_exact": 0.7864014217706021,
+     "eps": 4.4080002047127975e-05,
+     "propA_residual": -4.163336342344337e-17
+    },
+    "fixed_M64": {
+     "U": 0.29970805810967177,
+     "cov_exact": 0.5618237890566442,
+     "eps": 9.567695355004206e-05,
+     "propA_residual": 5.551115123125783e-17
+    },
+    "fixed_M128": {
+     "U": 0.19815034184854824,
+     "cov_exact": 0.6633826805772265,
+     "eps": 9.68522130088727e-05,
+     "propA_residual": 1.1102230246251565e-16
+    },
+    "fixed_M256": {
+     "U": 0.1405331362706596,
+     "cov_exact": 0.7209540891130254,
+     "eps": 5.1055170919065114e-05,
+     "propA_residual": 5.551115123125783e-17
+    },
+    "fixed_M512": {
+     "U": 0.09399778266655555,
+     "cov_exact": 0.7674788945098924,
+     "eps": 4.0506963682084024e-05,
+     "propA_residual": 1.3877787807814457e-16
+    },
+    "fixed_M1024": {
+     "U": 0.06335520159910082,
+     "cov_exact": 0.7981126487959668,
+     "eps": 3.168018230177137e-05,
+     "propA_residual": 1.5265566588595902e-16
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 132.12748981203572,
+    "W_E_N_not_accepted": 197.4048326109875,
+    "B_expected_shots": 329.53232242302323,
+    "share_not_accepted": 0.5990454325071559
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8519202752553474,
+    "trivial_ceiling": 0.8628218085106383,
+    "difference": 0.010901533255290863,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8458369347738597,
+    "ladder_exact_coverage": 0.7864014217706021,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 17,
+   "a2_ladder_test_cov_one_draw": 0.7872340425531915,
+   "a2_ladder_test_shots_one_draw": 329.39574468085107
+  },
+  {
+   "lambda": 0.1578,
+   "dshot": 0.05,
+   "n_test": 7520,
+   "Lambda": 2.995732273553991,
+   "C_star": 0.8698138297872341,
+   "a_K": {
+    "P_K_pos": 0.8698138297872341,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 1.2337740513365973e-07,
+     "0.1": 0.005211445191669599,
+     "0.25": 0.030682524386804674,
+     "0.5": 0.12394513294885548,
+     "0.75": 0.24189258735538732,
+     "0.9": 0.3358617156295923,
+     "1.0": 0.49148204755839614
+    },
+    "mean_K_given_K_pos": 0.14747783584557247,
+    "W0plus_mean_1_over_K": 4681.0563636562865,
+    "K_max_theory": 0.5466255278971781
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.06516947715205264,
+     "cov_exact": 0.8049686484748773,
+     "eps": 0.00032429583969595117,
+     "propA_residual": 1.5265566588595902e-16
+    },
+    "fixed_M64": {
+     "U": 0.2327419065517101,
+     "cov_exact": 0.6376250237641526,
+     "eps": 0.0005531005286287486,
+     "propA_residual": 1.1102230246251565e-16
+    },
+    "fixed_M128": {
+     "U": 0.1575263448299913,
+     "cov_exact": 0.7128258942984328,
+     "eps": 0.0005384093411900526,
+     "propA_residual": 5.551115123125783e-17
+    },
+    "fixed_M256": {
+     "U": 0.11240969170974904,
+     "cov_exact": 0.7577709352550431,
+     "eps": 0.00036679717755800083,
+     "propA_residual": -8.326672684688674e-17
+    },
+    "fixed_M512": {
+     "U": 0.0751915716382148,
+     "cov_exact": 0.794956307372579,
+     "eps": 0.0003340492235599059,
+     "propA_residual": 1.5265566588595902e-16
+    },
+    "fixed_M1024": {
+     "U": 0.05330148699098424,
+     "cov_exact": 0.8167356525262924,
+     "eps": 0.00022330973004258144,
+     "propA_residual": 0.0
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 116.07136105868499,
+    "W_E_N_not_accepted": 182.44089747343608,
+    "B_expected_shots": 298.51225853212105,
+    "share_not_accepted": 0.6111671874734912
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8676968487997908,
+    "trivial_ceiling": 0.8763231382978723,
+    "difference": 0.00862628949808153,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8556176586640446,
+    "ladder_exact_coverage": 0.8049686484748773,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 18,
+   "a2_ladder_test_cov_one_draw": 0.8043882978723405,
+   "a2_ladder_test_shots_one_draw": 298.78297872340426
+  },
+  {
+   "lambda": 0.1233,
+   "dshot": 0.05,
+   "n_test": 7520,
+   "Lambda": 2.995732273553991,
+   "C_star": 0.8757978723404255,
+   "a_K": {
+    "P_K_pos": 0.8757978723404255,
+    "quantiles_of_K_given_K_pos": {
+     "0.0": 6.597095158973913e-09,
+     "0.1": 0.0029624855893434845,
+     "0.25": 0.027266141725139623,
+     "0.5": 0.12383641892116283,
+     "0.75": 0.2609940287662922,
+     "0.9": 0.35761174810336416,
+     "1.0": 0.5384896266078983
+    },
+    "mean_K_given_K_pos": 0.15510962292480954,
+    "W0plus_mean_1_over_K": 39546.03005205922,
+    "K_max_theory": 0.5768763988945589
+   },
+   "b_U": {
+    "ladder_E": {
+     "U": 0.08520280310895498,
+     "cov_exact": 0.7909916613268452,
+     "eps": 0.00039659209537465,
+     "propA_residual": 0.0
+    },
+    "fixed_M64": {
+     "U": 0.24728257661506733,
+     "cov_exact": 0.6291815198080998,
+     "eps": 0.0006662240827416051,
+     "propA_residual": 0.0
+    },
+    "fixed_M128": {
+     "U": 0.17588045861786727,
+     "cov_exact": 0.7005504884546508,
+     "eps": 0.0006330747320926733,
+     "propA_residual": 5.551115123125783e-17
+    },
+    "fixed_M256": {
+     "U": 0.12597032459991692,
+     "cov_exact": 0.7504187922376342,
+     "eps": 0.000591244497125491,
+     "propA_residual": -1.1102230246251565e-16
+    },
+    "fixed_M512": {
+     "U": 0.09678631861170812,
+     "cov_exact": 0.7793761001745817,
+     "eps": 0.00036454644586423685,
+     "propA_residual": -8.326672684688674e-17
+    },
+    "fixed_M1024": {
+     "U": 0.06964325678988494,
+     "cov_exact": 0.8064714576706189,
+     "eps": 0.00031684212007842383,
+     "propA_residual": 8.326672684688674e-17
+    }
+   },
+   "d_shots": {
+    "E_N_accepted": 113.56008149401626,
+    "W_E_N_not_accepted": 209.04435266836128,
+    "B_expected_shots": 322.6044341623775,
+    "share_not_accepted": 0.6479897066856258
+   },
+   "c_F1_phi": {
+    "empirical_plugin_value": 0.8680966313489993,
+    "trivial_ceiling": 0.8820079787234042,
+    "difference": 0.013911347374404914,
+    "no_information_at_this_delta_shot": false,
+    "asymptotic_baseline_Phi_B_over_Lambda": 0.8528059300717894,
+    "ladder_exact_coverage": 0.7909916613268452,
+    "bound_holds_for_ladder": true
+   },
+   "seed": 19,
+   "a2_ladder_test_cov_one_draw": 0.7970744680851064,
+   "a2_ladder_test_shots_one_draw": 321.9404255319149
+  }
+ ]
+}

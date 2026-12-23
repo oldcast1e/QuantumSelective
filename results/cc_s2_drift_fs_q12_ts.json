@@ -1,0 +1,3028 @@
+{
+  "config": {
+    "tag": "q12_ts",
+    "n_seeds": 20,
+    "eps_grid": [
+      0.0,
+      0.025,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "alpha_scale": 0.8,
+    "drift": "p' = (1 - eps) p + eps * 0.5 on the test probabilities only; calibration clean",
+    "level_fixed_sequence": 0.03333333333333333,
+    "level_bonferroni": 0.0016666666666666668,
+    "chain_labels": [
+      "ladder|dshot=0.01",
+      "ladder|dshot=0.05",
+      "ladder|dshot=0.1"
+    ],
+    "label": "procedure specification with part of the result already known (not a pre-specification)",
+    "role": "S2 does not choose the manuscript's main procedure; both procedures are always reported"
+  },
+  "provenance": {
+    "script": "scripts/20_analysis/cc_s2_ladder_fs.py",
+    "plan": "docs/03_protocols/06_audit_response_plan_v08.md section 3.2",
+    "created": "2026-11-16T12:31:02",
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "omp_num_threads": "2"
+  },
+  "deployed_configs": {
+    "fixed_sequence": {
+      "0": [
+        0.2947,
+        0.01
+      ],
+      "1": [
+        0.3863,
+        0.05
+      ],
+      "10": [
+        0.2337,
+        0.1
+      ],
+      "11": [
+        0.3253,
+        0.01
+      ],
+      "12": [
+        0.3558,
+        0.05
+      ],
+      "13": [
+        0.3253,
+        0.01
+      ],
+      "14": [
+        0.2947,
+        0.01
+      ],
+      "15": [
+        0.2337,
+        0.01
+      ],
+      "16": [
+        0.4474,
+        0.01
+      ],
+      "17": [
+        0.3863,
+        0.05
+      ],
+      "18": [
+        0.3253,
+        0.01
+      ],
+      "19": [
+        0.2337,
+        0.01
+      ],
+      "2": [
+        0.2642,
+        0.01
+      ],
+      "3": [
+        0.3253,
+        0.01
+      ],
+      "4": [
+        0.2337,
+        0.01
+      ],
+      "5": [
+        0.3253,
+        0.01
+      ],
+      "6": [
+        0.2947,
+        0.05
+      ],
+      "7": [
+        0.2947,
+        0.05
+      ],
+      "8": [
+        0.2947,
+        0.05
+      ],
+      "9": [
+        0.2337,
+        0.01
+      ]
+    },
+    "bonferroni": {
+      "0": [
+        0.3253,
+        0.01
+      ],
+      "1": [
+        0.4168,
+        0.01
+      ],
+      "10": [
+        0.2642,
+        0.05
+      ],
+      "11": [
+        0.3863,
+        0.01
+      ],
+      "12": [
+        0.3863,
+        0.01
+      ],
+      "13": [
+        0.3863,
+        0.01
+      ],
+      "14": [
+        0.3253,
+        0.01
+      ],
+      "15": [
+        0.2642,
+        0.01
+      ],
+      "16": [
+        0.5084,
+        0.05
+      ],
+      "17": [
+        0.4168,
+        0.01
+      ],
+      "18": [
+        0.3558,
+        0.01
+      ],
+      "19": [
+        0.2642,
+        0.01
+      ],
+      "2": [
+        0.2947,
+        0.01
+      ],
+      "3": [
+        0.3558,
+        0.01
+      ],
+      "4": [
+        0.2947,
+        0.05
+      ],
+      "5": [
+        0.3558,
+        0.01
+      ],
+      "6": [
+        0.3253,
+        0.01
+      ],
+      "7": [
+        0.3558,
+        0.05
+      ],
+      "8": [
+        0.3253,
+        0.01
+      ],
+      "9": [
+        0.2642,
+        0.01
+      ]
+    }
+  },
+  "certified_seeds": {
+    "fixed_sequence": 20,
+    "bonferroni": 20
+  },
+  "regression": {
+    "R2_e3_drift": {
+      "tolerance": 1e-12,
+      "by_eps": {
+        "0.0": {
+          "max_abs_diff_rows": {
+            "cov": 0.0,
+            "risk": 0.0,
+            "alpha": 0.0
+          },
+          "max_abs_diff_aggregates": {
+            "mean_cov": 0.0,
+            "mean_risk": 0.0,
+            "max_gap": 0.0
+          },
+          "violations_mine": 0,
+          "violations_stored": 0,
+          "n_mine": 20,
+          "n_stored": 20,
+          "seed_set_mismatch": [],
+          "nan_pattern_mismatch": 0,
+          "violated_flag_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "pass": true
+        },
+        "0.025": {
+          "max_abs_diff_rows": {
+            "cov": 0.0,
+            "risk": 0.0,
+            "alpha": 0.0
+          },
+          "max_abs_diff_aggregates": {
+            "mean_cov": 0.0,
+            "mean_risk": 0.0,
+            "max_gap": 0.0
+          },
+          "violations_mine": 0,
+          "violations_stored": 0,
+          "n_mine": 20,
+          "n_stored": 20,
+          "seed_set_mismatch": [],
+          "nan_pattern_mismatch": 0,
+          "violated_flag_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "pass": true
+        },
+        "0.05": {
+          "max_abs_diff_rows": {
+            "cov": 0.0,
+            "risk": 0.0,
+            "alpha": 0.0
+          },
+          "max_abs_diff_aggregates": {
+            "mean_cov": 0.0,
+            "mean_risk": 0.0,
+            "max_gap": 0.0
+          },
+          "violations_mine": 0,
+          "violations_stored": 0,
+          "n_mine": 20,
+          "n_stored": 20,
+          "seed_set_mismatch": [],
+          "nan_pattern_mismatch": 0,
+          "violated_flag_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "pass": true
+        },
+        "0.1": {
+          "max_abs_diff_rows": {
+            "cov": 0.0,
+            "risk": 0.0,
+            "alpha": 0.0
+          },
+          "max_abs_diff_aggregates": {
+            "mean_cov": 0.0,
+            "mean_risk": 0.0,
+            "max_gap": 0.0
+          },
+          "violations_mine": 0,
+          "violations_stored": 0,
+          "n_mine": 20,
+          "n_stored": 20,
+          "seed_set_mismatch": [],
+          "nan_pattern_mismatch": 0,
+          "violated_flag_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "pass": true
+        },
+        "0.15": {
+          "max_abs_diff_rows": {
+            "cov": 0.0,
+            "risk": 0.0,
+            "alpha": 0.0
+          },
+          "max_abs_diff_aggregates": {
+            "mean_cov": 0.0,
+            "mean_risk": 0.0,
+            "max_gap": 0.0
+          },
+          "violations_mine": 0,
+          "violations_stored": 0,
+          "n_mine": 20,
+          "n_stored": 20,
+          "seed_set_mismatch": [],
+          "nan_pattern_mismatch": 0,
+          "violated_flag_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "pass": true
+        },
+        "0.2": {
+          "max_abs_diff_rows": {
+            "cov": 0.0,
+            "risk": 0.0,
+            "alpha": 0.0
+          },
+          "max_abs_diff_aggregates": {
+            "mean_cov": 0.0,
+            "mean_risk": 0.0,
+            "max_gap": 0.0
+          },
+          "violations_mine": 0,
+          "violations_stored": 0,
+          "n_mine": 20,
+          "n_stored": 20,
+          "seed_set_mismatch": [],
+          "nan_pattern_mismatch": 0,
+          "violated_flag_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "pass": true
+        },
+        "0.3": {
+          "max_abs_diff_rows": {
+            "cov": 0.0,
+            "risk": 0.0,
+            "alpha": 0.0
+          },
+          "max_abs_diff_aggregates": {
+            "mean_cov": 0.0,
+            "mean_risk": 0.0,
+            "max_gap": 0.0
+          },
+          "violations_mine": 0,
+          "violations_stored": 0,
+          "n_mine": 20,
+          "n_stored": 20,
+          "seed_set_mismatch": [],
+          "nan_pattern_mismatch": 0,
+          "violated_flag_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "pass": true
+        }
+      },
+      "pass": true,
+      "max_abs_diff_overall": 0.0,
+      "stored": "cc_e3_drift_q12_ts.json"
+    }
+  },
+  "by_eps": {
+    "fixed_sequence": {
+      "0.0": {
+        "mean_cov": 0.8172458333333333,
+        "mean_risk": 0.148772249167099,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.0020319623971797873,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.8234166666666667,
+            "risk": 0.1507944540026313,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.7915,
+            "risk": 0.14571488734470414,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 10,
+            "cov": 0.8435,
+            "risk": 0.15402094447737602,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.1
+          },
+          {
+            "seed": 11,
+            "cov": 0.8083333333333333,
+            "risk": 0.1429896907216495,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.81125,
+            "risk": 0.14720082177709296,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 13,
+            "cov": 0.80425,
+            "risk": 0.14578800124339447,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.8103333333333333,
+            "risk": 0.14407651172357056,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.8545833333333334,
+            "risk": 0.15797172111165286,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.6910833333333334,
+            "risk": 0.1334860725913421,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.4474,
+            "dshot": 0.01
+          },
+          {
+            "seed": 17,
+            "cov": 0.7886666666666666,
+            "risk": 0.14507607776838546,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 18,
+            "cov": 0.8191666666666667,
+            "risk": 0.14832146490335707,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.85675,
+            "risk": 0.1568913529812275,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.846,
+            "risk": 0.15258077226162334,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.8065,
+            "risk": 0.14610456705930977,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.8188333333333333,
+            "risk": 0.15306330144514554,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 5,
+            "cov": 0.8208333333333333,
+            "risk": 0.14558375634517767,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.8529166666666667,
+            "risk": 0.15407914020517832,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 7,
+            "cov": 0.83675,
+            "risk": 0.1448062941938054,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.851,
+            "risk": 0.15716803760282022,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 9,
+            "cov": 0.80925,
+            "risk": 0.14972711358253527,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.025": {
+        "mean_cov": 0.8107958333333333,
+        "mean_risk": 0.1474103531987268,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.0023044658666142026,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.81575,
+            "risk": 0.14996424558177546,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.7824166666666666,
+            "risk": 0.14421131110874427,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 10,
+            "cov": 0.8383333333333334,
+            "risk": 0.15159045725646123,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.1
+          },
+          {
+            "seed": 11,
+            "cov": 0.8021666666666667,
+            "risk": 0.14149179306046125,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.8044166666666667,
+            "risk": 0.14513622707966436,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 13,
+            "cov": 0.7989166666666667,
+            "risk": 0.14540523625743193,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.8035833333333333,
+            "risk": 0.14134605413253137,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.8490833333333333,
+            "risk": 0.15771910884286977,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.671,
+            "risk": 0.13189269746646795,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.4474,
+            "dshot": 0.01
+          },
+          {
+            "seed": 17,
+            "cov": 0.781,
+            "risk": 0.14329918907383696,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 18,
+            "cov": 0.813,
+            "risk": 0.14739647396473965,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.8530833333333333,
+            "risk": 0.15541662596463807,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.8404166666666667,
+            "risk": 0.14992563212692117,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.7980833333333334,
+            "risk": 0.14336431032682467,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.8156666666666667,
+            "risk": 0.15304454434000817,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 5,
+            "cov": 0.8153333333333334,
+            "risk": 0.14421504497138185,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.8501666666666666,
+            "risk": 0.15359733385610663,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 7,
+            "cov": 0.8321666666666667,
+            "risk": 0.1439014620468656,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.8471666666666666,
+            "risk": 0.1568955341333858,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 9,
+            "cov": 0.8041666666666667,
+            "risk": 0.1483937823834197,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.05": {
+        "mean_cov": 0.8039125,
+        "mean_risk": 0.1463192893751894,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.0027118281698505498,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.8101666666666667,
+            "risk": 0.14873482822464512,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.7736666666666666,
+            "risk": 0.14239551917277035,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 10,
+            "cov": 0.8355833333333333,
+            "risk": 0.15198962800438814,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.1
+          },
+          {
+            "seed": 11,
+            "cov": 0.79475,
+            "risk": 0.1408199643493761,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.7993333333333333,
+            "risk": 0.1444954128440367,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 13,
+            "cov": 0.7921666666666667,
+            "risk": 0.1445402903429413,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.7979166666666667,
+            "risk": 0.14109660574412533,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.8425833333333334,
+            "risk": 0.156067649095045,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.6513333333333333,
+            "risk": 0.1299897645854657,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.4474,
+            "dshot": 0.01
+          },
+          {
+            "seed": 17,
+            "cov": 0.7730833333333333,
+            "risk": 0.1421795839172146,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 18,
+            "cov": 0.8039166666666666,
+            "risk": 0.14522649528350784,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.8495,
+            "risk": 0.15469884245634688,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.8376666666666667,
+            "risk": 0.1495224830879427,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.7883333333333333,
+            "risk": 0.14133192389006344,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.8081666666666667,
+            "risk": 0.15199010105176325,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 5,
+            "cov": 0.8083333333333333,
+            "risk": 0.14195876288659795,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.8435,
+            "risk": 0.15174866627148784,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 7,
+            "cov": 0.8274166666666667,
+            "risk": 0.1436196998690704,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.8419166666666666,
+            "risk": 0.15648817183014946,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 9,
+            "cov": 0.7989166666666667,
+            "risk": 0.1474913945968499,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.1": {
+        "mean_cov": 0.7873958333333334,
+        "mean_risk": 0.14362091793765736,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.006951906864712976,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.7886666666666666,
+            "risk": 0.14581572273879967,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.7536666666666667,
+            "risk": 0.14009287925696595,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 10,
+            "cov": 0.82675,
+            "risk": 0.14958169539360952,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.1
+          },
+          {
+            "seed": 11,
+            "cov": 0.779,
+            "risk": 0.1386392811296534,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.7831666666666667,
+            "risk": 0.14162587784635028,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 13,
+            "cov": 0.7750833333333333,
+            "risk": 0.14181270831093432,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.784,
+            "risk": 0.13977465986394558,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.82975,
+            "risk": 0.1540624686150447,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.607,
+            "risk": 0.1283635365183965,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.4474,
+            "dshot": 0.01
+          },
+          {
+            "seed": 17,
+            "cov": 0.7505,
+            "risk": 0.13946258050188762,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 18,
+            "cov": 0.78575,
+            "risk": 0.1422208081450843,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.8385833333333333,
+            "risk": 0.1514458908874093,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.8238333333333333,
+            "risk": 0.14606514262593567,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.7655,
+            "risk": 0.1382538645765295,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.7979166666666667,
+            "risk": 0.14830287206266318,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 5,
+            "cov": 0.7910833333333334,
+            "risk": 0.1393658485199621,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.83425,
+            "risk": 0.14963540105883527,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 7,
+            "cov": 0.816,
+            "risk": 0.14133986928104575,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.8303333333333334,
+            "risk": 0.15224809313528703,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 9,
+            "cov": 0.7870833333333334,
+            "risk": 0.14430915828480678,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.15": {
+        "mean_cov": 0.7671666666666667,
+        "mean_risk": 0.14073876582113617,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.007357948300427436,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.767,
+            "risk": 0.14254671881790526,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.7265,
+            "risk": 0.13718742830924524,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 10,
+            "cov": 0.815,
+            "risk": 0.14693251533742333,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.1
+          },
+          {
+            "seed": 11,
+            "cov": 0.7573333333333333,
+            "risk": 0.13512323943661972,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.7605833333333333,
+            "risk": 0.13892845403747123,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 13,
+            "cov": 0.755,
+            "risk": 0.1391832229580574,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.7691666666666667,
+            "risk": 0.13488624052004333,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.8125833333333333,
+            "risk": 0.14962567941749563,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.5553333333333333,
+            "risk": 0.12484993997599039,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.4474,
+            "dshot": 0.01
+          },
+          {
+            "seed": 17,
+            "cov": 0.719,
+            "risk": 0.13433008808530367,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 18,
+            "cov": 0.75925,
+            "risk": 0.13961145867632532,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.8285833333333333,
+            "risk": 0.14965302222669213,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.8110833333333334,
+            "risk": 0.14384054248433165,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.7398333333333333,
+            "risk": 0.13437711196215363,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.7830833333333334,
+            "risk": 0.14685537937639673,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 5,
+            "cov": 0.7690833333333333,
+            "risk": 0.1359843970094268,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.81925,
+            "risk": 0.14769606347268843,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 7,
+            "cov": 0.804,
+            "risk": 0.13909618573797677,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.8188333333333333,
+            "risk": 0.15184205169957257,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 9,
+            "cov": 0.7728333333333334,
+            "risk": 0.14222557688160448,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.2": {
+        "mean_cov": 0.7401166666666666,
+        "mean_risk": 0.13724809512070563,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.011790055019204826,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.7338333333333333,
+            "risk": 0.1387690211219623,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.681,
+            "risk": 0.13215859030837004,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 10,
+            "cov": 0.8084166666666667,
+            "risk": 0.14555200494794351,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.1
+          },
+          {
+            "seed": 11,
+            "cov": 0.7235833333333334,
+            "risk": 0.13267303927214097,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.7318333333333333,
+            "risk": 0.1324299703939877,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 13,
+            "cov": 0.7241666666666666,
+            "risk": 0.13705408515535097,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.7478333333333333,
+            "risk": 0.13238243815466905,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.7975,
+            "risk": 0.1466039707419018,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.48583333333333334,
+            "risk": 0.12041166380789023,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.4474,
+            "dshot": 0.01
+          },
+          {
+            "seed": 17,
+            "cov": 0.6691666666666667,
+            "risk": 0.1298879202988792,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 18,
+            "cov": 0.7271666666666666,
+            "risk": 0.1349988539995416,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.8159166666666666,
+            "risk": 0.14707384332550302,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.7911666666666667,
+            "risk": 0.14019380661470401,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.6999166666666666,
+            "risk": 0.1310870341707346,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.769,
+            "risk": 0.14282618118768964,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 5,
+            "cov": 0.7436666666666667,
+            "risk": 0.13211564320932317,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.8039166666666666,
+            "risk": 0.14398258525966623,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 7,
+            "cov": 0.7863333333333333,
+            "risk": 0.13819415006358626,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.80275,
+            "risk": 0.14740994498079518,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 9,
+            "cov": 0.7593333333333333,
+            "risk": 0.1391571553994732,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.3": {
+        "mean_cov": 0.6485166666666666,
+        "mean_risk": 0.12797259744337394,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.019397592433362032,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.636,
+            "risk": 0.1303721174004193,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.5033333333333333,
+            "risk": 0.11456953642384106,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 10,
+            "cov": 0.7753333333333333,
+            "risk": 0.139402407566638,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.1
+          },
+          {
+            "seed": 11,
+            "cov": 0.6146666666666667,
+            "risk": 0.12039045553145336,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.60125,
+            "risk": 0.11836451836451836,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 13,
+            "cov": 0.61225,
+            "risk": 0.13202667755546482,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.6778333333333333,
+            "risk": 0.12490779444307844,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.7524166666666666,
+            "risk": 0.13811053272787685,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.2514166666666667,
+            "risk": 0.10275107722903547,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.4474,
+            "dshot": 0.01
+          },
+          {
+            "seed": 17,
+            "cov": 0.49275,
+            "risk": 0.1126331811263318,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.05
+          },
+          {
+            "seed": 18,
+            "cov": 0.6234166666666666,
+            "risk": 0.1253843069108408,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.7763333333333333,
+            "risk": 0.14169171318162302,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.7339166666666667,
+            "risk": 0.13057794935846487,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.5755833333333333,
+            "risk": 0.12205009410742725,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.7310833333333333,
+            "risk": 0.1375812150917588,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          },
+          {
+            "seed": 5,
+            "cov": 0.6730833333333334,
+            "risk": 0.12591308654203293,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.7448333333333333,
+            "risk": 0.13772656075184606,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 7,
+            "cov": 0.7278333333333333,
+            "risk": 0.1329287840622853,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.7480833333333333,
+            "risk": 0.13957892391667595,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 9,
+            "cov": 0.7189166666666666,
+            "risk": 0.13249101657586645,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2337,
+            "dshot": 0.01
+          }
+        ]
+      }
+    },
+    "bonferroni": {
+      "0.0": {
+        "mean_cov": 0.7911124999999999,
+        "mean_risk": 0.14410904459979676,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.006982952182952196,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.8016666666666666,
+            "risk": 0.14781704781704783,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.7588333333333334,
+            "risk": 0.14177465407423676,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 10,
+            "cov": 0.8245,
+            "risk": 0.14948453608247422,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.05
+          },
+          {
+            "seed": 11,
+            "cov": 0.7695,
+            "risk": 0.1375351960147282,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.7816666666666666,
+            "risk": 0.1406183368869936,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 13,
+            "cov": 0.7675,
+            "risk": 0.14028230184581977,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.79375,
+            "risk": 0.13963254593175853,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.8346666666666667,
+            "risk": 0.15435303514376997,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.63125,
+            "risk": 0.12792079207920792,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.5084,
+            "dshot": 0.05
+          },
+          {
+            "seed": 17,
+            "cov": 0.7540833333333333,
+            "risk": 0.13868935794010387,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 18,
+            "cov": 0.79725,
+            "risk": 0.14382774119368663,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.8415833333333333,
+            "risk": 0.15318348351321914,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.8301666666666667,
+            "risk": 0.1491668339690825,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.7829166666666667,
+            "risk": 0.14177754124534328,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.7925,
+            "risk": 0.1480546792849632,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 5,
+            "cov": 0.8020833333333334,
+            "risk": 0.1416103896103896,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.8318333333333333,
+            "risk": 0.14946904427970348,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 7,
+            "cov": 0.80825,
+            "risk": 0.13960202082688938,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.82875,
+            "risk": 0.1520361990950226,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 9,
+            "cov": 0.7895,
+            "risk": 0.14534515516149463,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.025": {
+        "mean_cov": 0.78315,
+        "mean_risk": 0.14323350587082312,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.007531648129423668,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.793,
+            "risk": 0.14596469104665827,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.7485,
+            "risk": 0.14039189490091294,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 10,
+            "cov": 0.81925,
+            "risk": 0.14820465873258062,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.05
+          },
+          {
+            "seed": 11,
+            "cov": 0.7583333333333333,
+            "risk": 0.13692307692307693,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.7765833333333333,
+            "risk": 0.1401437922523876,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 13,
+            "cov": 0.7570833333333333,
+            "risk": 0.13979086406164007,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.78575,
+            "risk": 0.13850885565807614,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.8275,
+            "risk": 0.15327291037260826,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.6104166666666667,
+            "risk": 0.12928327645051194,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.5084,
+            "dshot": 0.05
+          },
+          {
+            "seed": 17,
+            "cov": 0.7426666666666667,
+            "risk": 0.13868940754039497,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 18,
+            "cov": 0.79025,
+            "risk": 0.14341453126647685,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.83825,
+            "risk": 0.1518043543095735,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.8255833333333333,
+            "risk": 0.14757242353891187,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.7714166666666666,
+            "risk": 0.13924597601814842,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.7886666666666666,
+            "risk": 0.14792899408284024,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 5,
+            "cov": 0.79575,
+            "risk": 0.1398052152057807,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.8245833333333333,
+            "risk": 0.14845881758463872,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 7,
+            "cov": 0.8005833333333333,
+            "risk": 0.1394816279795982,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.8241666666666667,
+            "risk": 0.15166835187057634,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 9,
+            "cov": 0.7846666666666666,
+            "risk": 0.1441163976210705,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.05": {
+        "mean_cov": 0.77415,
+        "mean_risk": 0.1414262885701012,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.008492764831586452,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.7836666666666666,
+            "risk": 0.1452573373032752,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.7344166666666667,
+            "risk": 0.13820492454328834,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 10,
+            "cov": 0.8159166666666666,
+            "risk": 0.14748238177918496,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.05
+          },
+          {
+            "seed": 11,
+            "cov": 0.7461666666666666,
+            "risk": 0.1345767254858164,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.7663333333333333,
+            "risk": 0.13723357981731188,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 13,
+            "cov": 0.7476666666666667,
+            "risk": 0.13876504681230495,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.7785833333333333,
+            "risk": 0.1370009632880231,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.8208333333333333,
+            "risk": 0.15116751269035533,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.5875833333333333,
+            "risk": 0.1257977591830946,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.5084,
+            "dshot": 0.05
+          },
+          {
+            "seed": 17,
+            "cov": 0.72825,
+            "risk": 0.13617118663462638,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 18,
+            "cov": 0.7803333333333333,
+            "risk": 0.14107219137120888,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.8328333333333333,
+            "risk": 0.1504902941765059,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.8193333333333334,
+            "risk": 0.145240032546786,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.7611666666666667,
+            "risk": 0.13696080578059996,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.7820833333333334,
+            "risk": 0.14523175279701653,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 5,
+            "cov": 0.78825,
+            "risk": 0.13817528279945027,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.81825,
+            "risk": 0.14604338527344943,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 7,
+            "cov": 0.793,
+            "risk": 0.13860865910046238,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.8189166666666666,
+            "risk": 0.15070723516841356,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 9,
+            "cov": 0.7794166666666666,
+            "risk": 0.14433871485085,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.1": {
+        "mean_cov": 0.7516875,
+        "mean_risk": 0.13881266906134723,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.010610203235172144,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.758,
+            "risk": 0.14226033421284082,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.7015,
+            "risk": 0.13435495367070563,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 10,
+            "cov": 0.8049166666666666,
+            "risk": 0.14587431411119164,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.05
+          },
+          {
+            "seed": 11,
+            "cov": 0.7148333333333333,
+            "risk": 0.1320820704126836,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.74175,
+            "risk": 0.13582743511964948,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 13,
+            "cov": 0.716,
+            "risk": 0.1373370577281192,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.76225,
+            "risk": 0.13479829452279435,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.80475,
+            "risk": 0.1477684581132857,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.5390833333333334,
+            "risk": 0.12304838460349359,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.5084,
+            "dshot": 0.05
+          },
+          {
+            "seed": 17,
+            "cov": 0.6889166666666666,
+            "risk": 0.13269626224749,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 18,
+            "cov": 0.7554166666666666,
+            "risk": 0.138996138996139,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.8203333333333334,
+            "risk": 0.1482121088988216,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.8030833333333334,
+            "risk": 0.14091522257964098,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.7340833333333333,
+            "risk": 0.133953910773073,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.7700833333333333,
+            "risk": 0.1432745373877286,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 5,
+            "cov": 0.7683333333333333,
+            "risk": 0.13568329718004338,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.8053333333333333,
+            "risk": 0.14331539735099338,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 7,
+            "cov": 0.7768333333333334,
+            "risk": 0.13666595151255095,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.8036666666666666,
+            "risk": 0.14858979676482786,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 9,
+            "cov": 0.7645833333333333,
+            "risk": 0.14059945504087193,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.15": {
+        "mean_cov": 0.7210791666666665,
+        "mean_risk": 0.13490578546261206,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.013070625662778362,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.72875,
+            "risk": 0.13962264150943396,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.6495,
+            "risk": 0.12766230433666922,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 10,
+            "cov": 0.79575,
+            "risk": 0.14221384438161064,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.05
+          },
+          {
+            "seed": 11,
+            "cov": 0.67125,
+            "risk": 0.12650527622594662,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.7045833333333333,
+            "risk": 0.12856298048492015,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 13,
+            "cov": 0.675,
+            "risk": 0.1339506172839506,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.7414166666666666,
+            "risk": 0.1311678093739463,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.7865833333333333,
+            "risk": 0.14387117279372816,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.46608333333333335,
+            "risk": 0.11657428929018415,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.5084,
+            "dshot": 0.05
+          },
+          {
+            "seed": 17,
+            "cov": 0.6285,
+            "risk": 0.12423760275788916,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 18,
+            "cov": 0.7224166666666667,
+            "risk": 0.1345022493943938,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.8035833333333333,
+            "risk": 0.1451830343254174,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.78375,
+            "risk": 0.13960659223817118,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.7025833333333333,
+            "risk": 0.13023366148736804,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.753,
+            "risk": 0.14032757857459052,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 5,
+            "cov": 0.743,
+            "risk": 0.13369223867205024,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.7813333333333333,
+            "risk": 0.1425981228668942,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 7,
+            "cov": 0.7515833333333334,
+            "risk": 0.13393946113759841,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.7858333333333334,
+            "risk": 0.14612937433722165,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 9,
+            "cov": 0.7470833333333333,
+            "risk": 0.13753485778025656,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.2": {
+        "mean_cov": 0.6798125,
+        "mean_risk": 0.13077221245079457,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.01827888937858088,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.6878333333333333,
+            "risk": 0.13423794523867216,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.5659166666666666,
+            "risk": 0.11898100427035782,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 10,
+            "cov": 0.78175,
+            "risk": 0.13975055964182923,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.05
+          },
+          {
+            "seed": 11,
+            "cov": 0.6175833333333334,
+            "risk": 0.12238564296316287,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.6438333333333334,
+            "risk": 0.12347916127362153,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 13,
+            "cov": 0.6145833333333334,
+            "risk": 0.13030508474576272,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.71475,
+            "risk": 0.12894951614783723,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.7656666666666667,
+            "risk": 0.13985633434915107,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.36525,
+            "risk": 0.11202372804015515,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.5084,
+            "dshot": 0.05
+          },
+          {
+            "seed": 17,
+            "cov": 0.5461666666666667,
+            "risk": 0.11534940494354592,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 18,
+            "cov": 0.6810833333333334,
+            "risk": 0.13165300379297687,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.7905833333333333,
+            "risk": 0.14229998945926003,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.76175,
+            "risk": 0.1346679794333224,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.6466666666666666,
+            "risk": 0.1277061855670103,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.7375,
+            "risk": 0.13875706214689265,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 5,
+            "cov": 0.7129166666666666,
+            "risk": 0.12928112215078902,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.7534166666666666,
+            "risk": 0.13892268554363454,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 7,
+            "cov": 0.7204166666666667,
+            "risk": 0.13105841526894157,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.7563333333333333,
+            "risk": 0.14092111062141913,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 9,
+            "cov": 0.73225,
+            "risk": 0.13485831341754864,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          }
+        ]
+      },
+      "0.3": {
+        "mean_cov": 0.5547208333333333,
+        "mean_risk": 0.11828901916997539,
+        "mean_alpha": 0.15608000000000005,
+        "violations": 0,
+        "n": 20,
+        "max_gap": -0.024197139317490735,
+        "rows": [
+          {
+            "seed": 0,
+            "cov": 0.569,
+            "risk": 0.12492677211482132,
+            "alpha": 0.15480000000000002,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 1,
+            "cov": 0.34691666666666665,
+            "risk": 0.09656497717991833,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 10,
+            "cov": 0.7363333333333333,
+            "risk": 0.13309189678587596,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.05
+          },
+          {
+            "seed": 11,
+            "cov": 0.43883333333333335,
+            "risk": 0.10691226737561717,
+            "alpha": 0.148,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 12,
+            "cov": 0.4479166666666667,
+            "risk": 0.10195348837209302,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 13,
+            "cov": 0.4295833333333333,
+            "risk": 0.11852570320077595,
+            "alpha": 0.15280000000000002,
+            "violated": false,
+            "lambda": 0.3863,
+            "dshot": 0.01
+          },
+          {
+            "seed": 14,
+            "cov": 0.61775,
+            "risk": 0.12140833670578713,
+            "alpha": 0.1572,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 15,
+            "cov": 0.7140833333333333,
+            "risk": 0.13070369938149143,
+            "alpha": 0.164,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 16,
+            "cov": 0.11641666666666667,
+            "risk": 0.07301360057265568,
+            "alpha": 0.144,
+            "violated": false,
+            "lambda": 0.5084,
+            "dshot": 0.05
+          },
+          {
+            "seed": 17,
+            "cov": 0.3278333333333333,
+            "risk": 0.09684799186578547,
+            "alpha": 0.14880000000000002,
+            "violated": false,
+            "lambda": 0.4168,
+            "dshot": 0.01
+          },
+          {
+            "seed": 18,
+            "cov": 0.54375,
+            "risk": 0.11984674329501915,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 19,
+            "cov": 0.7399166666666667,
+            "risk": 0.1374028606825093,
+            "alpha": 0.16160000000000002,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          },
+          {
+            "seed": 2,
+            "cov": 0.6875,
+            "risk": 0.12460606060606061,
+            "alpha": 0.15880000000000002,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.01
+          },
+          {
+            "seed": 3,
+            "cov": 0.48841666666666667,
+            "risk": 0.11619177614741512,
+            "alpha": 0.1524,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 4,
+            "cov": 0.6754166666666667,
+            "risk": 0.13164713140037015,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2947,
+            "dshot": 0.05
+          },
+          {
+            "seed": 5,
+            "cov": 0.61175,
+            "risk": 0.1220542160468601,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.01
+          },
+          {
+            "seed": 6,
+            "cov": 0.6605,
+            "risk": 0.12995205652283623,
+            "alpha": 0.15800000000000003,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 7,
+            "cov": 0.6105833333333334,
+            "risk": 0.12296983758700696,
+            "alpha": 0.1564,
+            "violated": false,
+            "lambda": 0.3558,
+            "dshot": 0.05
+          },
+          {
+            "seed": 8,
+            "cov": 0.6535,
+            "risk": 0.12892119357306808,
+            "alpha": 0.1592,
+            "violated": false,
+            "lambda": 0.3253,
+            "dshot": 0.01
+          },
+          {
+            "seed": 9,
+            "cov": 0.6784166666666667,
+            "risk": 0.1282397739835401,
+            "alpha": 0.16040000000000001,
+            "violated": false,
+            "lambda": 0.2642,
+            "dshot": 0.01
+          }
+        ]
+      }
+    }
+  }
+}

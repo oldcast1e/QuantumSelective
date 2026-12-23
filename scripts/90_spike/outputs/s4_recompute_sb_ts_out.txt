@@ -1,0 +1,22 @@
+y_test identical between sb_ts and sb
+G1: mean d=+0.0226  max|diff vs JSON|=0.0e+00  negative seeds 1/20  min -0.0084  pass=True
+G2 (deployed, violations, worst excess): {'64': (20, 0, 0.0), '128': (20, 1, 0.0017), '256': (20, 0, 0.0), '512': (20, 0, 0.0), '1024': (20, 0, 0.0)}  pass= True
+   E1 certified seeds: 20 /20 | ladder selected B256/512/1024: [10, 8, 4]
+P1: mean g=+0.0031  95% t interval [-0.0067, +0.0129]  median +0.0030  g>0 12/20  one-sided sign p=0.2517  pass=False
+   ladder certified 20/20  mean coverage 0.785  mean shots 246.4
+   fixed M=  64: certified 20/20  mean coverage 0.762
+   fixed M= 128: certified 20/20  mean coverage 0.777
+   fixed M= 256: certified 20/20  mean coverage 0.779
+   fixed M= 512: certified 20/20  mean coverage 0.777
+   fixed M=1024: certified 20/20  mean coverage 0.778
+
+Secondary (test split, 20 seeds; margins pooled)
+ model        | acc    bacc   | NLL    | margin mean  >0.9    <0.2  | dev NLL
+ sb_ts        | 0.8597 0.8460 | 0.3515 | 0.634       0.1807  0.1059 | 0.3519
+ sb           | 0.8409 0.8234 | 0.4400 | 0.439       0.0096  0.2288 | 0.4419
+ logreg       | 0.8785 0.8641 | 0.3221 | 0.690       0.2908  0.0850 | nan
+ svm          | 0.9013 0.8935 | 0.2759 | 0.794       0.4478  0.0462 | nan
+ paired test NLL sb_ts - sb: mean -0.0885, lower in 20/20
+ paired vs LogReg (same PCA features): test NLL diff mean +0.0295 (VQC lower in 1/20); bacc diff mean -0.0181 (VQC higher in 1/20)
+
+M1: control tag not given yet

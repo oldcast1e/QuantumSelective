@@ -1,0 +1,565 @@
+{
+  "config": {
+    "L_joint": 360,
+    "budgets": [
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "fixed_Ms": [
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "alpha_scale": 0.8
+  },
+  "per_seed": [
+    {
+      "seed": 20,
+      "alpha": 0.1636,
+      "certified": 251,
+      "by_budget": {
+        "64": {
+          "policy": "M64",
+          "lambda": 0.02,
+          "dshot": 0.01,
+          "test_cov": 0.8310833333333333,
+          "test_risk": 0.15732477689762359,
+          "test_cost": 64.0,
+          "held": true
+        },
+        "128": {
+          "policy": "M128",
+          "lambda": 0.1116,
+          "dshot": 0.01,
+          "test_cov": 0.8496666666666667,
+          "test_risk": 0.15849352687328364,
+          "test_cost": 128.0,
+          "held": true
+        },
+        "256": {
+          "policy": "M256",
+          "lambda": 0.2032,
+          "dshot": 0.05,
+          "test_cov": 0.85575,
+          "test_risk": 0.15921706105755185,
+          "test_cost": 256.0,
+          "held": true
+        },
+        "512": {
+          "policy": "M256",
+          "lambda": 0.2032,
+          "dshot": 0.05,
+          "test_cov": 0.85575,
+          "test_risk": 0.15921706105755185,
+          "test_cost": 256.0,
+          "held": true
+        },
+        "1024": {
+          "policy": "M1024",
+          "lambda": 0.2642,
+          "dshot": 0.1,
+          "test_cov": 0.8625,
+          "test_risk": 0.15980676328502416,
+          "test_cost": 1024.0,
+          "held": true
+        }
+      }
+    },
+    {
+      "seed": 21,
+      "alpha": 0.1564,
+      "certified": 153,
+      "by_budget": {
+        "64": {
+          "policy": "M64",
+          "lambda": 0.2032,
+          "dshot": 0.01,
+          "test_cov": 0.742,
+          "test_risk": 0.13544474393530997,
+          "test_cost": 64.0,
+          "held": true
+        },
+        "128": {
+          "policy": "M128",
+          "lambda": 0.2642,
+          "dshot": 0.01,
+          "test_cov": 0.7675,
+          "test_risk": 0.13680781758957655,
+          "test_cost": 128.0,
+          "held": true
+        },
+        "256": {
+          "policy": "ladder",
+          "lambda": 0.4168,
+          "dshot": 0.05,
+          "test_cov": 0.7819166666666667,
+          "test_risk": 0.13758925716721732,
+          "test_cost": 223.31733333333332,
+          "held": true
+        },
+        "512": {
+          "policy": "M512",
+          "lambda": 0.4168,
+          "dshot": 0.1,
+          "test_cov": 0.7823333333333333,
+          "test_risk": 0.1365573072006817,
+          "test_cost": 512.0,
+          "held": true
+        },
+        "1024": {
+          "policy": "M512",
+          "lambda": 0.4168,
+          "dshot": 0.1,
+          "test_cov": 0.7823333333333333,
+          "test_risk": 0.1365573072006817,
+          "test_cost": 512.0,
+          "held": true
+        }
+      }
+    },
+    {
+      "seed": 22,
+      "alpha": 0.1544,
+      "certified": 165,
+      "by_budget": {
+        "64": {
+          "policy": "M64",
+          "lambda": 0.1421,
+          "dshot": 0.01,
+          "test_cov": 0.7335,
+          "test_risk": 0.14258123153828675,
+          "test_cost": 64.0,
+          "held": true
+        },
+        "128": {
+          "policy": "M128",
+          "lambda": 0.3253,
+          "dshot": 0.1,
+          "test_cov": 0.75725,
+          "test_risk": 0.14372180037416088,
+          "test_cost": 128.0,
+          "held": true
+        },
+        "256": {
+          "policy": "M256",
+          "lambda": 0.3558,
+          "dshot": 0.05,
+          "test_cov": 0.7640833333333333,
+          "test_risk": 0.14210928127385755,
+          "test_cost": 256.0,
+          "held": true
+        },
+        "512": {
+          "policy": "ladder",
+          "lambda": 0.3863,
+          "dshot": 0.01,
+          "test_cov": 0.7681666666666667,
+          "test_risk": 0.14211325667172922,
+          "test_cost": 313.20533333333333,
+          "held": true
+        },
+        "1024": {
+          "policy": "M1024",
+          "lambda": 0.4168,
+          "dshot": 0.1,
+          "test_cov": 0.7770833333333333,
+          "test_risk": 0.14316353887399463,
+          "test_cost": 1024.0,
+          "held": true
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "alpha": 0.15560000000000002,
+      "certified": 181,
+      "by_budget": {
+        "64": {
+          "policy": "M64",
+          "lambda": 0.1421,
+          "dshot": 0.01,
+          "test_cov": 0.72225,
+          "test_risk": 0.13626398984654436,
+          "test_cost": 64.0,
+          "held": true
+        },
+        "128": {
+          "policy": "M128",
+          "lambda": 0.2947,
+          "dshot": 0.1,
+          "test_cov": 0.7633333333333333,
+          "test_risk": 0.1418122270742358,
+          "test_cost": 128.0,
+          "held": true
+        },
+        "256": {
+          "policy": "M256",
+          "lambda": 0.3253,
+          "dshot": 0.05,
+          "test_cov": 0.7699166666666667,
+          "test_risk": 0.14103257928347224,
+          "test_cost": 256.0,
+          "held": true
+        },
+        "512": {
+          "policy": "M512",
+          "lambda": 0.3253,
+          "dshot": 0.01,
+          "test_cov": 0.7754166666666666,
+          "test_risk": 0.13927995701235896,
+          "test_cost": 512.0,
+          "held": true
+        },
+        "1024": {
+          "policy": "M512",
+          "lambda": 0.3253,
+          "dshot": 0.01,
+          "test_cov": 0.7754166666666666,
+          "test_risk": 0.13927995701235896,
+          "test_cost": 512.0,
+          "held": true
+        }
+      }
+    },
+    {
+      "seed": 24,
+      "alpha": 0.16200000000000003,
+      "certified": 225,
+      "by_budget": {
+        "64": {
+          "policy": "M64",
+          "lambda": 0.0505,
+          "dshot": 0.01,
+          "test_cov": 0.7969166666666667,
+          "test_risk": 0.14953466485412528,
+          "test_cost": 64.0,
+          "held": true
+        },
+        "128": {
+          "policy": "M128",
+          "lambda": 0.2032,
+          "dshot": 0.05,
+          "test_cov": 0.81025,
+          "test_risk": 0.15170214954232233,
+          "test_cost": 128.0,
+          "held": true
+        },
+        "256": {
+          "policy": "ladder",
+          "lambda": 0.2947,
+          "dshot": 0.05,
+          "test_cov": 0.821,
+          "test_risk": 0.15093382054405197,
+          "test_cost": 229.296,
+          "held": true
+        },
+        "512": {
+          "policy": "M512",
+          "lambda": 0.2947,
+          "dshot": 0.1,
+          "test_cov": 0.8209166666666666,
+          "test_risk": 0.15135519236625725,
+          "test_cost": 512.0,
+          "held": true
+        },
+        "1024": {
+          "policy": "M512",
+          "lambda": 0.2947,
+          "dshot": 0.1,
+          "test_cov": 0.8209166666666666,
+          "test_risk": 0.15135519236625725,
+          "test_cost": 512.0,
+          "held": true
+        }
+      }
+    },
+    {
+      "seed": 25,
+      "alpha": 0.1564,
+      "certified": 149,
+      "by_budget": {
+        "64": {
+          "policy": "M64",
+          "lambda": 0.2032,
+          "dshot": 0.01,
+          "test_cov": 0.7319166666666667,
+          "test_risk": 0.1400432653990664,
+          "test_cost": 64.0,
+          "held": true
+        },
+        "128": {
+          "policy": "M128",
+          "lambda": 0.2642,
+          "dshot": 0.01,
+          "test_cov": 0.7654166666666666,
+          "test_risk": 0.14164398475775722,
+          "test_cost": 128.0,
+          "held": true
+        },
+        "256": {
+          "policy": "M128",
+          "lambda": 0.2642,
+          "dshot": 0.01,
+          "test_cov": 0.7654166666666666,
+          "test_risk": 0.14164398475775722,
+          "test_cost": 128.0,
+          "held": true
+        },
+        "512": {
+          "policy": "M512",
+          "lambda": 0.3863,
+          "dshot": 0.01,
+          "test_cov": 0.7771666666666667,
+          "test_risk": 0.14304096075487882,
+          "test_cost": 512.0,
+          "held": true
+        },
+        "1024": {
+          "policy": "M512",
+          "lambda": 0.3863,
+          "dshot": 0.01,
+          "test_cov": 0.7771666666666667,
+          "test_risk": 0.14304096075487882,
+          "test_cost": 512.0,
+          "held": true
+        }
+      }
+    },
+    {
+      "seed": 26,
+      "alpha": 0.15360000000000001,
+      "certified": 144,
+      "by_budget": {
+        "64": {
+          "policy": "M64",
+          "lambda": 0.2032,
+          "dshot": 0.01,
+          "test_cov": 0.7340833333333333,
+          "test_risk": 0.1411056873651947,
+          "test_cost": 64.0,
+          "held": true
+        },
+        "128": {
+          "policy": "M128",
+          "lambda": 0.2947,
+          "dshot": 0.01,
+          "test_cov": 0.758,
+          "test_risk": 0.14138082673702726,
+          "test_cost": 128.0,
+          "held": true
+        },
+        "256": {
+          "policy": "ladder",
+          "lambda": 0.4474,
+          "dshot": 0.1,
+          "test_cov": 0.7695833333333333,
+          "test_risk": 0.14098538170005415,
+          "test_cost": 222.784,
+          "held": true
+        },
+        "512": {
+          "policy": "ladder",
+          "lambda": 0.4168,
+          "dshot": 0.01,
+          "test_cov": 0.77325,
+          "test_risk": 0.14182562776161226,
+          "test_cost": 286.3306666666667,
+          "held": true
+        },
+        "1024": {
+          "policy": "ladder",
+          "lambda": 0.4168,
+          "dshot": 0.01,
+          "test_cov": 0.77325,
+          "test_risk": 0.14182562776161226,
+          "test_cost": 286.3306666666667,
+          "held": true
+        }
+      }
+    },
+    {
+      "seed": 27,
+      "alpha": 0.1592,
+      "certified": 203,
+      "by_budget": {
+        "64": {
+          "policy": "M64",
+          "lambda": 0.0811,
+          "dshot": 0.01,
+          "test_cov": 0.8000833333333334,
+          "test_risk": 0.14863035100510363,
+          "test_cost": 64.0,
+          "held": true
+        },
+        "128": {
+          "policy": "M128",
+          "lambda": 0.2337,
+          "dshot": 0.05,
+          "test_cov": 0.8078333333333333,
+          "test_risk": 0.14741076954817414,
+          "test_cost": 128.0,
+          "held": true
+        },
+        "256": {
+          "policy": "M256",
+          "lambda": 0.2642,
+          "dshot": 0.01,
+          "test_cov": 0.80725,
+          "test_risk": 0.14586559306286775,
+          "test_cost": 256.0,
+          "held": true
+        },
+        "512": {
+          "policy": "M512",
+          "lambda": 0.2947,
+          "dshot": 0.01,
+          "test_cov": 0.8166666666666667,
+          "test_risk": 0.14857142857142858,
+          "test_cost": 512.0,
+          "held": true
+        },
+        "1024": {
+          "policy": "M512",
+          "lambda": 0.2947,
+          "dshot": 0.01,
+          "test_cov": 0.8166666666666667,
+          "test_risk": 0.14857142857142858,
+          "test_cost": 512.0,
+          "held": true
+        }
+      }
+    },
+    {
+      "seed": 28,
+      "alpha": 0.15680000000000002,
+      "certified": 176,
+      "by_budget": {
+        "64": {
+          "policy": "M64",
+          "lambda": 0.1421,
+          "dshot": 0.01,
+          "test_cov": 0.73025,
+          "test_risk": 0.13579824261097798,
+          "test_cost": 64.0,
+          "held": true
+        },
+        "128": {
+          "policy": "M128",
+          "lambda": 0.2337,
+          "dshot": 0.01,
+          "test_cov": 0.76,
+          "test_risk": 0.13728070175438598,
+          "test_cost": 128.0,
+          "held": true
+        },
+        "256": {
+          "policy": "M256",
+          "lambda": 0.2947,
+          "dshot": 0.01,
+          "test_cov": 0.7705833333333333,
+          "test_risk": 0.13842327241267438,
+          "test_cost": 256.0,
+          "held": true
+        },
+        "512": {
+          "policy": "M256",
+          "lambda": 0.2947,
+          "dshot": 0.01,
+          "test_cov": 0.7705833333333333,
+          "test_risk": 0.13842327241267438,
+          "test_cost": 256.0,
+          "held": true
+        },
+        "1024": {
+          "policy": "M1024",
+          "lambda": 0.3863,
+          "dshot": 0.05,
+          "test_cov": 0.7766666666666666,
+          "test_risk": 0.13841201716738197,
+          "test_cost": 1024.0,
+          "held": true
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "alpha": 0.1664,
+      "certified": 253,
+      "by_budget": {
+        "64": {
+          "policy": "M64",
+          "lambda": 0.02,
+          "dshot": 0.01,
+          "test_cov": 0.8271666666666667,
+          "test_risk": 0.152528712472295,
+          "test_cost": 64.0,
+          "held": true
+        },
+        "128": {
+          "policy": "M128",
+          "lambda": 0.1116,
+          "dshot": 0.01,
+          "test_cov": 0.8403333333333334,
+          "test_risk": 0.15618802062673542,
+          "test_cost": 128.0,
+          "held": true
+        },
+        "256": {
+          "policy": "M256",
+          "lambda": 0.2032,
+          "dshot": 0.05,
+          "test_cov": 0.8453333333333334,
+          "test_risk": 0.15477129337539433,
+          "test_cost": 256.0,
+          "held": true
+        },
+        "512": {
+          "policy": "M512",
+          "lambda": 0.2032,
+          "dshot": 0.01,
+          "test_cov": 0.8526666666666667,
+          "test_risk": 0.15725175918686474,
+          "test_cost": 512.0,
+          "held": true
+        },
+        "1024": {
+          "policy": "M512",
+          "lambda": 0.2032,
+          "dshot": 0.01,
+          "test_cov": 0.8526666666666667,
+          "test_risk": 0.15725175918686474,
+          "test_cost": 512.0,
+          "held": true
+        }
+      }
+    }
+  ],
+  "selection_counts": {
+    "64": {
+      "M64": 10
+    },
+    "128": {
+      "M128": 10
+    },
+    "256": {
+      "M256": 6,
+      "ladder": 3,
+      "M128": 1
+    },
+    "512": {
+      "M256": 2,
+      "M512": 6,
+      "ladder": 2
+    },
+    "1024": {
+      "M1024": 3,
+      "M512": 6,
+      "ladder": 1
+    }
+  }
+}

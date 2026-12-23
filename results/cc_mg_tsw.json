@@ -1,0 +1,6089 @@
+{
+  "provenance": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "torch": "2.13.0+cu126",
+    "pennylane": "0.45.1",
+    "sklearn": "1.9.0",
+    "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+    "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+  },
+  "n_qubits": 8,
+  "dataset": "magic_gamma_uci159",
+  "dataset_key": "mg",
+  "readout": "wire0",
+  "select": "wnll",
+  "schema_version": "tscale-v1",
+  "complete": true,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "n_layers": 3,
+  "steps": 440,
+  "train_scales": true,
+  "class_weight": true,
+  "class_weight_by_seed": {
+    "0": [
+      0.7035,
+      1.2965
+    ],
+    "1": [
+      0.7035,
+      1.2965
+    ],
+    "2": [
+      0.7035,
+      1.2965
+    ],
+    "3": [
+      0.7035,
+      1.2965
+    ],
+    "4": [
+      0.7035,
+      1.2965
+    ],
+    "5": [
+      0.7035,
+      1.2965
+    ],
+    "6": [
+      0.7035,
+      1.2965
+    ],
+    "7": [
+      0.7035,
+      1.2965
+    ],
+    "8": [
+      0.7035,
+      1.2965
+    ],
+    "9": [
+      0.7035,
+      1.2965
+    ],
+    "10": [
+      0.7035,
+      1.2965
+    ],
+    "11": [
+      0.7035,
+      1.2965
+    ],
+    "12": [
+      0.7035,
+      1.2965
+    ],
+    "13": [
+      0.7035,
+      1.2965
+    ],
+    "14": [
+      0.7035,
+      1.2965
+    ],
+    "15": [
+      0.7035,
+      1.2965
+    ],
+    "16": [
+      0.7035,
+      1.2965
+    ],
+    "17": [
+      0.7035,
+      1.2965
+    ],
+    "18": [
+      0.7035,
+      1.2965
+    ],
+    "19": [
+      0.7035,
+      1.2965
+    ]
+  },
+  "selected_step_by_seed": {
+    "0": 320,
+    "1": 420,
+    "2": 340,
+    "3": 440,
+    "4": 380,
+    "5": 280,
+    "6": 360,
+    "7": 140,
+    "8": 380,
+    "9": 400,
+    "10": 360,
+    "11": 360,
+    "12": 240,
+    "13": 320,
+    "14": 440,
+    "15": 380,
+    "16": 440,
+    "17": 420,
+    "18": 380,
+    "19": 440
+  },
+  "selected_step_by_dev_nll_by_seed": {
+    "0": 320,
+    "1": 320,
+    "2": 220,
+    "3": 360,
+    "4": 80,
+    "5": 160,
+    "6": 380,
+    "7": 340,
+    "8": 200,
+    "9": 260,
+    "10": 440,
+    "11": 180,
+    "12": 340,
+    "13": 380,
+    "14": 380,
+    "15": 280,
+    "16": 300,
+    "17": 420,
+    "18": 120,
+    "19": 260
+  },
+  "n_seeds_same_step_both_criteria": 2,
+  "config": {
+    "tag": "mg_tsw",
+    "dataset_key": "mg",
+    "ref_tag": "mg_ts",
+    "n_qubits": 8,
+    "n_components": 8,
+    "n_layers": 3,
+    "steps": 440,
+    "lr": 0.08,
+    "batch": 1024,
+    "readout": "wire0",
+    "threads": 1,
+    "select": "wnll",
+    "train_scales": true,
+    "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+  },
+  "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+  "ref_tag": "mg_ts",
+  "source_data": {
+    "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+    "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+  },
+  "code_sha256": {
+    "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+    "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+    "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+  },
+  "alt_checkpoint_sha256": {
+    "0": "01cc3ec6fcd599f5e6f8d89785d717ec1ecf6b8614d3a3db95544fbbef4d0e5c",
+    "1": "c4b9d98377ca2fc130a31ee534ddcd1e91d6bea244782d517030ce71457ee63a",
+    "2": "fe5d0084e37d64943ffa4b648c4f1bd73fbd3e09da36de5d34cbec5d3fdd8a83",
+    "3": "db5d3d3908f95d8d4903e7955e29704b969f7f5d4e0d476957486379d65a9d07",
+    "4": "9abcd08039c65f683a1fadee5be757e5f942e6b213d285396a3af66b366f3945",
+    "5": "7b1e5352f1e6d4af786dee651672ee60e706ef910714275cc705457f47606295",
+    "6": "8b5f6a7e46460da9b36f23084e7f170865ed17fcbcb3e1074d653310aa1431b0",
+    "7": "92c43e18dd712d93299a0b45a848d5bfc53016a067b804d29862bd53e3138022",
+    "8": "59c3f1e64ff61ac2104420729b417b0a0d4388da44cf52a366ab3ec38032cf16",
+    "9": "410e5a577ab876eb903e39801d7e1dd8fc352771da2f3d793ab50bc3963df581",
+    "10": "f9d4809c8245e9f52a3071ba97fc731840d9240146f07a6ff96f8cb7a507b939",
+    "11": "296d19e8701f2af0139e23aa3f25b02be2fa89587a2566bbc8df4f428e88f88e",
+    "12": "3e121b1c1691fa342c0f1fc710e78c120b8fd734546ceefc65220dc7d0d51885",
+    "13": "0f106ce75a602767d684df0d372f7e5ebef7bb6ca2e95df6b94ab5a6573d442f",
+    "14": "98c809299a9156ae53f1ffc7913d16d607256456326e1665d9975652b7ee6f5e",
+    "15": "831de3c09915545239cf08a0e1700d32ab2d1128b421d6c095adceaf38c92273",
+    "16": "1c0cea5d404e5828f1d34242292d3d5808d045df29f335da067b6680a760ecec",
+    "17": "6c0f708d548a6a3c238fcf75d824f2651ebdcfc2c7a5c3457f3f87124c33fea9",
+    "18": "0a0c45bb7d50e9434e11c2aeb78105b85362d7a6726974d7a3b60e87ecfea574",
+    "19": "6dd664754cfd720a6add1bb393b28595e19023d143daa4264d066d3e6b0a2112"
+  },
+  "torch_threads": [
+    1
+  ],
+  "torch_threads_by_seed": {
+    "0": 1,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1
+  },
+  "sha256": {
+    "0": {
+      "piece": "d644d0a5543385bda2567a6629ab7fe4ef3b6d45211997c0a2c7a7a5f494a24f",
+      "dump": "0ac17ad83108a63e28f347ec33b179dbfbebc10217c9014aada01494cb584d12"
+    },
+    "1": {
+      "piece": "cdfce67ba70d20925381a9590d5b898943175fbbb57c6bbf89439f658cdc26d9",
+      "dump": "af90f9c4ccdd829b9763e1970fbedd47e55f783b9161b545c6791efda0e6350e"
+    },
+    "2": {
+      "piece": "a5d1f3d740452130c6f25d2654d01c2c4e4014a0c08d9d4469e2128f7829b3d4",
+      "dump": "43124f0b9e6079201f301717be82d64783c7315da04951eff92b8f05c0560ed9"
+    },
+    "3": {
+      "piece": "fe4ec57a42b9cb5e55e8fd23d0fc33db3da793b6d3f3fedf8841377964f1b36b",
+      "dump": "c673daa49c0c2ae94dc64fd5e781de5ad45350c0c0e02a828a84b5fd03571652"
+    },
+    "4": {
+      "piece": "08e6225740930e2976ac08cba328d55114a67011f38f68c46b728fb8fdc93805",
+      "dump": "8113559a6c31d700147ccbd8cf9fec15f89b5b2d11ab5260aeab83cf873c483a"
+    },
+    "5": {
+      "piece": "fdc65b6575f03797dcdf6791f4bf9712ec983074da6acfbbed0c5f45e8d27375",
+      "dump": "bda336a5794985b2ead5dfd51eda200a4e1d1ada0e49e50f0986f28eeb3a2b74"
+    },
+    "6": {
+      "piece": "c675822259717a03281d5dbcba545ee9cf0efc8f3f88f66f987987dffb756de1",
+      "dump": "19bdbc8ee339682b8c0b883bc8163bddcb311933ba9f571e7f529a944365b4fe"
+    },
+    "7": {
+      "piece": "bc0a4c8b311227f6d1f1705851c1c03819d2e1946b878d1e3016e3bc40a4eeb5",
+      "dump": "779f965e7fc9131cd11b064e003f6bd862fd4ac93028100f4035f192a7c3d6c6"
+    },
+    "8": {
+      "piece": "6d90166541375309da5a53d5b324d1d132a41056ea52d5214a973f7774d02da7",
+      "dump": "e5137545ef1214adb3d86f955c9d7db73854b6e147bf74c1d5f545c3ce279478"
+    },
+    "9": {
+      "piece": "4095b1a9c1abc0f0b290b608341b5ba63834d6accd6113c77804d0d304795642",
+      "dump": "3d062b85ac1c8509a7e2279348043afef48e0321a500291f940fc3156bdcae08"
+    },
+    "10": {
+      "piece": "d25c004a12dbe4fedfd02b2513bc99b6fd9d9ee8ab45496a0f0b9237a99ef201",
+      "dump": "2327f3e25c215f666f72b74382617fcf4576607cd784f35b87eb327b02c76795"
+    },
+    "11": {
+      "piece": "3b68f94a02772c88d5787b0c5fae64be37b3098db3f053fb48a73765b4cba218",
+      "dump": "049c72bbd2bf3c00444e9775cfbb025f3a8aa86a787f2c827726a4c3ca224a7e"
+    },
+    "12": {
+      "piece": "5791ae87468c600901976c86ce8acc52dd57f2931fd78a18442d2ff571a88fe7",
+      "dump": "e621b02d083c70fbd733bdf4108b5026415c6630a947d44ff571b1d597f111d4"
+    },
+    "13": {
+      "piece": "e329ee72ee9505f4d9f4289c010e300ed33b746c5478a4bb051611f4b256f509",
+      "dump": "8d49e1c9ae36bd2961d0e9eb0414ad307be733db0b6f30f2860fbc7f2ba7f419"
+    },
+    "14": {
+      "piece": "777e0ebdf08e691d1697f7550927803473b2c1f2d32f9251a91521fc9e81d1a8",
+      "dump": "16fb99a2ed1691e36a731606ab50a919a0a0e298be74e6cdb4399a5e9c727eb2"
+    },
+    "15": {
+      "piece": "0506fa74981aad43c5252d4530b62a04375eeeee1c441ad9affced7a000c0159",
+      "dump": "c98dea3db162aaf34608d2da2ebe14b3326d33c73ebe5bbf82255e877c4d2e29"
+    },
+    "16": {
+      "piece": "bc8596a49c520d03d3408fadba8d60ff73d28e1a72e926aada8ab92d1bba525e",
+      "dump": "d95e54a1e558ee9b75094ae74e97cbf4246f01134e93a116c829dfb390d27807"
+    },
+    "17": {
+      "piece": "38197e209f40a6731099d838c61443b0dd52b30b008744fe5a0a16344ce7c5f3",
+      "dump": "dc27f0c64c1081ea68c959add66a87d3d0d798a885182508b44a204766b1fccb"
+    },
+    "18": {
+      "piece": "8b150bf090676df75787385a9bb2fb7c3db341a190b01e75102f18d58071577c",
+      "dump": "0ef3fa6451049d0c0bd4e2de4e4a5e6da14cb02563c3ffa931cbcfa39db93cd6"
+    },
+    "19": {
+      "piece": "cdb8d030137113db46c88cd826b7444d948ca7cf709635accbc1a7e5f5c1279a",
+      "dump": "344880bd095f838234745164ea41c135650c3d51986400e0fdfc2121ccd9b388"
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 0,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9830780181461063,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1146.1,
+      "timing_sec": {
+        "train": 1128.0,
+        "forward": 12.7
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 320,
+        "selected_dev_wnll": 0.4893948526089255,
+        "selected_dev_nll": 0.4647672829562253,
+        "selected_dev_bacc": 0.7795750929752268,
+        "selected_step_by_dev_nll": 320,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.12711391223449683,
+          "min": -1.0240944242822045,
+          "max": 1.4232290934878635,
+          "abs_max": 1.4232290934878635,
+          "max_abs_change_from_1": 2.0240944242822048,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5946405381310977,
+          "dev_wnll": 0.5867077310213312,
+          "dev_nll": 0.5491225080266922,
+          "dev_bacc": 0.6969933947122595
+        },
+        {
+          "step": 40,
+          "loss": 0.5446684708499553,
+          "dev_wnll": 0.5305174620032428,
+          "dev_nll": 0.5046161500647586,
+          "dev_bacc": 0.7624192865821195
+        },
+        {
+          "step": 60,
+          "loss": 0.536319193837553,
+          "dev_wnll": 0.5174973002675411,
+          "dev_nll": 0.5231072557137804,
+          "dev_bacc": 0.7733725191167207
+        },
+        {
+          "step": 80,
+          "loss": 0.5177483106384194,
+          "dev_wnll": 0.5066164392131,
+          "dev_nll": 0.5009414558832649,
+          "dev_bacc": 0.7721458506818834
+        },
+        {
+          "step": 100,
+          "loss": 0.532905196795197,
+          "dev_wnll": 0.4995817428274667,
+          "dev_nll": 0.48019784675505905,
+          "dev_bacc": 0.770009419409444
+        },
+        {
+          "step": 120,
+          "loss": 0.48066337197616454,
+          "dev_wnll": 0.4998932128697024,
+          "dev_nll": 0.4922720697162083,
+          "dev_bacc": 0.7719479065703794
+        },
+        {
+          "step": 140,
+          "loss": 0.5144595378026025,
+          "dev_wnll": 0.49855662248328836,
+          "dev_nll": 0.48488270108241505,
+          "dev_bacc": 0.7858225211644184
+        },
+        {
+          "step": 160,
+          "loss": 0.5174287230187525,
+          "dev_wnll": 0.4979145818643201,
+          "dev_nll": 0.48261825385646734,
+          "dev_bacc": 0.7815126050420168
+        },
+        {
+          "step": 180,
+          "loss": 0.4944613807773553,
+          "dev_wnll": 0.49733127324017024,
+          "dev_nll": 0.47863548547612844,
+          "dev_bacc": 0.7717879911305436
+        },
+        {
+          "step": 200,
+          "loss": 0.5019963961315095,
+          "dev_wnll": 0.49470693794890347,
+          "dev_nll": 0.48402292374337413,
+          "dev_bacc": 0.7887078247404787
+        },
+        {
+          "step": 220,
+          "loss": 0.4937523029848077,
+          "dev_wnll": 0.4964481548860196,
+          "dev_nll": 0.47893806886063023,
+          "dev_bacc": 0.7747132735665628
+        },
+        {
+          "step": 240,
+          "loss": 0.5085211692373334,
+          "dev_wnll": 0.4915512539128306,
+          "dev_nll": 0.46940563450187045,
+          "dev_bacc": 0.777322625499492
+        },
+        {
+          "step": 260,
+          "loss": 0.4970701261099227,
+          "dev_wnll": 0.49146909814759626,
+          "dev_nll": 0.48641829940769116,
+          "dev_bacc": 0.7840839283032777
+        },
+        {
+          "step": 280,
+          "loss": 0.5056550816226263,
+          "dev_wnll": 0.49224812433115767,
+          "dev_nll": 0.4748361077068464,
+          "dev_bacc": 0.7826593157569364
+        },
+        {
+          "step": 300,
+          "loss": 0.5269272022904389,
+          "dev_wnll": 0.49178997488758447,
+          "dev_nll": 0.47854289343655076,
+          "dev_bacc": 0.7838060264718558
+        },
+        {
+          "step": 320,
+          "loss": 0.5084637461203738,
+          "dev_wnll": 0.4893948526089255,
+          "dev_nll": 0.4647672829562253,
+          "dev_bacc": 0.7795750929752268
+        },
+        {
+          "step": 340,
+          "loss": 0.5295797726285301,
+          "dev_wnll": 0.4930880809124379,
+          "dev_nll": 0.47274282620264757,
+          "dev_bacc": 0.7804448769528698
+        },
+        {
+          "step": 360,
+          "loss": 0.5038430179294423,
+          "dev_wnll": 0.4901182105932576,
+          "dev_nll": 0.4817098043777508,
+          "dev_bacc": 0.7858625000243773
+        },
+        {
+          "step": 380,
+          "loss": 0.5035387933562763,
+          "dev_wnll": 0.49583883430146797,
+          "dev_nll": 0.4840632575773681,
+          "dev_bacc": 0.7777974963482724
+        },
+        {
+          "step": 400,
+          "loss": 0.5070542028635093,
+          "dev_wnll": 0.49345495210009105,
+          "dev_nll": 0.4817311585241326,
+          "dev_bacc": 0.7786672803259155
+        },
+        {
+          "step": 420,
+          "loss": 0.5043645089380868,
+          "dev_wnll": 0.49053181001919294,
+          "dev_nll": 0.4822280346141883,
+          "dev_bacc": 0.7791421511746959
+        },
+        {
+          "step": 440,
+          "loss": 0.5000140580842388,
+          "dev_wnll": 0.4915795620622953,
+          "dev_nll": 0.4786108422450904,
+          "dev_bacc": 0.7877590581370632
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7889627659574469,
+        "test_bacc": 0.7610875274120426,
+        "cal_acc": 0.7845,
+        "cal_bacc": 0.7568178218545547
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7848404255319149,
+          "test_bacc": 0.7392973581430675,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8340425531914893,
+          "test_bacc": 0.795763063149155,
+          "n_params": 1757
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed0.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed0_altckpt.npz",
+        "sha256": "01cc3ec6fcd599f5e6f8d89785d717ec1ecf6b8614d3a3db95544fbbef4d0e5c",
+        "select": "nll",
+        "step": 320
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 1,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 1,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9832043202353022,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1156.8,
+      "timing_sec": {
+        "train": 1140.3,
+        "forward": 11.4
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 420,
+        "selected_dev_wnll": 0.482397485035981,
+        "selected_dev_nll": 0.4789047244809253,
+        "selected_dev_bacc": 0.7798549449949392,
+        "selected_step_by_dev_nll": 320,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.41325243806925926,
+          "min": -0.604961995412366,
+          "max": 2.5341106286772135,
+          "abs_max": 2.5341106286772135,
+          "max_abs_change_from_1": 1.604961995412366,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5805744955328946,
+          "dev_wnll": 0.5696395333600573,
+          "dev_nll": 0.5450488198666626,
+          "dev_bacc": 0.7214263287120372
+        },
+        {
+          "step": 40,
+          "loss": 0.5196770636593514,
+          "dev_wnll": 0.5059354085607897,
+          "dev_nll": 0.49159659640838554,
+          "dev_bacc": 0.767876888513586
+        },
+        {
+          "step": 60,
+          "loss": 0.48659970965445754,
+          "dev_wnll": 0.4869490045392847,
+          "dev_nll": 0.48025393328135535,
+          "dev_bacc": 0.7722648121676148
+        },
+        {
+          "step": 80,
+          "loss": 0.4987455778754248,
+          "dev_wnll": 0.48249173830421405,
+          "dev_nll": 0.48490690254127733,
+          "dev_bacc": 0.7796579759775806
+        },
+        {
+          "step": 100,
+          "loss": 0.48252952045781566,
+          "dev_wnll": 0.4835300896014373,
+          "dev_nll": 0.4851213118233556,
+          "dev_bacc": 0.7760608536754223
+        },
+        {
+          "step": 120,
+          "loss": 0.5012557119940043,
+          "dev_wnll": 0.482851765096928,
+          "dev_nll": 0.4804769025553297,
+          "dev_bacc": 0.7772065892961966
+        },
+        {
+          "step": 140,
+          "loss": 0.4747403956318858,
+          "dev_wnll": 0.48279779733894035,
+          "dev_nll": 0.4757976062305095,
+          "dev_bacc": 0.7761388612070494
+        },
+        {
+          "step": 160,
+          "loss": 0.5026445619683532,
+          "dev_wnll": 0.48454929500878335,
+          "dev_nll": 0.4710311691924381,
+          "dev_bacc": 0.7718689239446068
+        },
+        {
+          "step": 180,
+          "loss": 0.4749396112138155,
+          "dev_wnll": 0.4850772579329133,
+          "dev_nll": 0.47317448639914317,
+          "dev_bacc": 0.7768896836989612
+        },
+        {
+          "step": 200,
+          "loss": 0.49419317296697374,
+          "dev_wnll": 0.48364863143366504,
+          "dev_nll": 0.48275093657716345,
+          "dev_bacc": 0.7745582335974539
+        },
+        {
+          "step": 220,
+          "loss": 0.4907546623304964,
+          "dev_wnll": 0.48682156462088294,
+          "dev_nll": 0.5011605639142778,
+          "dev_bacc": 0.7743622396742406
+        },
+        {
+          "step": 240,
+          "loss": 0.5161002713928429,
+          "dev_wnll": 0.484030648930552,
+          "dev_nll": 0.48868450118545514,
+          "dev_bacc": 0.7770886029046105
+        },
+        {
+          "step": 260,
+          "loss": 0.4726059744262459,
+          "dev_wnll": 0.4828793435627631,
+          "dev_nll": 0.47758385518152846,
+          "dev_bacc": 0.7740043801229008
+        },
+        {
+          "step": 280,
+          "loss": 0.48275076113980375,
+          "dev_wnll": 0.48506279873292263,
+          "dev_nll": 0.4886437422286067,
+          "dev_bacc": 0.7748751391946893
+        },
+        {
+          "step": 300,
+          "loss": 0.489689878252307,
+          "dev_wnll": 0.48260345622250694,
+          "dev_nll": 0.48072694301679364,
+          "dev_bacc": 0.7785902478884337
+        },
+        {
+          "step": 320,
+          "loss": 0.48684305504819675,
+          "dev_wnll": 0.48265641033306295,
+          "dev_nll": 0.4683608726434355,
+          "dev_bacc": 0.7742803317660321
+        },
+        {
+          "step": 340,
+          "loss": 0.48904275065261676,
+          "dev_wnll": 0.48247290761993333,
+          "dev_nll": 0.47180721028392375,
+          "dev_bacc": 0.7725017600449323
+        },
+        {
+          "step": 360,
+          "loss": 0.4651844474680509,
+          "dev_wnll": 0.48285770780572573,
+          "dev_nll": 0.47723660878196217,
+          "dev_bacc": 0.7754670213409105
+        },
+        {
+          "step": 380,
+          "loss": 0.490258126312913,
+          "dev_wnll": 0.4835342925757925,
+          "dev_nll": 0.47149419729559106,
+          "dev_bacc": 0.7749131678663574
+        },
+        {
+          "step": 400,
+          "loss": 0.4804740484994491,
+          "dev_wnll": 0.48449328060727087,
+          "dev_nll": 0.4700565466129812,
+          "dev_bacc": 0.7779564366939629
+        },
+        {
+          "step": 420,
+          "loss": 0.4951011243665593,
+          "dev_wnll": 0.482397485035981,
+          "dev_nll": 0.4789047244809253,
+          "dev_bacc": 0.7798549449949392
+        },
+        {
+          "step": 440,
+          "loss": 0.47963806580839924,
+          "dev_wnll": 0.48275747346169723,
+          "dev_nll": 0.484187555625688,
+          "dev_bacc": 0.778393278871075
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7684840425531915,
+        "test_bacc": 0.7628684569455632,
+        "cal_acc": 0.7641666666666667,
+        "cal_bacc": 0.7547990350759635
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7847074468085107,
+          "test_bacc": 0.7385888646605251,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.831781914893617,
+          "test_bacc": 0.7907303858846131,
+          "n_params": 1715
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed1.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed1_altckpt.npz",
+        "sha256": "c4b9d98377ca2fc130a31ee534ddcd1e91d6bea244782d517030ce71457ee63a",
+        "select": "nll",
+        "step": 320
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 2,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 2,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9816071446304321,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1341.0,
+      "timing_sec": {
+        "train": 1319.7,
+        "forward": 14.2
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 340,
+        "selected_dev_wnll": 0.5113344951105082,
+        "selected_dev_nll": 0.503243577911296,
+        "selected_dev_bacc": 0.750403201429098,
+        "selected_step_by_dev_nll": 220,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.2803739949304368,
+          "min": -0.8490394274402165,
+          "max": 2.5070505205877334,
+          "abs_max": 2.5070505205877334,
+          "max_abs_change_from_1": 1.8490394274402164,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6125278689946018,
+          "dev_wnll": 0.6074632556737176,
+          "dev_nll": 0.5584240835854886,
+          "dev_bacc": 0.666590934354712
+        },
+        {
+          "step": 40,
+          "loss": 0.5709385489325314,
+          "dev_wnll": 0.5582824964459778,
+          "dev_nll": 0.5290733445561218,
+          "dev_bacc": 0.733443388959204
+        },
+        {
+          "step": 60,
+          "loss": 0.5427088628571327,
+          "dev_wnll": 0.536909350552873,
+          "dev_nll": 0.555416210934251,
+          "dev_bacc": 0.7448724674367311
+        },
+        {
+          "step": 80,
+          "loss": 0.5356776852541114,
+          "dev_wnll": 0.5233782218549644,
+          "dev_nll": 0.5220966808969445,
+          "dev_bacc": 0.7504831591490158
+        },
+        {
+          "step": 100,
+          "loss": 0.5050956664204417,
+          "dev_wnll": 0.5171442925677592,
+          "dev_nll": 0.4962515667324348,
+          "dev_bacc": 0.7384241698535994
+        },
+        {
+          "step": 120,
+          "loss": 0.5403071464656009,
+          "dev_wnll": 0.5157305040001152,
+          "dev_nll": 0.4973552705148643,
+          "dev_bacc": 0.7428910761334007
+        },
+        {
+          "step": 140,
+          "loss": 0.4899500497174676,
+          "dev_wnll": 0.5133941237299349,
+          "dev_nll": 0.49751963597257204,
+          "dev_bacc": 0.7430890202449046
+        },
+        {
+          "step": 160,
+          "loss": 0.5353299877256531,
+          "dev_wnll": 0.5132578751386597,
+          "dev_nll": 0.5230278416547132,
+          "dev_bacc": 0.7512749355950317
+        },
+        {
+          "step": 180,
+          "loss": 0.5341090390515846,
+          "dev_wnll": 0.5121736424523413,
+          "dev_nll": 0.5144288643160766,
+          "dev_bacc": 0.7508790473720237
+        },
+        {
+          "step": 200,
+          "loss": 0.5135677890865986,
+          "dev_wnll": 0.5131851520307655,
+          "dev_nll": 0.5177706098211806,
+          "dev_bacc": 0.7497723155170631
+        },
+        {
+          "step": 220,
+          "loss": 0.5254721307665764,
+          "dev_wnll": 0.5188561639634458,
+          "dev_nll": 0.4908923345021847,
+          "dev_bacc": 0.7383442121336815
+        },
+        {
+          "step": 240,
+          "loss": 0.5218691268150061,
+          "dev_wnll": 0.5141466434916092,
+          "dev_nll": 0.4928135088663883,
+          "dev_bacc": 0.7407166161892931
+        },
+        {
+          "step": 260,
+          "loss": 0.521520199522782,
+          "dev_wnll": 0.5162950819190282,
+          "dev_nll": 0.5289414807149536,
+          "dev_bacc": 0.740997443303151
+        },
+        {
+          "step": 280,
+          "loss": 0.523819670033864,
+          "dev_wnll": 0.5130634950177654,
+          "dev_nll": 0.5060419354506654,
+          "dev_bacc": 0.7541982678427602
+        },
+        {
+          "step": 300,
+          "loss": 0.5206604980505415,
+          "dev_wnll": 0.5136974021750995,
+          "dev_nll": 0.5184904177318648,
+          "dev_bacc": 0.7509580299977963
+        },
+        {
+          "step": 320,
+          "loss": 0.5218408227466658,
+          "dev_wnll": 0.5128083438423359,
+          "dev_nll": 0.503755088544353,
+          "dev_bacc": 0.7530515571278407
+        },
+        {
+          "step": 340,
+          "loss": 0.5072525441352165,
+          "dev_wnll": 0.5113344951105082,
+          "dev_nll": 0.503243577911296,
+          "dev_bacc": 0.750403201429098
+        },
+        {
+          "step": 360,
+          "loss": 0.513455858045991,
+          "dev_wnll": 0.5113551080367607,
+          "dev_nll": 0.5034816834363847,
+          "dev_bacc": 0.748307724110763
+        },
+        {
+          "step": 380,
+          "loss": 0.5225865251219903,
+          "dev_wnll": 0.5114211046313495,
+          "dev_nll": 0.5029166609445668,
+          "dev_bacc": 0.7518658426471075
+        },
+        {
+          "step": 400,
+          "loss": 0.5110946456795814,
+          "dev_wnll": 0.5120862004638363,
+          "dev_nll": 0.5137287281086663,
+          "dev_bacc": 0.7497323366571043
+        },
+        {
+          "step": 420,
+          "loss": 0.5301778841417467,
+          "dev_wnll": 0.5125272515744621,
+          "dev_nll": 0.520317789283365,
+          "dev_bacc": 0.7493774023882005
+        },
+        {
+          "step": 440,
+          "loss": 0.5159145613036745,
+          "dev_wnll": 0.51149339090184,
+          "dev_nll": 0.5122502630993513,
+          "dev_bacc": 0.7552269921660937
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7691489361702127,
+        "test_bacc": 0.7542053517242748,
+        "cal_acc": 0.7721666666666667,
+        "cal_bacc": 0.7533784524665261
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7877659574468086,
+          "test_bacc": 0.7428517708148465,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8353723404255319,
+          "test_bacc": 0.7934124843780833,
+          "n_params": 1763
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed2.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed2_altckpt.npz",
+        "sha256": "fe5d0084e37d64943ffa4b648c4f1bd73fbd3e09da36de5d34cbec5d3fdd8a83",
+        "select": "nll",
+        "step": 220
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 3,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 3,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.983415510095208,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1517.1,
+      "timing_sec": {
+        "train": 1493.4,
+        "forward": 18.4
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 440,
+        "selected_dev_wnll": 0.5033321623385079,
+        "selected_dev_nll": 0.505787312821837,
+        "selected_dev_bacc": 0.7510360375294235,
+        "selected_step_by_dev_nll": 360,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.3283169274035611,
+          "min": -0.6808608822364488,
+          "max": 1.9277804556756606,
+          "abs_max": 1.9277804556756606,
+          "max_abs_change_from_1": 1.6808608822364488,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5871562120267021,
+          "dev_wnll": 0.578073712115393,
+          "dev_nll": 0.5339232355556187,
+          "dev_bacc": 0.710789026680526
+        },
+        {
+          "step": 40,
+          "loss": 0.5632569301174023,
+          "dev_wnll": 0.5407746748694393,
+          "dev_nll": 0.5135039628537732,
+          "dev_bacc": 0.7393319825029107
+        },
+        {
+          "step": 60,
+          "loss": 0.5400935471523383,
+          "dev_wnll": 0.5161820432669458,
+          "dev_nll": 0.5083985311134218,
+          "dev_bacc": 0.735736810389043
+        },
+        {
+          "step": 80,
+          "loss": 0.5240240063427801,
+          "dev_wnll": 0.511715163009297,
+          "dev_nll": 0.5001454212631345,
+          "dev_bacc": 0.7366455981324997
+        },
+        {
+          "step": 100,
+          "loss": 0.5403193097920008,
+          "dev_wnll": 0.5127576977605584,
+          "dev_nll": 0.5066490323674542,
+          "dev_bacc": 0.7388190829824619
+        },
+        {
+          "step": 120,
+          "loss": 0.5318446787232775,
+          "dev_wnll": 0.5098156684378875,
+          "dev_nll": 0.5092941933133445,
+          "dev_bacc": 0.739412915316974
+        },
+        {
+          "step": 140,
+          "loss": 0.5105550729288656,
+          "dev_wnll": 0.5116943595173423,
+          "dev_nll": 0.5224567205984844,
+          "dev_bacc": 0.7415093677294542
+        },
+        {
+          "step": 160,
+          "loss": 0.5071478574741797,
+          "dev_wnll": 0.5051374937687808,
+          "dev_nll": 0.5028517777314057,
+          "dev_bacc": 0.735736810389043
+        },
+        {
+          "step": 180,
+          "loss": 0.5067399648421858,
+          "dev_wnll": 0.5050716537943581,
+          "dev_nll": 0.5006591738199315,
+          "dev_bacc": 0.7419033057641715
+        },
+        {
+          "step": 200,
+          "loss": 0.5250260156041608,
+          "dev_wnll": 0.5054112335992962,
+          "dev_nll": 0.5119975413012324,
+          "dev_bacc": 0.7481897377191769
+        },
+        {
+          "step": 220,
+          "loss": 0.5311316052561039,
+          "dev_wnll": 0.5066735226302835,
+          "dev_nll": 0.5094512103949957,
+          "dev_bacc": 0.7419432846241305
+        },
+        {
+          "step": 240,
+          "loss": 0.5372889744109557,
+          "dev_wnll": 0.5070313402646958,
+          "dev_nll": 0.5095838216986056,
+          "dev_bacc": 0.7402436955288033
+        },
+        {
+          "step": 260,
+          "loss": 0.5130410730750395,
+          "dev_wnll": 0.5057194923965266,
+          "dev_nll": 0.5131225595183063,
+          "dev_bacc": 0.752182748244343
+        },
+        {
+          "step": 280,
+          "loss": 0.5125464991018457,
+          "dev_wnll": 0.5040244892915609,
+          "dev_nll": 0.4891844622562988,
+          "dev_bacc": 0.7405186720777891
+        },
+        {
+          "step": 300,
+          "loss": 0.5474451266393888,
+          "dev_wnll": 0.5049391716348063,
+          "dev_nll": 0.5105911274514725,
+          "dev_bacc": 0.7468850617527122
+        },
+        {
+          "step": 320,
+          "loss": 0.5257989883202235,
+          "dev_wnll": 0.5068249145999703,
+          "dev_nll": 0.5187502051571344,
+          "dev_bacc": 0.7462141969807186
+        },
+        {
+          "step": 340,
+          "loss": 0.5232191944385924,
+          "dev_wnll": 0.5062960799763712,
+          "dev_nll": 0.4960494600137948,
+          "dev_bacc": 0.7403607068262441
+        },
+        {
+          "step": 360,
+          "loss": 0.523270329652569,
+          "dev_wnll": 0.5072879675706318,
+          "dev_nll": 0.48610041954753114,
+          "dev_bacc": 0.7383042332737226
+        },
+        {
+          "step": 380,
+          "loss": 0.5170839555694443,
+          "dev_wnll": 0.5069176630322286,
+          "dev_nll": 0.5123508590079567,
+          "dev_bacc": 0.7462132218865731
+        },
+        {
+          "step": 400,
+          "loss": 0.5319938893703596,
+          "dev_wnll": 0.5048264404365492,
+          "dev_nll": 0.5029886734363668,
+          "dev_bacc": 0.7446706229486457
+        },
+        {
+          "step": 420,
+          "loss": 0.5194531912842004,
+          "dev_wnll": 0.5077388453984613,
+          "dev_nll": 0.4961125422416152,
+          "dev_bacc": 0.7424951879103927
+        },
+        {
+          "step": 440,
+          "loss": 0.518685410821224,
+          "dev_wnll": 0.5033321623385079,
+          "dev_nll": 0.505787312821837,
+          "dev_bacc": 0.7510360375294235
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7606382978723404,
+        "test_bacc": 0.7506723474388743,
+        "cal_acc": 0.7655,
+        "cal_bacc": 0.7559357448311992
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7896276595744681,
+          "test_bacc": 0.7422098294899592,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8359042553191489,
+          "test_bacc": 0.7946017357547356,
+          "n_params": 1752
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed3.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed3_altckpt.npz",
+        "sha256": "db5d3d3908f95d8d4903e7955e29704b969f7f5d4e0d476957486379d65a9d07",
+        "select": "nll",
+        "step": 360
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 4,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 4,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9827290846293097,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1729.7,
+      "timing_sec": {
+        "train": 1708.3,
+        "forward": 16.4
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 380,
+        "selected_dev_wnll": 0.5103638231444099,
+        "selected_dev_nll": 0.5015923892396836,
+        "selected_dev_bacc": 0.7685077744256208,
+        "selected_step_by_dev_nll": 80,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.3025275331881706,
+          "min": -0.027864503918502103,
+          "max": 1.683905268603785,
+          "abs_max": 1.683905268603785,
+          "max_abs_change_from_1": 1.0278645039185021,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.606475853481145,
+          "dev_wnll": 0.5961571405354769,
+          "dev_nll": 0.5533127539249862,
+          "dev_bacc": 0.6952538267569733
+        },
+        {
+          "step": 40,
+          "loss": 0.5368563807839604,
+          "dev_wnll": 0.538044990079784,
+          "dev_nll": 0.5243669946310574,
+          "dev_bacc": 0.7598508886032946
+        },
+        {
+          "step": 60,
+          "loss": 0.4961420674938034,
+          "dev_wnll": 0.514984752604341,
+          "dev_nll": 0.5068275647091429,
+          "dev_bacc": 0.772144875587738
+        },
+        {
+          "step": 80,
+          "loss": 0.5172936226086255,
+          "dev_wnll": 0.512005396980663,
+          "dev_nll": 0.49687171729050034,
+          "dev_bacc": 0.7664513008730993
+        },
+        {
+          "step": 100,
+          "loss": 0.48680574108663405,
+          "dev_wnll": 0.5109206602942129,
+          "dev_nll": 0.5069984302791083,
+          "dev_bacc": 0.7670061294417976
+        },
+        {
+          "step": 120,
+          "loss": 0.4943360944890561,
+          "dev_wnll": 0.5113400714402317,
+          "dev_nll": 0.5056168194750029,
+          "dev_bacc": 0.7680338786709857
+        },
+        {
+          "step": 140,
+          "loss": 0.48583640051586907,
+          "dev_wnll": 0.5114033784575791,
+          "dev_nll": 0.5067748712427423,
+          "dev_bacc": 0.7692195931517187
+        },
+        {
+          "step": 160,
+          "loss": 0.5011916736042671,
+          "dev_wnll": 0.5119388376292596,
+          "dev_nll": 0.5137922150961646,
+          "dev_bacc": 0.7668881430502115
+        },
+        {
+          "step": 180,
+          "loss": 0.49690406758841416,
+          "dev_wnll": 0.5137905507438048,
+          "dev_nll": 0.5251311699237562,
+          "dev_bacc": 0.7673240101331784
+        },
+        {
+          "step": 200,
+          "loss": 0.5023387599091736,
+          "dev_wnll": 0.5127360542916757,
+          "dev_nll": 0.5171962826457669,
+          "dev_bacc": 0.7610775570381321
+        },
+        {
+          "step": 220,
+          "loss": 0.5020320522399303,
+          "dev_wnll": 0.5146208462082187,
+          "dev_nll": 0.5230663030433035,
+          "dev_bacc": 0.7669281219101705
+        },
+        {
+          "step": 240,
+          "loss": 0.5080691448248418,
+          "dev_wnll": 0.5142810755649686,
+          "dev_nll": 0.5248688866495026,
+          "dev_bacc": 0.7675609580104958
+        },
+        {
+          "step": 260,
+          "loss": 0.49827758196329824,
+          "dev_wnll": 0.5116247804239954,
+          "dev_nll": 0.5151165306002619,
+          "dev_bacc": 0.7697344428604582
+        },
+        {
+          "step": 280,
+          "loss": 0.502067680505376,
+          "dev_wnll": 0.5142702665482838,
+          "dev_nll": 0.5257208888689057,
+          "dev_bacc": 0.7577573614732502
+        },
+        {
+          "step": 300,
+          "loss": 0.5095101452253844,
+          "dev_wnll": 0.5114452695169313,
+          "dev_nll": 0.5105099003844397,
+          "dev_bacc": 0.7630530977765904
+        },
+        {
+          "step": 320,
+          "loss": 0.5112291841868094,
+          "dev_wnll": 0.5136248086466859,
+          "dev_nll": 0.5240782364731763,
+          "dev_bacc": 0.7646356755744768
+        },
+        {
+          "step": 340,
+          "loss": 0.4959247441410921,
+          "dev_wnll": 0.512635889882843,
+          "dev_nll": 0.5135652862279013,
+          "dev_bacc": 0.7681528401567171
+        },
+        {
+          "step": 360,
+          "loss": 0.525059733895532,
+          "dev_wnll": 0.5120843439328124,
+          "dev_nll": 0.514258818294794,
+          "dev_bacc": 0.7655044844579744
+        },
+        {
+          "step": 380,
+          "loss": 0.49201153788577906,
+          "dev_wnll": 0.5103638231444099,
+          "dev_nll": 0.5015923892396836,
+          "dev_bacc": 0.7685077744256208
+        },
+        {
+          "step": 400,
+          "loss": 0.49949003707221884,
+          "dev_wnll": 0.5119288585507795,
+          "dev_nll": 0.5009178953059985,
+          "dev_bacc": 0.7675590078222052
+        },
+        {
+          "step": 420,
+          "loss": 0.5078644939738312,
+          "dev_wnll": 0.5121629250748447,
+          "dev_nll": 0.5102727102293891,
+          "dev_bacc": 0.7600488327147986
+        },
+        {
+          "step": 440,
+          "loss": 0.49075260274562926,
+          "dev_wnll": 0.5132671471274195,
+          "dev_nll": 0.5004796084645298,
+          "dev_bacc": 0.7675590078222052
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7781914893617021,
+        "test_bacc": 0.7632558246324272,
+        "cal_acc": 0.776,
+        "cal_bacc": 0.7591539857941739
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7875,
+          "test_bacc": 0.7448973576466412,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8280585106382978,
+          "test_bacc": 0.7883785660476643,
+          "n_params": 1734
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed4.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed4_altckpt.npz",
+        "sha256": "9abcd08039c65f683a1fadee5be757e5f942e6b213d285396a3af66b366f3945",
+        "select": "nll",
+        "step": 80
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 5,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 5,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9825426989349029,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1661.1,
+      "timing_sec": {
+        "train": 1639.8,
+        "forward": 16.6
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 280,
+        "selected_dev_wnll": 0.5108649950699115,
+        "selected_dev_nll": 0.49852859990488274,
+        "selected_dev_bacc": 0.7480707762334453,
+        "selected_step_by_dev_nll": 160,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.3455891235297421,
+          "min": -0.9505363430112104,
+          "max": 2.3999512175587725,
+          "abs_max": 2.3999512175587725,
+          "max_abs_change_from_1": 1.9505363430112104,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5888651468212822,
+          "dev_wnll": 0.6035050447786519,
+          "dev_nll": 0.5567091418820077,
+          "dev_bacc": 0.6572241799945784
+        },
+        {
+          "step": 40,
+          "loss": 0.5106663338381402,
+          "dev_wnll": 0.536560718250476,
+          "dev_nll": 0.5205293852613267,
+          "dev_bacc": 0.7326145589356652
+        },
+        {
+          "step": 60,
+          "loss": 0.5054563448266082,
+          "dev_wnll": 0.5232340468298419,
+          "dev_nll": 0.5172008563552231,
+          "dev_bacc": 0.7396908171483956
+        },
+        {
+          "step": 80,
+          "loss": 0.5255416334612281,
+          "dev_wnll": 0.5190065810557325,
+          "dev_nll": 0.5208930932149155,
+          "dev_bacc": 0.7432489356847404
+        },
+        {
+          "step": 100,
+          "loss": 0.5066861859237741,
+          "dev_wnll": 0.520355204351135,
+          "dev_nll": 0.5184046984312787,
+          "dev_bacc": 0.7362916389577414
+        },
+        {
+          "step": 120,
+          "loss": 0.5243496052283817,
+          "dev_wnll": 0.5217668551252022,
+          "dev_nll": 0.5296268971032654,
+          "dev_bacc": 0.732418565012452
+        },
+        {
+          "step": 140,
+          "loss": 0.5024734507309233,
+          "dev_wnll": 0.5182559536367114,
+          "dev_nll": 0.5029213208107292,
+          "dev_bacc": 0.7448285882001907
+        },
+        {
+          "step": 160,
+          "loss": 0.5054158003215004,
+          "dev_wnll": 0.5180423759448342,
+          "dev_nll": 0.4898072692953339,
+          "dev_bacc": 0.7446696478545003
+        },
+        {
+          "step": 180,
+          "loss": 0.5085893168259339,
+          "dev_wnll": 0.5143393759801604,
+          "dev_nll": 0.49072794774542106,
+          "dev_bacc": 0.7502042822234487
+        },
+        {
+          "step": 200,
+          "loss": 0.503142551851586,
+          "dev_wnll": 0.5110562119965296,
+          "dev_nll": 0.5013375004759236,
+          "dev_bacc": 0.7541582889828014
+        },
+        {
+          "step": 220,
+          "loss": 0.4906088298133981,
+          "dev_wnll": 0.5126321300998083,
+          "dev_nll": 0.5131002541562302,
+          "dev_bacc": 0.7488625526794612
+        },
+        {
+          "step": 240,
+          "loss": 0.49007667943826344,
+          "dev_wnll": 0.51293652355402,
+          "dev_nll": 0.5156414240044541,
+          "dev_bacc": 0.7482696954390946
+        },
+        {
+          "step": 260,
+          "loss": 0.4994871266300792,
+          "dev_wnll": 0.511132269747233,
+          "dev_nll": 0.5041695249057628,
+          "dev_bacc": 0.750759110792147
+        },
+        {
+          "step": 280,
+          "loss": 0.5006944100205228,
+          "dev_wnll": 0.5108649950699115,
+          "dev_nll": 0.49852859990488274,
+          "dev_bacc": 0.7480707762334453
+        },
+        {
+          "step": 300,
+          "loss": 0.5128823939454676,
+          "dev_wnll": 0.5118035495376078,
+          "dev_nll": 0.5056180186600445,
+          "dev_bacc": 0.7421812075955934
+        },
+        {
+          "step": 320,
+          "loss": 0.49568378925184386,
+          "dev_wnll": 0.5133702488309644,
+          "dev_nll": 0.5136141117695197,
+          "dev_bacc": 0.7431309492931543
+        },
+        {
+          "step": 340,
+          "loss": 0.5112989142725226,
+          "dev_wnll": 0.5128096049919306,
+          "dev_nll": 0.5071094415084899,
+          "dev_bacc": 0.7493364484340963
+        },
+        {
+          "step": 360,
+          "loss": 0.5246185658915615,
+          "dev_wnll": 0.5110465399022557,
+          "dev_nll": 0.5026711859585685,
+          "dev_bacc": 0.7532095223793858
+        },
+        {
+          "step": 380,
+          "loss": 0.4976111852820643,
+          "dev_wnll": 0.5121410947810215,
+          "dev_nll": 0.5121975486696948,
+          "dev_bacc": 0.7513529431266589
+        },
+        {
+          "step": 400,
+          "loss": 0.486776498150546,
+          "dev_wnll": 0.5114738562333033,
+          "dev_nll": 0.5045282770217491,
+          "dev_bacc": 0.7495733963114138
+        },
+        {
+          "step": 420,
+          "loss": 0.4711443934232691,
+          "dev_wnll": 0.5129235054993209,
+          "dev_nll": 0.5075516823389549,
+          "dev_bacc": 0.7522617308701155
+        },
+        {
+          "step": 440,
+          "loss": 0.4986310442038367,
+          "dev_wnll": 0.51087517439944,
+          "dev_nll": 0.5009782222814076,
+          "dev_bacc": 0.7456593684120202
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7897606382978724,
+        "test_bacc": 0.7729561506604332,
+        "cal_acc": 0.7835,
+        "cal_bacc": 0.7643958868894601
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7875,
+          "test_bacc": 0.7411750908149956,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8287234042553191,
+          "test_bacc": 0.7867271727650575,
+          "n_params": 1739
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed5.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed5_altckpt.npz",
+        "sha256": "7b1e5352f1e6d4af786dee651672ee60e706ef910714275cc705457f47606295",
+        "select": "nll",
+        "step": 160
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 6,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 6,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9822369166315927,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1576.8,
+      "timing_sec": {
+        "train": 1555.2,
+        "forward": 16.9
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 360,
+        "selected_dev_wnll": 0.49022960013251266,
+        "selected_dev_nll": 0.46992068092577693,
+        "selected_dev_bacc": 0.7694165621690774,
+        "selected_step_by_dev_nll": 380,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.40084744788179977,
+          "min": -0.4187529983462682,
+          "max": 2.3219589340875078,
+          "abs_max": 2.3219589340875078,
+          "max_abs_change_from_1": 1.4187529983462683,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5855006352049804,
+          "dev_wnll": 0.5708801820368954,
+          "dev_nll": 0.5361730887761801,
+          "dev_bacc": 0.7236778210936265
+        },
+        {
+          "step": 40,
+          "loss": 0.5308447978480909,
+          "dev_wnll": 0.5160931801339383,
+          "dev_nll": 0.507215230484611,
+          "dev_bacc": 0.7659783802126096
+        },
+        {
+          "step": 60,
+          "loss": 0.5270911270446382,
+          "dev_wnll": 0.49897832996076125,
+          "dev_nll": 0.4832630407817833,
+          "dev_bacc": 0.7685867570513933
+        },
+        {
+          "step": 80,
+          "loss": 0.4986075992880731,
+          "dev_wnll": 0.49584118108335373,
+          "dev_nll": 0.4916927352618823,
+          "dev_bacc": 0.7784313075427433
+        },
+        {
+          "step": 100,
+          "loss": 0.4966009065071207,
+          "dev_wnll": 0.495766907683788,
+          "dev_nll": 0.47368584633868827,
+          "dev_bacc": 0.7706022766498106
+        },
+        {
+          "step": 120,
+          "loss": 0.5018415008658436,
+          "dev_wnll": 0.49414613174553434,
+          "dev_nll": 0.48493224212205827,
+          "dev_bacc": 0.7731336210511125
+        },
+        {
+          "step": 140,
+          "loss": 0.5094021909893693,
+          "dev_wnll": 0.49486865546039,
+          "dev_nll": 0.48664130725058974,
+          "dev_bacc": 0.7776405061908727
+        },
+        {
+          "step": 160,
+          "loss": 0.5029712861145925,
+          "dev_wnll": 0.4952310325236888,
+          "dev_nll": 0.48143209150892147,
+          "dev_bacc": 0.7739634261687967
+        },
+        {
+          "step": 180,
+          "loss": 0.4996848908249732,
+          "dev_wnll": 0.4943807075750392,
+          "dev_nll": 0.4845020638571512,
+          "dev_bacc": 0.7753470847610338
+        },
+        {
+          "step": 200,
+          "loss": 0.4851604869437562,
+          "dev_wnll": 0.4932809375987006,
+          "dev_nll": 0.48533150121044777,
+          "dev_bacc": 0.7732525825368439
+        },
+        {
+          "step": 220,
+          "loss": 0.5223068189361982,
+          "dev_wnll": 0.49520622267184156,
+          "dev_nll": 0.4755168185195998,
+          "dev_bacc": 0.7737255031973337
+        },
+        {
+          "step": 240,
+          "loss": 0.49898733458669253,
+          "dev_wnll": 0.4929697999087025,
+          "dev_nll": 0.47470228152174704,
+          "dev_bacc": 0.7711561301243635
+        },
+        {
+          "step": 260,
+          "loss": 0.48900756650643784,
+          "dev_wnll": 0.4935511518724548,
+          "dev_nll": 0.4787454994534816,
+          "dev_bacc": 0.7777185137224999
+        },
+        {
+          "step": 280,
+          "loss": 0.48987743352254903,
+          "dev_wnll": 0.49490309233922014,
+          "dev_nll": 0.483959763065501,
+          "dev_bacc": 0.7770866527163198
+        },
+        {
+          "step": 300,
+          "loss": 0.49131784398964873,
+          "dev_wnll": 0.4904706950056392,
+          "dev_nll": 0.4803137137438925,
+          "dev_bacc": 0.7771656353420923
+        },
+        {
+          "step": 320,
+          "loss": 0.505785343150127,
+          "dev_wnll": 0.49148078756273816,
+          "dev_nll": 0.48482760712451517,
+          "dev_bacc": 0.7748731890063986
+        },
+        {
+          "step": 340,
+          "loss": 0.5264040083957089,
+          "dev_wnll": 0.4922303048697681,
+          "dev_nll": 0.4723044845024262,
+          "dev_bacc": 0.7740024299346102
+        },
+        {
+          "step": 360,
+          "loss": 0.508828603787298,
+          "dev_wnll": 0.49022960013251266,
+          "dev_nll": 0.46992068092577693,
+          "dev_bacc": 0.7694165621690774
+        },
+        {
+          "step": 380,
+          "loss": 0.5021411424021501,
+          "dev_wnll": 0.49079024610248306,
+          "dev_nll": 0.4664001848821744,
+          "dev_bacc": 0.7680719073426538
+        },
+        {
+          "step": 400,
+          "loss": 0.49683474876158557,
+          "dev_wnll": 0.4902462461585525,
+          "dev_nll": 0.47953390797915213,
+          "dev_bacc": 0.7750311542579436
+        },
+        {
+          "step": 420,
+          "loss": 0.5050192798637922,
+          "dev_wnll": 0.49434863095961995,
+          "dev_nll": 0.47942717072409263,
+          "dev_bacc": 0.7745553083150178
+        },
+        {
+          "step": 440,
+          "loss": 0.4930708895332351,
+          "dev_wnll": 0.4916913969220941,
+          "dev_nll": 0.47712811218262685,
+          "dev_bacc": 0.7749911753979847
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7805851063829787,
+        "test_bacc": 0.7604271252322344,
+        "cal_acc": 0.7786666666666666,
+        "cal_bacc": 0.7573069847342195
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7784574468085106,
+          "test_bacc": 0.7285754797650414,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8316489361702127,
+          "test_bacc": 0.7952157530973902,
+          "n_params": 1766
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed6.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed6_altckpt.npz",
+        "sha256": "8b5f6a7e46460da9b36f23084e7f170865ed17fcbcb3e1074d653310aa1431b0",
+        "select": "nll",
+        "step": 380
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 7,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 7,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9826514583392936,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1135.4,
+      "timing_sec": {
+        "train": 1117.6,
+        "forward": 12.3
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 140,
+        "selected_dev_wnll": 0.5318784458973264,
+        "selected_dev_nll": 0.5165635384812465,
+        "selected_dev_bacc": 0.734749040019814,
+        "selected_step_by_dev_nll": 340,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.322789725345046,
+          "min": -0.27489777923128933,
+          "max": 1.6089501101149088,
+          "abs_max": 1.6089501101149088,
+          "max_abs_change_from_1": 1.2748977792312894,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5738346474401037,
+          "dev_wnll": 0.576829368677301,
+          "dev_nll": 0.5375217716257898,
+          "dev_bacc": 0.715257883148618
+        },
+        {
+          "step": 40,
+          "loss": 0.5425870050017462,
+          "dev_wnll": 0.5526779289759209,
+          "dev_nll": 0.5240122409516335,
+          "dev_bacc": 0.7307550544005024
+        },
+        {
+          "step": 60,
+          "loss": 0.540021378715505,
+          "dev_wnll": 0.5436371632929315,
+          "dev_nll": 0.5183361083318374,
+          "dev_bacc": 0.7259322387576521
+        },
+        {
+          "step": 80,
+          "loss": 0.5250302889318618,
+          "dev_wnll": 0.5365871067007945,
+          "dev_nll": 0.5165219373975614,
+          "dev_bacc": 0.7337203156964804
+        },
+        {
+          "step": 100,
+          "loss": 0.517991795139051,
+          "dev_wnll": 0.5385976107985749,
+          "dev_nll": 0.5115399080862121,
+          "dev_bacc": 0.7286205733163538
+        },
+        {
+          "step": 120,
+          "loss": 0.5191624866111727,
+          "dev_wnll": 0.5327605542941182,
+          "dev_nll": 0.5195538194184369,
+          "dev_bacc": 0.7441177445682381
+        },
+        {
+          "step": 140,
+          "loss": 0.5178303655575195,
+          "dev_wnll": 0.5318784458973264,
+          "dev_nll": 0.5165635384812465,
+          "dev_bacc": 0.734749040019814
+        },
+        {
+          "step": 160,
+          "loss": 0.5269916362451965,
+          "dev_wnll": 0.5332655873349225,
+          "dev_nll": 0.5197196239574181,
+          "dev_bacc": 0.7353818761201394
+        },
+        {
+          "step": 180,
+          "loss": 0.5166371793222372,
+          "dev_wnll": 0.5326609721400252,
+          "dev_nll": 0.5221295403540932,
+          "dev_bacc": 0.7397298209142094
+        },
+        {
+          "step": 200,
+          "loss": 0.5193767428915126,
+          "dev_wnll": 0.532105606759176,
+          "dev_nll": 0.5218727026360271,
+          "dev_bacc": 0.7376743224558331
+        },
+        {
+          "step": 220,
+          "loss": 0.5133042425620225,
+          "dev_wnll": 0.5345328581424982,
+          "dev_nll": 0.528327046506945,
+          "dev_bacc": 0.7362126563319689
+        },
+        {
+          "step": 240,
+          "loss": 0.5257331683944841,
+          "dev_wnll": 0.5335363093001325,
+          "dev_nll": 0.527971040514846,
+          "dev_bacc": 0.7372803844211158
+        },
+        {
+          "step": 260,
+          "loss": 0.5121237388231348,
+          "dev_wnll": 0.532465688796679,
+          "dev_nll": 0.511940006901947,
+          "dev_bacc": 0.7247075205111053
+        },
+        {
+          "step": 280,
+          "loss": 0.5022035539235676,
+          "dev_wnll": 0.5351017816129813,
+          "dev_nll": 0.5115646847654998,
+          "dev_bacc": 0.7288975000536302
+        },
+        {
+          "step": 300,
+          "loss": 0.5170248640582018,
+          "dev_wnll": 0.5342103752855558,
+          "dev_nll": 0.5189533403723711,
+          "dev_bacc": 0.735064970522904
+        },
+        {
+          "step": 320,
+          "loss": 0.5242619191619595,
+          "dev_wnll": 0.5328530016716826,
+          "dev_nll": 0.5149329747260452,
+          "dev_bacc": 0.7347880437856276
+        },
+        {
+          "step": 340,
+          "loss": 0.5162088324234191,
+          "dev_wnll": 0.5380065796170358,
+          "dev_nll": 0.5048329505492745,
+          "dev_bacc": 0.7261292077750107
+        },
+        {
+          "step": 360,
+          "loss": 0.517153262672646,
+          "dev_wnll": 0.5326767787500798,
+          "dev_nll": 0.5178075363147112,
+          "dev_bacc": 0.728977457773548
+        },
+        {
+          "step": 380,
+          "loss": 0.5128416634719402,
+          "dev_wnll": 0.5352988259300675,
+          "dev_nll": 0.5159227536091227,
+          "dev_bacc": 0.7244705726337878
+        },
+        {
+          "step": 400,
+          "loss": 0.5121122461615817,
+          "dev_wnll": 0.533789331326618,
+          "dev_nll": 0.5093894465093283,
+          "dev_bacc": 0.73292951434461
+        },
+        {
+          "step": 420,
+          "loss": 0.5264273657459344,
+          "dev_wnll": 0.5337832169894515,
+          "dev_nll": 0.526169312730402,
+          "dev_bacc": 0.737556336064247
+        },
+        {
+          "step": 440,
+          "loss": 0.5144067568509193,
+          "dev_wnll": 0.5344540889857373,
+          "dev_nll": 0.5245076044243432,
+          "dev_bacc": 0.7308359872145656
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7646276595744681,
+        "test_bacc": 0.7495935509252767,
+        "cal_acc": 0.7631666666666667,
+        "cal_bacc": 0.7528350735267242
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7865691489361702,
+          "test_bacc": 0.7421885762368152,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.826063829787234,
+          "test_bacc": 0.7839837966439096,
+          "n_params": 1705
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed7.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed7_altckpt.npz",
+        "sha256": "92c43e18dd712d93299a0b45a848d5bfc53016a067b804d29862bd53e3138022",
+        "select": "nll",
+        "step": 340
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 8,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 8,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9832914801693293,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1154.0,
+      "timing_sec": {
+        "train": 1136.8,
+        "forward": 12.0
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 380,
+        "selected_dev_wnll": 0.4963399038214914,
+        "selected_dev_nll": 0.490715910509698,
+        "selected_dev_bacc": 0.753052532221986,
+        "selected_step_by_dev_nll": 200,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.392185071825989,
+          "min": -0.38161469655631014,
+          "max": 1.5549227212253678,
+          "abs_max": 1.5549227212253678,
+          "max_abs_change_from_1": 1.38161469655631,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5842481587946803,
+          "dev_wnll": 0.5889892777558067,
+          "dev_nll": 0.549716350093624,
+          "dev_bacc": 0.6866369197946062
+        },
+        {
+          "step": 40,
+          "loss": 0.5317839397505494,
+          "dev_wnll": 0.5243144460991825,
+          "dev_nll": 0.5133925222706499,
+          "dev_bacc": 0.7511540239210095
+        },
+        {
+          "step": 60,
+          "loss": 0.5039243485816429,
+          "dev_wnll": 0.5199023451546084,
+          "dev_nll": 0.5267533185398987,
+          "dev_bacc": 0.7538833124338155
+        },
+        {
+          "step": 80,
+          "loss": 0.515413090128382,
+          "dev_wnll": 0.5164788041137277,
+          "dev_nll": 0.5317026416639373,
+          "dev_bacc": 0.756691583572394
+        },
+        {
+          "step": 100,
+          "loss": 0.506490030909411,
+          "dev_wnll": 0.505987188549932,
+          "dev_nll": 0.5029212324360943,
+          "dev_bacc": 0.7576383999875187
+        },
+        {
+          "step": 120,
+          "loss": 0.5146483365213104,
+          "dev_wnll": 0.5008475414428891,
+          "dev_nll": 0.5034195263277444,
+          "dev_bacc": 0.7458982664776284
+        },
+        {
+          "step": 140,
+          "loss": 0.4917840153113957,
+          "dev_wnll": 0.5028468659788936,
+          "dev_nll": 0.5076507448748363,
+          "dev_bacc": 0.7659003726809823
+        },
+        {
+          "step": 160,
+          "loss": 0.5037539057741377,
+          "dev_wnll": 0.5022961258129325,
+          "dev_nll": 0.49938927284626744,
+          "dev_bacc": 0.760879612926628
+        },
+        {
+          "step": 180,
+          "loss": 0.49777144015253644,
+          "dev_wnll": 0.5010900333052035,
+          "dev_nll": 0.5059971960861627,
+          "dev_bacc": 0.7604456960319519
+        },
+        {
+          "step": 200,
+          "loss": 0.4946030069491139,
+          "dev_wnll": 0.5041532691310179,
+          "dev_nll": 0.4836608736440014,
+          "dev_bacc": 0.7630921015424039
+        },
+        {
+          "step": 220,
+          "loss": 0.5026196323923688,
+          "dev_wnll": 0.5015889685973535,
+          "dev_nll": 0.5057711945954599,
+          "dev_bacc": 0.7646356755744768
+        },
+        {
+          "step": 240,
+          "loss": 0.5003218695619362,
+          "dev_wnll": 0.5016145757026076,
+          "dev_nll": 0.49132449149752466,
+          "dev_bacc": 0.7605627073293926
+        },
+        {
+          "step": 260,
+          "loss": 0.49931274542186316,
+          "dev_wnll": 0.5012736894557938,
+          "dev_nll": 0.4983717819846597,
+          "dev_bacc": 0.7633700033738258
+        },
+        {
+          "step": 280,
+          "loss": 0.49423668498254025,
+          "dev_wnll": 0.5070724834919998,
+          "dev_nll": 0.48470698580366556,
+          "dev_bacc": 0.767320109756597
+        },
+        {
+          "step": 300,
+          "loss": 0.5222677615850816,
+          "dev_wnll": 0.5027093943638619,
+          "dev_nll": 0.4855431998809204,
+          "dev_bacc": 0.7704443113982655
+        },
+        {
+          "step": 320,
+          "loss": 0.48439524607008155,
+          "dev_wnll": 0.5008461274936477,
+          "dev_nll": 0.5012709026865099,
+          "dev_bacc": 0.7657024285694783
+        },
+        {
+          "step": 340,
+          "loss": 0.5221109448481004,
+          "dev_wnll": 0.5022278638406174,
+          "dev_nll": 0.5021163423469235,
+          "dev_bacc": 0.7649116272176079
+        },
+        {
+          "step": 360,
+          "loss": 0.48764918255836703,
+          "dev_wnll": 0.4995973325786775,
+          "dev_nll": 0.48446379867491,
+          "dev_bacc": 0.7615504776986217
+        },
+        {
+          "step": 380,
+          "loss": 0.5123885100284629,
+          "dev_wnll": 0.4963399038214914,
+          "dev_nll": 0.490715910509698,
+          "dev_bacc": 0.753052532221986
+        },
+        {
+          "step": 400,
+          "loss": 0.5099625951740017,
+          "dev_wnll": 0.4983153384536646,
+          "dev_nll": 0.4940164834866946,
+          "dev_bacc": 0.7623812579104512
+        },
+        {
+          "step": 420,
+          "loss": 0.5009837941606368,
+          "dev_wnll": 0.501971123958534,
+          "dev_nll": 0.5062806412190036,
+          "dev_bacc": 0.7665332087813078
+        },
+        {
+          "step": 440,
+          "loss": 0.5001019978656389,
+          "dev_wnll": 0.501525593028887,
+          "dev_nll": 0.4960347756437786,
+          "dev_bacc": 0.7598118848374811
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7710106382978723,
+        "test_bacc": 0.758151320680253,
+        "cal_acc": 0.782,
+        "cal_bacc": 0.767793223601652
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7896276595744681,
+          "test_bacc": 0.7442873737680871,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8267287234042553,
+          "test_bacc": 0.7874396997117004,
+          "n_params": 1757
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed8.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed8_altckpt.npz",
+        "sha256": "59c3f1e64ff61ac2104420729b417b0a0d4388da44cf52a366ab3ec38032cf16",
+        "select": "nll",
+        "step": 200
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 9,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 9,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9818678313950755,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1322.9,
+      "timing_sec": {
+        "train": 1300.5,
+        "forward": 16.2
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 400,
+        "selected_dev_wnll": 0.48588378658355275,
+        "selected_dev_nll": 0.4644585665909234,
+        "selected_dev_bacc": 0.7830942077457579,
+        "selected_step_by_dev_nll": 260,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.09178549198290671,
+          "min": -1.6769902496665727,
+          "max": 1.4185132812582395,
+          "abs_max": 1.6769902496665727,
+          "max_abs_change_from_1": 2.6769902496665727,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.588130730887174,
+          "dev_wnll": 0.5876718919785117,
+          "dev_nll": 0.5361853897028305,
+          "dev_bacc": 0.7068350199211734
+        },
+        {
+          "step": 40,
+          "loss": 0.5811852566318376,
+          "dev_wnll": 0.5562028347808828,
+          "dev_nll": 0.5191228619073243,
+          "dev_bacc": 0.7450635858892176
+        },
+        {
+          "step": 60,
+          "loss": 0.5464194087981163,
+          "dev_wnll": 0.5357671586829914,
+          "dev_nll": 0.5010928239176062,
+          "dev_bacc": 0.7638019700802112
+        },
+        {
+          "step": 80,
+          "loss": 0.5254123962045667,
+          "dev_wnll": 0.5234799783869646,
+          "dev_nll": 0.4842946883215384,
+          "dev_bacc": 0.7605997609069155
+        },
+        {
+          "step": 100,
+          "loss": 0.5421936890906065,
+          "dev_wnll": 0.5105676708518978,
+          "dev_nll": 0.48403030796395446,
+          "dev_bacc": 0.7632490916998036
+        },
+        {
+          "step": 120,
+          "loss": 0.4948669486904324,
+          "dev_wnll": 0.49939402029131835,
+          "dev_nll": 0.4873761456273771,
+          "dev_bacc": 0.7774815658451824
+        },
+        {
+          "step": 140,
+          "loss": 0.48900614885805493,
+          "dev_wnll": 0.49273124712273103,
+          "dev_nll": 0.4772381220652652,
+          "dev_bacc": 0.765661474615374
+        },
+        {
+          "step": 160,
+          "loss": 0.5035194011323039,
+          "dev_wnll": 0.48973454495709445,
+          "dev_nll": 0.4814600621475074,
+          "dev_bacc": 0.7894596223265355
+        },
+        {
+          "step": 180,
+          "loss": 0.49218173532978793,
+          "dev_wnll": 0.49124667408475337,
+          "dev_nll": 0.4592655293376545,
+          "dev_bacc": 0.7666092661246444
+        },
+        {
+          "step": 200,
+          "loss": 0.4883046457031883,
+          "dev_wnll": 0.48784500134240355,
+          "dev_nll": 0.47687290898503104,
+          "dev_bacc": 0.7850716986725068
+        },
+        {
+          "step": 220,
+          "loss": 0.48753996139204137,
+          "dev_wnll": 0.4875299392823185,
+          "dev_nll": 0.46323448746552753,
+          "dev_bacc": 0.7779154827398586
+        },
+        {
+          "step": 240,
+          "loss": 0.4836061386433614,
+          "dev_wnll": 0.492594679315315,
+          "dev_nll": 0.48684924484272185,
+          "dev_bacc": 0.7861394267616538
+        },
+        {
+          "step": 260,
+          "loss": 0.49119086548357493,
+          "dev_wnll": 0.49309545265977933,
+          "dev_nll": 0.45659672949406543,
+          "dev_bacc": 0.7658574685385874
+        },
+        {
+          "step": 280,
+          "loss": 0.5076001135831596,
+          "dev_wnll": 0.4892199653802262,
+          "dev_nll": 0.4715631349667115,
+          "dev_bacc": 0.7888657899920237
+        },
+        {
+          "step": 300,
+          "loss": 0.5252195258976059,
+          "dev_wnll": 0.48949821999386744,
+          "dev_nll": 0.47408641046458344,
+          "dev_bacc": 0.7837270438460834
+        },
+        {
+          "step": 320,
+          "loss": 0.511689681118009,
+          "dev_wnll": 0.4861285253019097,
+          "dev_nll": 0.46311876122476797,
+          "dev_bacc": 0.7779154827398586
+        },
+        {
+          "step": 340,
+          "loss": 0.5030209292078388,
+          "dev_wnll": 0.4871021830538996,
+          "dev_nll": 0.4714320606764615,
+          "dev_bacc": 0.7851107024383204
+        },
+        {
+          "step": 360,
+          "loss": 0.5064580647887318,
+          "dev_wnll": 0.48906379289822555,
+          "dev_nll": 0.45838494837764454,
+          "dev_bacc": 0.768703768348834
+        },
+        {
+          "step": 380,
+          "loss": 0.520847434830802,
+          "dev_wnll": 0.48620311463488547,
+          "dev_nll": 0.46714051855110333,
+          "dev_bacc": 0.7838850090976284
+        },
+        {
+          "step": 400,
+          "loss": 0.4934345120381399,
+          "dev_wnll": 0.48588378658355275,
+          "dev_nll": 0.4644585665909234,
+          "dev_bacc": 0.7830942077457579
+        },
+        {
+          "step": 420,
+          "loss": 0.5054075748613166,
+          "dev_wnll": 0.48696639116704443,
+          "dev_nll": 0.463298143326409,
+          "dev_bacc": 0.7736065417116023
+        },
+        {
+          "step": 440,
+          "loss": 0.4920394763929167,
+          "dev_wnll": 0.48757708103666075,
+          "dev_nll": 0.4620521591511492,
+          "dev_bacc": 0.7860584939475906
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7836436170212766,
+        "test_bacc": 0.7677197834588257,
+        "cal_acc": 0.7886666666666666,
+        "cal_bacc": 0.7735852044981055
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7821808510638298,
+          "test_bacc": 0.733610794294572,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8292553191489361,
+          "test_bacc": 0.7831553851710003,
+          "n_params": 1798
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed9.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed9_altckpt.npz",
+        "sha256": "410e5a577ab876eb903e39801d7e1dd8fc352771da2f3d793ab50bc3963df581",
+        "select": "nll",
+        "step": 260
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 10,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 10,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9821441200912774,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1509.5,
+      "timing_sec": {
+        "train": 1486.5,
+        "forward": 17.7
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 360,
+        "selected_dev_wnll": 0.4977071831656844,
+        "selected_dev_nll": 0.481050603982851,
+        "selected_dev_bacc": 0.7685467781914344,
+        "selected_step_by_dev_nll": 440,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.3474317862929632,
+          "min": -1.188429533870969,
+          "max": 1.8606257625441263,
+          "abs_max": 1.8606257625441263,
+          "max_abs_change_from_1": 2.188429533870969,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5685733562385573,
+          "dev_wnll": 0.5737314545105288,
+          "dev_nll": 0.537112776016156,
+          "dev_bacc": 0.6967583970232325
+        },
+        {
+          "step": 40,
+          "loss": 0.5453787575165765,
+          "dev_wnll": 0.525759858632572,
+          "dev_nll": 0.5105885195204507,
+          "dev_bacc": 0.741508392635309
+        },
+        {
+          "step": 60,
+          "loss": 0.5169780628252826,
+          "dev_wnll": 0.5133235900741013,
+          "dev_nll": 0.4888432369669612,
+          "dev_bacc": 0.7591770985488648
+        },
+        {
+          "step": 80,
+          "loss": 0.513351743617417,
+          "dev_wnll": 0.5143362924533667,
+          "dev_nll": 0.4942099106842342,
+          "dev_bacc": 0.7611545894756139
+        },
+        {
+          "step": 100,
+          "loss": 0.5076146771816864,
+          "dev_wnll": 0.5115657747900224,
+          "dev_nll": 0.49527693117027943,
+          "dev_bacc": 0.7561738085812185
+        },
+        {
+          "step": 120,
+          "loss": 0.523894561128383,
+          "dev_wnll": 0.506983089030919,
+          "dev_nll": 0.4921158704673247,
+          "dev_bacc": 0.7674400463364738
+        },
+        {
+          "step": 140,
+          "loss": 0.49991607831601365,
+          "dev_wnll": 0.5075247796603519,
+          "dev_nll": 0.4696748603052115,
+          "dev_bacc": 0.751783934738899
+        },
+        {
+          "step": 160,
+          "loss": 0.5141846653157446,
+          "dev_wnll": 0.5036350916394778,
+          "dev_nll": 0.4733834343425129,
+          "dev_bacc": 0.7560538720013417
+        },
+        {
+          "step": 180,
+          "loss": 0.49373215896908773,
+          "dev_wnll": 0.5009128042399168,
+          "dev_nll": 0.4751935972680275,
+          "dev_bacc": 0.7653835727839522
+        },
+        {
+          "step": 200,
+          "loss": 0.5157167800529564,
+          "dev_wnll": 0.4999554353488982,
+          "dev_nll": 0.48648012411029035,
+          "dev_bacc": 0.7689026875544833
+        },
+        {
+          "step": 220,
+          "loss": 0.49599795955220977,
+          "dev_wnll": 0.49953600529917047,
+          "dev_nll": 0.4789064769825389,
+          "dev_bacc": 0.7673210848507424
+        },
+        {
+          "step": 240,
+          "loss": 0.48247774990742404,
+          "dev_wnll": 0.5000843640419972,
+          "dev_nll": 0.47596724501261134,
+          "dev_bacc": 0.7735265839916844
+        },
+        {
+          "step": 260,
+          "loss": 0.5128736802249663,
+          "dev_wnll": 0.5022128170233757,
+          "dev_nll": 0.48576605729454936,
+          "dev_bacc": 0.7718669737563162
+        },
+        {
+          "step": 280,
+          "loss": 0.483673810243071,
+          "dev_wnll": 0.5017790933367136,
+          "dev_nll": 0.48858492907165485,
+          "dev_bacc": 0.7662543318557407
+        },
+        {
+          "step": 300,
+          "loss": 0.49775112537580957,
+          "dev_wnll": 0.5044182914311747,
+          "dev_nll": 0.47325352924267233,
+          "dev_bacc": 0.7627732457568779
+        },
+        {
+          "step": 320,
+          "loss": 0.479200505447584,
+          "dev_wnll": 0.5001819601547874,
+          "dev_nll": 0.4776220884984937,
+          "dev_bacc": 0.7691786391976145
+        },
+        {
+          "step": 340,
+          "loss": 0.49614502734332366,
+          "dev_wnll": 0.5011958744143373,
+          "dev_nll": 0.48343293675613086,
+          "dev_bacc": 0.7698514541578989
+        },
+        {
+          "step": 360,
+          "loss": 0.5040100948501353,
+          "dev_wnll": 0.4977071831656844,
+          "dev_nll": 0.481050603982851,
+          "dev_bacc": 0.7685467781914344
+        },
+        {
+          "step": 380,
+          "loss": 0.5123092329361819,
+          "dev_wnll": 0.5000932585121539,
+          "dev_nll": 0.4797404903562532,
+          "dev_bacc": 0.7689806950861106
+        },
+        {
+          "step": 400,
+          "loss": 0.5143428893471247,
+          "dev_wnll": 0.49775169523826246,
+          "dev_nll": 0.4750463915093098,
+          "dev_bacc": 0.7729737056112768
+        },
+        {
+          "step": 420,
+          "loss": 0.47585497485432443,
+          "dev_wnll": 0.50154941910487,
+          "dev_nll": 0.47498422580831207,
+          "dev_bacc": 0.773051713142904
+        },
+        {
+          "step": 440,
+          "loss": 0.49816470101045973,
+          "dev_wnll": 0.5025060656580383,
+          "dev_nll": 0.46911947043537644,
+          "dev_bacc": 0.7664893295447676
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7740691489361702,
+        "test_bacc": 0.7522861984787015,
+        "cal_acc": 0.7756666666666666,
+        "cal_bacc": 0.7555355206569281
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7894946808510638,
+          "test_bacc": 0.7389044056597569,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8308510638297872,
+          "test_bacc": 0.7882812975095531,
+          "n_params": 1735
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed10.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed10_altckpt.npz",
+        "sha256": "f9d4809c8245e9f52a3071ba97fc731840d9240146f07a6ff96f8cb7a507b939",
+        "select": "nll",
+        "step": 440
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 11,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 11,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9825972560597896,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1735.0,
+      "timing_sec": {
+        "train": 1713.0,
+        "forward": 17.0
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 360,
+        "selected_dev_wnll": 0.49489247835851846,
+        "selected_dev_nll": 0.47644742412852165,
+        "selected_dev_bacc": 0.7590990910172377,
+        "selected_step_by_dev_nll": 180,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.3688109687613365,
+          "min": -1.0147084533874124,
+          "max": 3.226078194397556,
+          "abs_max": 3.226078194397556,
+          "max_abs_change_from_1": 2.226078194397556,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5868254049284254,
+          "dev_wnll": 0.6002761367795657,
+          "dev_nll": 0.5481226835667026,
+          "dev_bacc": 0.6750918051137837
+        },
+        {
+          "step": 40,
+          "loss": 0.5516515343113819,
+          "dev_wnll": 0.5653778462715601,
+          "dev_nll": 0.5337065150162139,
+          "dev_bacc": 0.7296473474513965
+        },
+        {
+          "step": 60,
+          "loss": 0.5410374447443105,
+          "dev_wnll": 0.5568904342445461,
+          "dev_nll": 0.5320274510867531,
+          "dev_bacc": 0.7358547967806292
+        },
+        {
+          "step": 80,
+          "loss": 0.5154814209697863,
+          "dev_wnll": 0.5261780008171079,
+          "dev_nll": 0.5025745681375728,
+          "dev_bacc": 0.7419822883899441
+        },
+        {
+          "step": 100,
+          "loss": 0.49778917269380085,
+          "dev_wnll": 0.5127641540415745,
+          "dev_nll": 0.4989280123619862,
+          "dev_bacc": 0.7530125533620271
+        },
+        {
+          "step": 120,
+          "loss": 0.5042876273684941,
+          "dev_wnll": 0.5142183367512014,
+          "dev_nll": 0.5067646497435672,
+          "dev_bacc": 0.7493364484340963
+        },
+        {
+          "step": 140,
+          "loss": 0.48520139946302204,
+          "dev_wnll": 0.5016897533030613,
+          "dev_nll": 0.4772593012822941,
+          "dev_bacc": 0.7471210345358845
+        },
+        {
+          "step": 160,
+          "loss": 0.5001894700512092,
+          "dev_wnll": 0.507898303103996,
+          "dev_nll": 0.5205654961542597,
+          "dev_bacc": 0.7568095699639801
+        },
+        {
+          "step": 180,
+          "loss": 0.47076695423696724,
+          "dev_wnll": 0.5038663985258385,
+          "dev_nll": 0.4663327003787767,
+          "dev_bacc": 0.7456574182237294
+        },
+        {
+          "step": 200,
+          "loss": 0.4546149297544708,
+          "dev_wnll": 0.5058073660251262,
+          "dev_nll": 0.46797924552298636,
+          "dev_bacc": 0.7422972437988888
+        },
+        {
+          "step": 220,
+          "loss": 0.5030127621049856,
+          "dev_wnll": 0.4994865162249088,
+          "dev_nll": 0.48282470152091045,
+          "dev_bacc": 0.7554229860893069
+        },
+        {
+          "step": 240,
+          "loss": 0.4746774082884265,
+          "dev_wnll": 0.4991981459613033,
+          "dev_nll": 0.47112419194003463,
+          "dev_bacc": 0.7505991953523112
+        },
+        {
+          "step": 260,
+          "loss": 0.4852873544597472,
+          "dev_wnll": 0.49711159090208534,
+          "dev_nll": 0.4764747593237741,
+          "dev_bacc": 0.7565297179442676
+        },
+        {
+          "step": 280,
+          "loss": 0.4828873808437394,
+          "dev_wnll": 0.49623842763073306,
+          "dev_nll": 0.47319740492977297,
+          "dev_bacc": 0.7577154324250006
+        },
+        {
+          "step": 300,
+          "loss": 0.4979436036061903,
+          "dev_wnll": 0.4998098092924081,
+          "dev_nll": 0.49413734070218185,
+          "dev_bacc": 0.76016779420053
+        },
+        {
+          "step": 320,
+          "loss": 0.48240130658495983,
+          "dev_wnll": 0.4991911740228551,
+          "dev_nll": 0.48113559072866574,
+          "dev_bacc": 0.7530905608936542
+        },
+        {
+          "step": 340,
+          "loss": 0.4686377668856686,
+          "dev_wnll": 0.5010151167294487,
+          "dev_nll": 0.48377476213914244,
+          "dev_bacc": 0.7517069023014172
+        },
+        {
+          "step": 360,
+          "loss": 0.5063152852550425,
+          "dev_wnll": 0.49489247835851846,
+          "dev_nll": 0.47644742412852165,
+          "dev_bacc": 0.7590990910172377
+        },
+        {
+          "step": 380,
+          "loss": 0.5029330560052981,
+          "dev_wnll": 0.49882910371971295,
+          "dev_nll": 0.47433721527625294,
+          "dev_bacc": 0.749097550368488
+        },
+        {
+          "step": 400,
+          "loss": 0.49400441863846783,
+          "dev_wnll": 0.5004087873422424,
+          "dev_nll": 0.48949117848876356,
+          "dev_bacc": 0.7549490903346718
+        },
+        {
+          "step": 420,
+          "loss": 0.46844092882508,
+          "dev_wnll": 0.4992670102058738,
+          "dev_nll": 0.47773276087035643,
+          "dev_bacc": 0.7504022263349526
+        },
+        {
+          "step": 440,
+          "loss": 0.4889958573021685,
+          "dev_wnll": 0.5007481529679219,
+          "dev_nll": 0.49350969630748054,
+          "dev_bacc": 0.7559378357980463
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7873670212765957,
+        "test_bacc": 0.7715431971594484,
+        "cal_acc": 0.7728333333333334,
+        "cal_bacc": 0.7560612336894943
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7882978723404256,
+          "test_bacc": 0.7448201012957969,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8331117021276596,
+          "test_bacc": 0.7952183903623788,
+          "n_params": 1708
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed11.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed11_altckpt.npz",
+        "sha256": "296d19e8701f2af0139e23aa3f25b02be2fa89587a2566bbc8df4f428e88f88e",
+        "select": "nll",
+        "step": 180
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 12,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 12,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9825840608350417,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1656.7,
+      "timing_sec": {
+        "train": 1636.0,
+        "forward": 16.0
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 240,
+        "selected_dev_wnll": 0.49973775024020156,
+        "selected_dev_nll": 0.48401651211234054,
+        "selected_dev_bacc": 0.7745163045492043,
+        "selected_step_by_dev_nll": 340,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.36813640414693055,
+          "min": -0.25528101253552643,
+          "max": 2.4007457703122195,
+          "abs_max": 2.4007457703122195,
+          "max_abs_change_from_1": 1.4007457703122195,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5994115021222903,
+          "dev_wnll": 0.6001282824780804,
+          "dev_nll": 0.5390383078356994,
+          "dev_bacc": 0.6643774706447907
+        },
+        {
+          "step": 40,
+          "loss": 0.5297222190269586,
+          "dev_wnll": 0.5387381213446856,
+          "dev_nll": 0.5063732101535746,
+          "dev_bacc": 0.7500853207377172
+        },
+        {
+          "step": 60,
+          "loss": 0.47796029573228976,
+          "dev_wnll": 0.5068023268820678,
+          "dev_nll": 0.4802950783709816,
+          "dev_bacc": 0.7761759147845724
+        },
+        {
+          "step": 80,
+          "loss": 0.48425926061887425,
+          "dev_wnll": 0.506402925664745,
+          "dev_nll": 0.47444378019743805,
+          "dev_bacc": 0.7719849601479023
+        },
+        {
+          "step": 100,
+          "loss": 0.4730697582062406,
+          "dev_wnll": 0.5013211816208422,
+          "dev_nll": 0.49495433928434324,
+          "dev_bacc": 0.7720268891961519
+        },
+        {
+          "step": 120,
+          "loss": 0.48991827992273423,
+          "dev_wnll": 0.5016664263064047,
+          "dev_nll": 0.4800584044484772,
+          "dev_bacc": 0.7768877335106705
+        },
+        {
+          "step": 140,
+          "loss": 0.48826685816612997,
+          "dev_wnll": 0.5017706637543933,
+          "dev_nll": 0.48741670298846185,
+          "dev_bacc": 0.7702473423809069
+        },
+        {
+          "step": 160,
+          "loss": 0.4831376348185323,
+          "dev_wnll": 0.5033781105875871,
+          "dev_nll": 0.49354713574690096,
+          "dev_bacc": 0.7767307433532707
+        },
+        {
+          "step": 180,
+          "loss": 0.48462808671519725,
+          "dev_wnll": 0.5009999959883221,
+          "dev_nll": 0.47963982552925283,
+          "dev_bacc": 0.7733695938342847
+        },
+        {
+          "step": 200,
+          "loss": 0.472522596783901,
+          "dev_wnll": 0.5011546888945895,
+          "dev_nll": 0.47520572509577536,
+          "dev_bacc": 0.7727367577339592
+        },
+        {
+          "step": 220,
+          "loss": 0.46917987728107,
+          "dev_wnll": 0.5031390916080544,
+          "dev_nll": 0.4738257817839641,
+          "dev_bacc": 0.7738035107289609
+        },
+        {
+          "step": 240,
+          "loss": 0.5031177858448004,
+          "dev_wnll": 0.49973775024020156,
+          "dev_nll": 0.48401651211234054,
+          "dev_bacc": 0.7745163045492043
+        },
+        {
+          "step": 260,
+          "loss": 0.506891409481916,
+          "dev_wnll": 0.5037521503888786,
+          "dev_nll": 0.4787956909958446,
+          "dev_bacc": 0.7786663052317702
+        },
+        {
+          "step": 280,
+          "loss": 0.48404208939098725,
+          "dev_wnll": 0.5007428632435793,
+          "dev_nll": 0.4971651402330878,
+          "dev_bacc": 0.7766127569616846
+        },
+        {
+          "step": 300,
+          "loss": 0.47333801778463996,
+          "dev_wnll": 0.5011440075718239,
+          "dev_nll": 0.4752581465377095,
+          "dev_bacc": 0.7706812592755831
+        },
+        {
+          "step": 320,
+          "loss": 0.4899302735673935,
+          "dev_wnll": 0.5004162931725585,
+          "dev_nll": 0.4777635268660336,
+          "dev_bacc": 0.7724998098566417
+        },
+        {
+          "step": 340,
+          "loss": 0.4870648196550768,
+          "dev_wnll": 0.5035670012091311,
+          "dev_nll": 0.46919839946578396,
+          "dev_bacc": 0.766806235142003
+        },
+        {
+          "step": 360,
+          "loss": 0.47857898752688316,
+          "dev_wnll": 0.5021628426985991,
+          "dev_nll": 0.4784480190306117,
+          "dev_bacc": 0.7777965212541271
+        },
+        {
+          "step": 380,
+          "loss": 0.4872628536356626,
+          "dev_wnll": 0.5003069104470014,
+          "dev_nll": 0.48716198304618086,
+          "dev_bacc": 0.7671640946933427
+        },
+        {
+          "step": 400,
+          "loss": 0.48167335158295643,
+          "dev_wnll": 0.4998665984352873,
+          "dev_nll": 0.47729528298918783,
+          "dev_bacc": 0.7724998098566417
+        },
+        {
+          "step": 420,
+          "loss": 0.4854956259044684,
+          "dev_wnll": 0.5016263013218388,
+          "dev_nll": 0.47911384698807874,
+          "dev_bacc": 0.7685467781914344
+        },
+        {
+          "step": 440,
+          "loss": 0.4782335240270078,
+          "dev_wnll": 0.5002743836049437,
+          "dev_nll": 0.48014530541802325,
+          "dev_bacc": 0.7732906112085123
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7788563829787234,
+        "test_bacc": 0.7620372530744304,
+        "cal_acc": 0.7786666666666666,
+        "cal_bacc": 0.7638129119506817
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7871010638297873,
+          "test_bacc": 0.7402615111962758,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8269946808510639,
+          "test_bacc": 0.7839225190162319,
+          "n_params": 1661
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed12.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed12_altckpt.npz",
+        "sha256": "3e121b1c1691fa342c0f1fc710e78c120b8fd734546ceefc65220dc7d0d51885",
+        "select": "nll",
+        "step": 340
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 13,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 13,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9823056276602775,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1574.7,
+      "timing_sec": {
+        "train": 1553.4,
+        "forward": 16.6
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 320,
+        "selected_dev_wnll": 0.5134306363493646,
+        "selected_dev_nll": 0.5081321348483022,
+        "selected_dev_bacc": 0.7602458017321572,
+        "selected_step_by_dev_nll": 380,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.14545263750752693,
+          "min": -2.390901134439955,
+          "max": 2.28704971577884,
+          "abs_max": 2.390901134439955,
+          "max_abs_change_from_1": 3.390901134439955,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5688843263163139,
+          "dev_wnll": 0.5857738598974578,
+          "dev_nll": 0.5427876637420632,
+          "dev_bacc": 0.6992868161420985
+        },
+        {
+          "step": 40,
+          "loss": 0.5167900963800313,
+          "dev_wnll": 0.5505015593606378,
+          "dev_nll": 0.5320585699785733,
+          "dev_bacc": 0.7339572635737981
+        },
+        {
+          "step": 60,
+          "loss": 0.5213209987222993,
+          "dev_wnll": 0.5413941040960967,
+          "dev_nll": 0.5323700923104299,
+          "dev_bacc": 0.7499283305803175
+        },
+        {
+          "step": 80,
+          "loss": 0.5226091270067853,
+          "dev_wnll": 0.5347406792824684,
+          "dev_nll": 0.5143031339538886,
+          "dev_bacc": 0.7508761220895878
+        },
+        {
+          "step": 100,
+          "loss": 0.4894346688751377,
+          "dev_wnll": 0.5245219837203428,
+          "dev_nll": 0.5083958893711324,
+          "dev_bacc": 0.7496114249830821
+        },
+        {
+          "step": 120,
+          "loss": 0.48256547800048977,
+          "dev_wnll": 0.5243518777698863,
+          "dev_nll": 0.5022409426687598,
+          "dev_bacc": 0.7429300798992142
+        },
+        {
+          "step": 140,
+          "loss": 0.5237552012175737,
+          "dev_wnll": 0.5214688112889171,
+          "dev_nll": 0.5105028369647652,
+          "dev_bacc": 0.7540393274970698
+        },
+        {
+          "step": 160,
+          "loss": 0.5101428095761816,
+          "dev_wnll": 0.5219607420638478,
+          "dev_nll": 0.5093025518514224,
+          "dev_bacc": 0.7516279196756447
+        },
+        {
+          "step": 180,
+          "loss": 0.5022002794351998,
+          "dev_wnll": 0.5211889889446651,
+          "dev_nll": 0.5066332702451336,
+          "dev_bacc": 0.7526156900448738
+        },
+        {
+          "step": 200,
+          "loss": 0.5252690294649196,
+          "dev_wnll": 0.5187993160312085,
+          "dev_nll": 0.5055141023171148,
+          "dev_bacc": 0.7587032027942298
+        },
+        {
+          "step": 220,
+          "loss": 0.5128893988739208,
+          "dev_wnll": 0.5174561347561869,
+          "dev_nll": 0.5052233770489194,
+          "dev_bacc": 0.7564107564585361
+        },
+        {
+          "step": 240,
+          "loss": 0.5108241359417491,
+          "dev_wnll": 0.5162660208662035,
+          "dev_nll": 0.5057188635660425,
+          "dev_bacc": 0.749453459731537
+        },
+        {
+          "step": 260,
+          "loss": 0.4955291238317779,
+          "dev_wnll": 0.5190432546651718,
+          "dev_nll": 0.4987821756860576,
+          "dev_bacc": 0.7558169241240241
+        },
+        {
+          "step": 280,
+          "loss": 0.5051327637438046,
+          "dev_wnll": 0.5170824567323841,
+          "dev_nll": 0.49749113926517596,
+          "dev_bacc": 0.7547101922690636
+        },
+        {
+          "step": 300,
+          "loss": 0.5064636854620794,
+          "dev_wnll": 0.5170061327967455,
+          "dev_nll": 0.4971318674117856,
+          "dev_bacc": 0.7521408191960934
+        },
+        {
+          "step": 320,
+          "loss": 0.5263427917745934,
+          "dev_wnll": 0.5134306363493646,
+          "dev_nll": 0.5081321348483022,
+          "dev_bacc": 0.7602458017321572
+        },
+        {
+          "step": 340,
+          "loss": 0.49650666338464894,
+          "dev_wnll": 0.5245192654734823,
+          "dev_nll": 0.503130767990854,
+          "dev_bacc": 0.7474369650389745
+        },
+        {
+          "step": 360,
+          "loss": 0.4889355638462535,
+          "dev_wnll": 0.5136950710382302,
+          "dev_nll": 0.49150952542302667,
+          "dev_bacc": 0.7603628130295981
+        },
+        {
+          "step": 380,
+          "loss": 0.5029081249791302,
+          "dev_wnll": 0.5210826331147768,
+          "dev_nll": 0.4885411686755195,
+          "dev_bacc": 0.7499263803920269
+        },
+        {
+          "step": 400,
+          "loss": 0.4881348703312793,
+          "dev_wnll": 0.5201120142165742,
+          "dev_nll": 0.4898686478463063,
+          "dev_bacc": 0.7535235026941851
+        },
+        {
+          "step": 420,
+          "loss": 0.515495710381642,
+          "dev_wnll": 0.515643587789668,
+          "dev_nll": 0.49213061302100414,
+          "dev_bacc": 0.7584652798227669
+        },
+        {
+          "step": 440,
+          "loss": 0.48340568667094336,
+          "dev_wnll": 0.5199018905102559,
+          "dev_nll": 0.5145944371540673,
+          "dev_bacc": 0.7535654317424347
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7894946808510638,
+        "test_bacc": 0.7755211235617598,
+        "cal_acc": 0.7791666666666667,
+        "cal_bacc": 0.7668008869503771
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7865691489361702,
+          "test_bacc": 0.7400244676137655,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8372340425531914,
+          "test_bacc": 0.7965793742297635,
+          "n_params": 1759
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed13.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed13_altckpt.npz",
+        "sha256": "0f106ce75a602767d684df0d372f7e5ebef7bb6ca2e95df6b94ab5a6573d442f",
+        "select": "nll",
+        "step": 380
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 14,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 14,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9829767283506371,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1155.4,
+      "timing_sec": {
+        "train": 1137.2,
+        "forward": 12.6
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 440,
+        "selected_dev_wnll": 0.4881084261146077,
+        "selected_dev_nll": 0.4819460788109968,
+        "selected_dev_bacc": 0.7748731890063986,
+        "selected_step_by_dev_nll": 380,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.47762507885923505,
+          "min": -0.033387793392869444,
+          "max": 2.203199841186955,
+          "abs_max": 2.203199841186955,
+          "max_abs_change_from_1": 1.2031998411869549,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5951880125511346,
+          "dev_wnll": 0.5889606024948596,
+          "dev_nll": 0.5421683747399769,
+          "dev_bacc": 0.6893242792591625
+        },
+        {
+          "step": 40,
+          "loss": 0.5478991060264137,
+          "dev_wnll": 0.5417119744787016,
+          "dev_nll": 0.5106064310138907,
+          "dev_bacc": 0.7467641500786901
+        },
+        {
+          "step": 60,
+          "loss": 0.5301552442038684,
+          "dev_wnll": 0.50702181315051,
+          "dev_nll": 0.505594272772549,
+          "dev_bacc": 0.7557808456406465
+        },
+        {
+          "step": 80,
+          "loss": 0.5085069499172086,
+          "dev_wnll": 0.49921294574810643,
+          "dev_nll": 0.4865887973589647,
+          "dev_bacc": 0.7638039202685019
+        },
+        {
+          "step": 100,
+          "loss": 0.518934199935594,
+          "dev_wnll": 0.4940430474483055,
+          "dev_nll": 0.4837106099164533,
+          "dev_bacc": 0.7739634261687967
+        },
+        {
+          "step": 120,
+          "loss": 0.4831614061966205,
+          "dev_wnll": 0.49631954984973825,
+          "dev_nll": 0.4875385982326756,
+          "dev_bacc": 0.7684687706598072
+        },
+        {
+          "step": 140,
+          "loss": 0.4981930198409345,
+          "dev_wnll": 0.4941620351023395,
+          "dev_nll": 0.48202001582088283,
+          "dev_bacc": 0.7702473423809069
+        },
+        {
+          "step": 160,
+          "loss": 0.5130395133051903,
+          "dev_wnll": 0.49015576855644316,
+          "dev_nll": 0.4818657033180197,
+          "dev_bacc": 0.767836909653627
+        },
+        {
+          "step": 180,
+          "loss": 0.4980172507926872,
+          "dev_wnll": 0.4969186369221067,
+          "dev_nll": 0.4895556584042396,
+          "dev_bacc": 0.7615514527927671
+        },
+        {
+          "step": 200,
+          "loss": 0.49373959017700736,
+          "dev_wnll": 0.4910004428226107,
+          "dev_nll": 0.4804421934252743,
+          "dev_bacc": 0.7659393764467959
+        },
+        {
+          "step": 220,
+          "loss": 0.505876577553788,
+          "dev_wnll": 0.4895371950984871,
+          "dev_nll": 0.4774821403748863,
+          "dev_bacc": 0.7754260673868062
+        },
+        {
+          "step": 240,
+          "loss": 0.5009545577625857,
+          "dev_wnll": 0.4922405723434213,
+          "dev_nll": 0.4779882978721959,
+          "dev_bacc": 0.7673620388048465
+        },
+        {
+          "step": 260,
+          "loss": 0.4996134639362431,
+          "dev_wnll": 0.49253018948434857,
+          "dev_nll": 0.47272630733238447,
+          "dev_bacc": 0.770049398269403
+        },
+        {
+          "step": 280,
+          "loss": 0.50322305887118,
+          "dev_wnll": 0.4920687376483308,
+          "dev_nll": 0.47516737782798213,
+          "dev_bacc": 0.7651085962349665
+        },
+        {
+          "step": 300,
+          "loss": 0.4977058779336387,
+          "dev_wnll": 0.4892500993352841,
+          "dev_nll": 0.4732123355556534,
+          "dev_bacc": 0.7770466738563608
+        },
+        {
+          "step": 320,
+          "loss": 0.5021178533829521,
+          "dev_wnll": 0.48865617741187534,
+          "dev_nll": 0.48085385209963327,
+          "dev_bacc": 0.7713950281899717
+        },
+        {
+          "step": 340,
+          "loss": 0.506928930562341,
+          "dev_wnll": 0.4949096807908795,
+          "dev_nll": 0.47699841778550156,
+          "dev_bacc": 0.7577953901449185
+        },
+        {
+          "step": 360,
+          "loss": 0.5205925631466575,
+          "dev_wnll": 0.49085955232166467,
+          "dev_nll": 0.480316763773375,
+          "dev_bacc": 0.7697344428604582
+        },
+        {
+          "step": 380,
+          "loss": 0.49110909235938394,
+          "dev_wnll": 0.49187025487307606,
+          "dev_nll": 0.4695328163543357,
+          "dev_bacc": 0.7690216490402149
+        },
+        {
+          "step": 400,
+          "loss": 0.5096503476460663,
+          "dev_wnll": 0.48875248059736986,
+          "dev_nll": 0.4698705659811917,
+          "dev_bacc": 0.7707212381355419
+        },
+        {
+          "step": 420,
+          "loss": 0.5094201111996178,
+          "dev_wnll": 0.4907044619294993,
+          "dev_nll": 0.47656609733278316,
+          "dev_bacc": 0.7651485750949254
+        },
+        {
+          "step": 440,
+          "loss": 0.5223972549062689,
+          "dev_wnll": 0.4881084261146077,
+          "dev_nll": 0.4819460788109968,
+          "dev_bacc": 0.7748731890063986
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7738031914893617,
+        "test_bacc": 0.7661911005648091,
+        "cal_acc": 0.767,
+        "cal_bacc": 0.7604539528990363
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7875,
+          "test_bacc": 0.7420407342642155,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8372340425531914,
+          "test_bacc": 0.7951943447110116,
+          "n_params": 1775
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed14.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed14_altckpt.npz",
+        "sha256": "98c809299a9156ae53f1ffc7913d16d607256456326e1665d9975652b7ee6f5e",
+        "select": "nll",
+        "step": 380
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 15,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 15,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9823710649458055,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1149.4,
+      "timing_sec": {
+        "train": 1133.1,
+        "forward": 11.2
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 380,
+        "selected_dev_wnll": 0.5556818680573512,
+        "selected_dev_nll": 0.5386116305978803,
+        "selected_dev_bacc": 0.7247075205111053,
+        "selected_step_by_dev_nll": 280,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.33930701436363636,
+          "min": -0.469345982649721,
+          "max": 3.3105182928054306,
+          "abs_max": 3.3105182928054306,
+          "max_abs_change_from_1": 2.3105182928054306,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6037587345810117,
+          "dev_wnll": 0.6040337783624551,
+          "dev_nll": 0.557214980820208,
+          "dev_bacc": 0.655523615805106
+        },
+        {
+          "step": 40,
+          "loss": 0.580166670016599,
+          "dev_wnll": 0.5826670569937125,
+          "dev_nll": 0.5433643948449047,
+          "dev_bacc": 0.7018561892150688
+        },
+        {
+          "step": 60,
+          "loss": 0.5598494255664538,
+          "dev_wnll": 0.5674903591242854,
+          "dev_nll": 0.5443029169267389,
+          "dev_bacc": 0.7213073672263057
+        },
+        {
+          "step": 80,
+          "loss": 0.5405990340040455,
+          "dev_wnll": 0.56572591107647,
+          "dev_nll": 0.574870892278098,
+          "dev_bacc": 0.7326564879839148
+        },
+        {
+          "step": 100,
+          "loss": 0.5410193152787761,
+          "dev_wnll": 0.5576206539913379,
+          "dev_nll": 0.5424181506276863,
+          "dev_bacc": 0.7292933882766381
+        },
+        {
+          "step": 120,
+          "loss": 0.5445374700114132,
+          "dev_wnll": 0.5581052584765641,
+          "dev_nll": 0.533366135303126,
+          "dev_bacc": 0.715811736623171
+        },
+        {
+          "step": 140,
+          "loss": 0.5246779818303381,
+          "dev_wnll": 0.5569419601925926,
+          "dev_nll": 0.5407665750467107,
+          "dev_bacc": 0.7322186707126573
+        },
+        {
+          "step": 160,
+          "loss": 0.53666900366774,
+          "dev_wnll": 0.5583305803303376,
+          "dev_nll": 0.525964954760027,
+          "dev_bacc": 0.7158507403889846
+        },
+        {
+          "step": 180,
+          "loss": 0.5436904843531697,
+          "dev_wnll": 0.5570628644288159,
+          "dev_nll": 0.5310879844532909,
+          "dev_bacc": 0.7212673883663467
+        },
+        {
+          "step": 200,
+          "loss": 0.5547565279108342,
+          "dev_wnll": 0.5569755841815166,
+          "dev_nll": 0.535847030163501,
+          "dev_bacc": 0.7264071096064325
+        },
+        {
+          "step": 220,
+          "loss": 0.5464417426029271,
+          "dev_wnll": 0.5561968039257853,
+          "dev_nll": 0.531052616396616,
+          "dev_bacc": 0.7308340370262749
+        },
+        {
+          "step": 240,
+          "loss": 0.5511365597484218,
+          "dev_wnll": 0.5574839870827782,
+          "dev_nll": 0.5509065770124939,
+          "dev_bacc": 0.7338802311363162
+        },
+        {
+          "step": 260,
+          "loss": 0.5348406570280155,
+          "dev_wnll": 0.5580285964751197,
+          "dev_nll": 0.5430039872458704,
+          "dev_bacc": 0.7320607054611123
+        },
+        {
+          "step": 280,
+          "loss": 0.538475892211066,
+          "dev_wnll": 0.5575414012868465,
+          "dev_nll": 0.5221117651819606,
+          "dev_bacc": 0.7209894865349249
+        },
+        {
+          "step": 300,
+          "loss": 0.5329159967885777,
+          "dev_wnll": 0.5560345302531834,
+          "dev_nll": 0.5314119583853594,
+          "dev_bacc": 0.7271179532383851
+        },
+        {
+          "step": 320,
+          "loss": 0.5367988694275239,
+          "dev_wnll": 0.5598802253909334,
+          "dev_nll": 0.5257824930006213,
+          "dev_bacc": 0.720317646668786
+        },
+        {
+          "step": 340,
+          "loss": 0.5491683666436527,
+          "dev_wnll": 0.556401524419334,
+          "dev_nll": 0.5299347287230607,
+          "dev_bacc": 0.7223741202213074
+        },
+        {
+          "step": 360,
+          "loss": 0.5310012146286095,
+          "dev_wnll": 0.5558300337175951,
+          "dev_nll": 0.536189230840201,
+          "dev_bacc": 0.7293323920424517
+        },
+        {
+          "step": 380,
+          "loss": 0.5389409070884835,
+          "dev_wnll": 0.5556818680573512,
+          "dev_nll": 0.5386116305978803,
+          "dev_bacc": 0.7247075205111053
+        },
+        {
+          "step": 400,
+          "loss": 0.5412943711866349,
+          "dev_wnll": 0.557100642868461,
+          "dev_nll": 0.528832996370304,
+          "dev_bacc": 0.7225320854728524
+        },
+        {
+          "step": 420,
+          "loss": 0.5321031234691421,
+          "dev_wnll": 0.5565569096526096,
+          "dev_nll": 0.5314577733658249,
+          "dev_bacc": 0.7154168234943084
+        },
+        {
+          "step": 440,
+          "loss": 0.5393357120427801,
+          "dev_wnll": 0.557519605745287,
+          "dev_nll": 0.5411906873589333,
+          "dev_bacc": 0.7257352697402935
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7638297872340426,
+        "test_bacc": 0.7440441248561915,
+        "cal_acc": 0.765,
+        "cal_bacc": 0.7445984965703774
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7892287234042553,
+          "test_bacc": 0.7414693785610834,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8287234042553191,
+          "test_bacc": 0.7871599944896674,
+          "n_params": 1719
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed15.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed15_altckpt.npz",
+        "sha256": "831de3c09915545239cf08a0e1700d32ab2d1128b421d6c095adceaf38c92273",
+        "select": "nll",
+        "step": 280
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 16,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 16,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9823512814097147,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1335.2,
+      "timing_sec": {
+        "train": 1316.9,
+        "forward": 11.6
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 440,
+        "selected_dev_wnll": 0.5401004000071248,
+        "selected_dev_nll": 0.5241042503335317,
+        "selected_dev_bacc": 0.7465291523896632,
+        "selected_step_by_dev_nll": 300,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.27341957924357274,
+          "min": -0.9751876627373597,
+          "max": 1.3443534282157246,
+          "abs_max": 1.3443534282157246,
+          "max_abs_change_from_1": 1.9751876627373597,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6141258092420772,
+          "dev_wnll": 0.6082804313927198,
+          "dev_nll": 0.5514966847544687,
+          "dev_bacc": 0.6828008994268396
+        },
+        {
+          "step": 40,
+          "loss": 0.5375046986482539,
+          "dev_wnll": 0.5630842336397003,
+          "dev_nll": 0.5114743637895678,
+          "dev_bacc": 0.7239147689709442
+        },
+        {
+          "step": 60,
+          "loss": 0.5664948009147152,
+          "dev_wnll": 0.5470259352764161,
+          "dev_nll": 0.5123942802294332,
+          "dev_bacc": 0.7324156397300159
+        },
+        {
+          "step": 80,
+          "loss": 0.5425367700774093,
+          "dev_wnll": 0.5456476048673385,
+          "dev_nll": 0.5268365072770378,
+          "dev_bacc": 0.7334843429133082
+        },
+        {
+          "step": 100,
+          "loss": 0.5339499498661942,
+          "dev_wnll": 0.5472821131681637,
+          "dev_nll": 0.5253447547315226,
+          "dev_bacc": 0.735064970522904
+        },
+        {
+          "step": 120,
+          "loss": 0.5332792787618675,
+          "dev_wnll": 0.5482954378813527,
+          "dev_nll": 0.5168499133850648,
+          "dev_bacc": 0.7348670264114
+        },
+        {
+          "step": 140,
+          "loss": 0.5368667211617888,
+          "dev_wnll": 0.5468312500778276,
+          "dev_nll": 0.5073627486294229,
+          "dev_bacc": 0.7415074175411636
+        },
+        {
+          "step": 160,
+          "loss": 0.5198395794514444,
+          "dev_wnll": 0.5459350900282987,
+          "dev_nll": 0.5250760415026813,
+          "dev_bacc": 0.7394928730368917
+        },
+        {
+          "step": 180,
+          "loss": 0.5625714368516138,
+          "dev_wnll": 0.5465978478700496,
+          "dev_nll": 0.5146680197344644,
+          "dev_bacc": 0.7337203156964804
+        },
+        {
+          "step": 200,
+          "loss": 0.5196199685844557,
+          "dev_wnll": 0.5473689782410351,
+          "dev_nll": 0.525203844049604,
+          "dev_bacc": 0.735104949382863
+        },
+        {
+          "step": 220,
+          "loss": 0.5247048073382351,
+          "dev_wnll": 0.5461006843353964,
+          "dev_nll": 0.5174914010188741,
+          "dev_bacc": 0.7391759674396563
+        },
+        {
+          "step": 240,
+          "loss": 0.5250252121944408,
+          "dev_wnll": 0.5407430571594499,
+          "dev_nll": 0.5137048994877603,
+          "dev_bacc": 0.7458563374293787
+        },
+        {
+          "step": 260,
+          "loss": 0.5373219302751095,
+          "dev_wnll": 0.5433342494030557,
+          "dev_nll": 0.5298592689436749,
+          "dev_bacc": 0.736330642723555
+        },
+        {
+          "step": 280,
+          "loss": 0.5219697396184999,
+          "dev_wnll": 0.5407301076396938,
+          "dev_nll": 0.5164109441121426,
+          "dev_bacc": 0.7466471387812493
+        },
+        {
+          "step": 300,
+          "loss": 0.5461000807481173,
+          "dev_wnll": 0.5416588081696856,
+          "dev_nll": 0.5053922561939715,
+          "dev_bacc": 0.7526546938106875
+        },
+        {
+          "step": 320,
+          "loss": 0.54497900151921,
+          "dev_wnll": 0.5425296547158737,
+          "dev_nll": 0.5190993547152882,
+          "dev_bacc": 0.7483867067365354
+        },
+        {
+          "step": 340,
+          "loss": 0.5253833297962988,
+          "dev_wnll": 0.5415996508585016,
+          "dev_nll": 0.5178346831485555,
+          "dev_bacc": 0.7468450828927533
+        },
+        {
+          "step": 360,
+          "loss": 0.5369400151083145,
+          "dev_wnll": 0.5416590343509866,
+          "dev_nll": 0.5213314210481188,
+          "dev_bacc": 0.7513119891725546
+        },
+        {
+          "step": 380,
+          "loss": 0.5390690091720068,
+          "dev_wnll": 0.5420500099871289,
+          "dev_nll": 0.5296058424022704,
+          "dev_bacc": 0.7437228314393755
+        },
+        {
+          "step": 400,
+          "loss": 0.5229626354026791,
+          "dev_wnll": 0.5437452351295435,
+          "dev_nll": 0.5262382572671289,
+          "dev_bacc": 0.7411134795064463
+        },
+        {
+          "step": 420,
+          "loss": 0.5328490851719064,
+          "dev_wnll": 0.5403973237304097,
+          "dev_nll": 0.5173797598013582,
+          "dev_bacc": 0.749137529228447
+        },
+        {
+          "step": 440,
+          "loss": 0.5211813173342154,
+          "dev_wnll": 0.5401004000071248,
+          "dev_nll": 0.5241042503335317,
+          "dev_bacc": 0.7465291523896632
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7663563829787234,
+        "test_bacc": 0.7515325612248824,
+        "cal_acc": 0.7736666666666666,
+        "cal_bacc": 0.7589809817371069
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7865691489361702,
+          "test_bacc": 0.7409766754079072,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8409574468085106,
+          "test_bacc": 0.8030862826229679,
+          "n_params": 1752
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed16.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed16_altckpt.npz",
+        "sha256": "1c0cea5d404e5828f1d34242292d3d5808d045df29f335da067b6680a760ecec",
+        "select": "nll",
+        "step": 300
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 17,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 17,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9828084704544598,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1520.5,
+      "timing_sec": {
+        "train": 1497.2,
+        "forward": 18.1
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 420,
+        "selected_dev_wnll": 0.4976179351283471,
+        "selected_dev_nll": 0.48088787823402385,
+        "selected_dev_bacc": 0.7795370643035585,
+        "selected_step_by_dev_nll": 420,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.4418005887150489,
+          "min": -0.3792900103894765,
+          "max": 2.6419356001930026,
+          "abs_max": 2.6419356001930026,
+          "max_abs_change_from_1": 1.6419356001930026,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5700539164908353,
+          "dev_wnll": 0.5659395158979759,
+          "dev_nll": 0.5356508816783377,
+          "dev_bacc": 0.7269200091268813
+        },
+        {
+          "step": 40,
+          "loss": 0.5402535971791641,
+          "dev_wnll": 0.5289734612978365,
+          "dev_nll": 0.5142752338313197,
+          "dev_bacc": 0.7577953901449185
+        },
+        {
+          "step": 60,
+          "loss": 0.5119919122389501,
+          "dev_wnll": 0.5169524942353648,
+          "dev_nll": 0.5104189460093492,
+          "dev_bacc": 0.767678944402082
+        },
+        {
+          "step": 80,
+          "loss": 0.5117464548215876,
+          "dev_wnll": 0.5151698446458367,
+          "dev_nll": 0.49824196999450887,
+          "dev_bacc": 0.762538248067851
+        },
+        {
+          "step": 100,
+          "loss": 0.5070824772528656,
+          "dev_wnll": 0.5096923568147674,
+          "dev_nll": 0.5007867592274353,
+          "dev_bacc": 0.7692995508716367
+        },
+        {
+          "step": 120,
+          "loss": 0.5108222527434647,
+          "dev_wnll": 0.5027724010835651,
+          "dev_nll": 0.5022636188763547,
+          "dev_bacc": 0.7785502690284747
+        },
+        {
+          "step": 140,
+          "loss": 0.5227927595600647,
+          "dev_wnll": 0.5009324413184266,
+          "dev_nll": 0.49838683821284874,
+          "dev_bacc": 0.7692205682458642
+        },
+        {
+          "step": 160,
+          "loss": 0.4946999810961009,
+          "dev_wnll": 0.49973095199117423,
+          "dev_nll": 0.49498013291877047,
+          "dev_bacc": 0.7722648121676148
+        },
+        {
+          "step": 180,
+          "loss": 0.505988051108596,
+          "dev_wnll": 0.4999433091026656,
+          "dev_nll": 0.49072025242635997,
+          "dev_bacc": 0.7692995508716367
+        },
+        {
+          "step": 200,
+          "loss": 0.5003239769952996,
+          "dev_wnll": 0.49920052134462106,
+          "dev_nll": 0.4921198436514093,
+          "dev_bacc": 0.773924422402983
+        },
+        {
+          "step": 220,
+          "loss": 0.5081463482237456,
+          "dev_wnll": 0.4994683764499691,
+          "dev_nll": 0.48524135181293815,
+          "dev_bacc": 0.7760979072529453
+        },
+        {
+          "step": 240,
+          "loss": 0.4915375067289238,
+          "dev_wnll": 0.5008418391703091,
+          "dev_nll": 0.4814810957591495,
+          "dev_bacc": 0.7728956980796495
+        },
+        {
+          "step": 260,
+          "loss": 0.4994300724453383,
+          "dev_wnll": 0.5003257318309215,
+          "dev_nll": 0.48407703934838286,
+          "dev_bacc": 0.7685477532855798
+        },
+        {
+          "step": 280,
+          "loss": 0.495962203872524,
+          "dev_wnll": 0.5004202949702764,
+          "dev_nll": 0.4840550489432658,
+          "dev_bacc": 0.7798929736666075
+        },
+        {
+          "step": 300,
+          "loss": 0.48967146322692373,
+          "dev_wnll": 0.49923100490797645,
+          "dev_nll": 0.49580308192218914,
+          "dev_bacc": 0.7801708754980293
+        },
+        {
+          "step": 320,
+          "loss": 0.49369439956117694,
+          "dev_wnll": 0.49998889345238723,
+          "dev_nll": 0.4907881552303229,
+          "dev_bacc": 0.7728176905480224
+        },
+        {
+          "step": 340,
+          "loss": 0.501004798428789,
+          "dev_wnll": 0.5000493618668329,
+          "dev_nll": 0.49635652762111887,
+          "dev_bacc": 0.7813565899787625
+        },
+        {
+          "step": 360,
+          "loss": 0.5064544627288516,
+          "dev_wnll": 0.5006789699441817,
+          "dev_nll": 0.4949636064163308,
+          "dev_bacc": 0.7774035583135552
+        },
+        {
+          "step": 380,
+          "loss": 0.5091608323097401,
+          "dev_wnll": 0.49864157718315716,
+          "dev_nll": 0.48168227259496954,
+          "dev_bacc": 0.7776395310967275
+        },
+        {
+          "step": 400,
+          "loss": 0.49545011315865584,
+          "dev_wnll": 0.49951179427591147,
+          "dev_nll": 0.49321617007821367,
+          "dev_bacc": 0.7701693348492797
+        },
+        {
+          "step": 420,
+          "loss": 0.5007319507820034,
+          "dev_wnll": 0.4976179351283471,
+          "dev_nll": 0.48088787823402385,
+          "dev_bacc": 0.7795370643035585
+        },
+        {
+          "step": 440,
+          "loss": 0.5086119154823694,
+          "dev_wnll": 0.49803382245603306,
+          "dev_nll": 0.48723427871840724,
+          "dev_bacc": 0.7779564366939629
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7746010638297872,
+        "test_bacc": 0.7587558748955954,
+        "cal_acc": 0.7833333333333333,
+        "cal_bacc": 0.7683877727555161
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.777127659574468,
+          "test_bacc": 0.7303201081216593,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8324468085106383,
+          "test_bacc": 0.7897715073613822,
+          "n_params": 1745
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed17.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed17_altckpt.npz",
+        "sha256": "6c0f708d548a6a3c238fcf75d824f2651ebdcfc2c7a5c3457f3f87124c33fea9",
+        "select": "nll",
+        "step": 420
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 18,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 18,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9827238746457476,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1729.7,
+      "timing_sec": {
+        "train": 1708.8,
+        "forward": 15.9
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 380,
+        "selected_dev_wnll": 0.4950753642747653,
+        "selected_dev_nll": 0.48626048220727036,
+        "selected_dev_bacc": 0.7670451332076111,
+        "selected_step_by_dev_nll": 120,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.4309277504986036,
+          "min": -0.052110550310785604,
+          "max": 2.22375846669646,
+          "abs_max": 2.22375846669646,
+          "max_abs_change_from_1": 1.2237584666964598,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5768548711689697,
+          "dev_wnll": 0.5839270355182377,
+          "dev_nll": 0.5490820413519346,
+          "dev_bacc": 0.6902740209567233
+        },
+        {
+          "step": 40,
+          "loss": 0.5329570713728655,
+          "dev_wnll": 0.5399523814261481,
+          "dev_nll": 0.5043543606239876,
+          "dev_bacc": 0.7331255082678232
+        },
+        {
+          "step": 60,
+          "loss": 0.4994440350980551,
+          "dev_wnll": 0.5274729568309068,
+          "dev_nll": 0.48923860374208833,
+          "dev_bacc": 0.7347851185031915
+        },
+        {
+          "step": 80,
+          "loss": 0.5012651396779785,
+          "dev_wnll": 0.5098715490986033,
+          "dev_nll": 0.5044087662874577,
+          "dev_bacc": 0.7540012988254016
+        },
+        {
+          "step": 100,
+          "loss": 0.4817074515220208,
+          "dev_wnll": 0.5016816740083383,
+          "dev_nll": 0.4812426379393987,
+          "dev_bacc": 0.7622613213305744
+        },
+        {
+          "step": 120,
+          "loss": 0.4755097712962424,
+          "dev_wnll": 0.5025213551892714,
+          "dev_nll": 0.47278695911971474,
+          "dev_bacc": 0.7483457527824311
+        },
+        {
+          "step": 140,
+          "loss": 0.4987921686537674,
+          "dev_wnll": 0.5005311018663131,
+          "dev_nll": 0.5068058864448554,
+          "dev_bacc": 0.7527765805788549
+        },
+        {
+          "step": 160,
+          "loss": 0.4917033794947335,
+          "dev_wnll": 0.4992463916007851,
+          "dev_nll": 0.4834787077675711,
+          "dev_bacc": 0.7628941574308999
+        },
+        {
+          "step": 180,
+          "loss": 0.48544306098124806,
+          "dev_wnll": 0.49835066088569224,
+          "dev_nll": 0.48357571863675153,
+          "dev_bacc": 0.7647517117777722
+        },
+        {
+          "step": 200,
+          "loss": 0.4800093908451315,
+          "dev_wnll": 0.4992730928061159,
+          "dev_nll": 0.4787847661358169,
+          "dev_bacc": 0.7591380947830513
+        },
+        {
+          "step": 220,
+          "loss": 0.48052331762789185,
+          "dev_wnll": 0.5031545197095056,
+          "dev_nll": 0.4737817944124778,
+          "dev_bacc": 0.7490565964143838
+        },
+        {
+          "step": 240,
+          "loss": 0.4740337804402472,
+          "dev_wnll": 0.4984432985627455,
+          "dev_nll": 0.48254935718667175,
+          "dev_bacc": 0.762380282816306
+        },
+        {
+          "step": 260,
+          "loss": 0.5064087386915812,
+          "dev_wnll": 0.496952831255053,
+          "dev_nll": 0.4853617758396754,
+          "dev_bacc": 0.7661753492299681
+        },
+        {
+          "step": 280,
+          "loss": 0.5183692717660503,
+          "dev_wnll": 0.4978744528062978,
+          "dev_nll": 0.49434910996321607,
+          "dev_bacc": 0.766413272201431
+        },
+        {
+          "step": 300,
+          "loss": 0.48382539802839103,
+          "dev_wnll": 0.4969848044702407,
+          "dev_nll": 0.4786364671821408,
+          "dev_bacc": 0.7635260184370801
+        },
+        {
+          "step": 320,
+          "loss": 0.4819199987827689,
+          "dev_wnll": 0.49621336282945544,
+          "dev_nll": 0.47578053877177007,
+          "dev_bacc": 0.7604817745153294
+        },
+        {
+          "step": 340,
+          "loss": 0.4874649428454258,
+          "dev_wnll": 0.4956525718979407,
+          "dev_nll": 0.49362064779398845,
+          "dev_bacc": 0.7624212367704102
+        },
+        {
+          "step": 360,
+          "loss": 0.4880202688976056,
+          "dev_wnll": 0.4982970107691238,
+          "dev_nll": 0.4895485938097245,
+          "dev_bacc": 0.7670451332076111
+        },
+        {
+          "step": 380,
+          "loss": 0.4696921866243155,
+          "dev_wnll": 0.4950753642747653,
+          "dev_nll": 0.48626048220727036,
+          "dev_bacc": 0.7670451332076111
+        },
+        {
+          "step": 400,
+          "loss": 0.48405367303954633,
+          "dev_wnll": 0.4963020323488538,
+          "dev_nll": 0.487489763572025,
+          "dev_bacc": 0.763961885520047
+        },
+        {
+          "step": 420,
+          "loss": 0.5030285906783788,
+          "dev_wnll": 0.49513863970337946,
+          "dev_nll": 0.48769361951242307,
+          "dev_bacc": 0.7623022752846786
+        },
+        {
+          "step": 440,
+          "loss": 0.4972578414754645,
+          "dev_wnll": 0.49759144239718106,
+          "dev_nll": 0.48025913904226475,
+          "dev_bacc": 0.7603238092637845
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.776595744680851,
+        "test_bacc": 0.7601208922270803,
+        "cal_acc": 0.7843333333333333,
+        "cal_bacc": 0.7712191912669502
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7849734042553191,
+          "test_bacc": 0.7377551786576384,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8281914893617022,
+          "test_bacc": 0.7868363865622351,
+          "n_params": 1750
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed18.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed18_altckpt.npz",
+        "sha256": "0a0c45bb7d50e9434e11c2aeb78105b85362d7a6726974d7a3b60e87ecfea574",
+        "select": "nll",
+        "step": 120
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    },
+    {
+      "seed": 19,
+      "tag": "mg_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 19,
+        "n_components": 8,
+        "dataset": "magic_gamma_uci159",
+        "dataset_key": "mg",
+        "sizes": {
+          "train": 4000,
+          "dev": 1500,
+          "cal": 6000,
+          "test": 7520
+        },
+        "pos_rate": {
+          "train": 0.35175,
+          "dev": 0.35133333333333333,
+          "cal": 0.3516666666666667,
+          "test": 0.3515957446808511
+        },
+        "evr": 0.9829568451737528,
+        "source_file": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "source_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "elapsed": 1660.8,
+      "timing_sec": {
+        "train": 1639.9,
+        "forward": 16.2
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 440,
+        "selected_dev_wnll": 0.5280344846624614,
+        "selected_dev_nll": 0.5182990994499109,
+        "selected_dev_bacc": 0.7464101909039318,
+        "selected_step_by_dev_nll": 260,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 96,
+        "n_params_weights": 72,
+        "n_params_scales": 24,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.7035,
+          1.2965
+        ],
+        "class_weight_pos_rate": 0.35175,
+        "scale_summary": {
+          "mean": 0.2270394622152954,
+          "min": -1.2482383904857048,
+          "max": 2.7075250232186217,
+          "abs_max": 2.7075250232186217,
+          "max_abs_change_from_1": 2.248238390485705,
+          "all_equal_1": false
+        },
+        "torch_threads": 1
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5696461182315484,
+          "dev_wnll": 0.5967366409665592,
+          "dev_nll": 0.5544908509573193,
+          "dev_bacc": 0.6879815746210296
+        },
+        {
+          "step": 40,
+          "loss": 0.5280240251984317,
+          "dev_wnll": 0.5499972104953976,
+          "dev_nll": 0.5315269576534052,
+          "dev_bacc": 0.7316648172381044
+        },
+        {
+          "step": 60,
+          "loss": 0.5108446467587634,
+          "dev_wnll": 0.5438111421375437,
+          "dev_nll": 0.5272326291693857,
+          "dev_bacc": 0.7344321344225786
+        },
+        {
+          "step": 80,
+          "loss": 0.5014303943080681,
+          "dev_wnll": 0.5416462654580106,
+          "dev_nll": 0.523699161524327,
+          "dev_bacc": 0.7305970891489573
+        },
+        {
+          "step": 100,
+          "loss": 0.4757001497477407,
+          "dev_wnll": 0.5336095900239193,
+          "dev_nll": 0.5269683170204124,
+          "dev_bacc": 0.7388600369365663
+        },
+        {
+          "step": 120,
+          "loss": 0.4903162538530246,
+          "dev_wnll": 0.5329912073146044,
+          "dev_nll": 0.532259776110741,
+          "dev_bacc": 0.7432089568247815
+        },
+        {
+          "step": 140,
+          "loss": 0.5204620100167942,
+          "dev_wnll": 0.5325560763657072,
+          "dev_nll": 0.5165215505052982,
+          "dev_bacc": 0.7400847551831129
+        },
+        {
+          "step": 160,
+          "loss": 0.49389535272700996,
+          "dev_wnll": 0.530280030160977,
+          "dev_nll": 0.5084862158542544,
+          "dev_bacc": 0.7356168738091662
+        },
+        {
+          "step": 180,
+          "loss": 0.49055044894151506,
+          "dev_wnll": 0.5342301342035057,
+          "dev_nll": 0.5063422888738444,
+          "dev_bacc": 0.7305171314290395
+        },
+        {
+          "step": 200,
+          "loss": 0.478349005564504,
+          "dev_wnll": 0.5372297379054636,
+          "dev_nll": 0.505624127382219,
+          "dev_bacc": 0.7254963716746852
+        },
+        {
+          "step": 220,
+          "loss": 0.49524288658738014,
+          "dev_wnll": 0.537521642319754,
+          "dev_nll": 0.503665683275141,
+          "dev_bacc": 0.7239147689709442
+        },
+        {
+          "step": 240,
+          "loss": 0.5053328017115379,
+          "dev_wnll": 0.5317894870890255,
+          "dev_nll": 0.5131152513072939,
+          "dev_bacc": 0.7398868110716089
+        },
+        {
+          "step": 260,
+          "loss": 0.4872039983616879,
+          "dev_wnll": 0.5379803135397717,
+          "dev_nll": 0.4992377637559513,
+          "dev_bacc": 0.7264841420439143
+        },
+        {
+          "step": 280,
+          "loss": 0.4957699674820131,
+          "dev_wnll": 0.5294458225299811,
+          "dev_nll": 0.5198653374448649,
+          "dev_bacc": 0.7417453405126264
+        },
+        {
+          "step": 300,
+          "loss": 0.5086098557459956,
+          "dev_wnll": 0.5287735041644208,
+          "dev_nll": 0.5092351254946638,
+          "dev_bacc": 0.7373564417644524
+        },
+        {
+          "step": 320,
+          "loss": 0.48493590825999056,
+          "dev_wnll": 0.5293455784672447,
+          "dev_nll": 0.5123493177014327,
+          "dev_bacc": 0.7428120935076281
+        },
+        {
+          "step": 340,
+          "loss": 0.48335688232953233,
+          "dev_wnll": 0.5311974278136974,
+          "dev_nll": 0.5108156159934564,
+          "dev_bacc": 0.7348660513172547
+        },
+        {
+          "step": 360,
+          "loss": 0.47173251068246513,
+          "dev_wnll": 0.5299891467780662,
+          "dev_nll": 0.5128012887275709,
+          "dev_bacc": 0.7360917446579467
+        },
+        {
+          "step": 380,
+          "loss": 0.5005762536462333,
+          "dev_wnll": 0.5298369454972106,
+          "dev_nll": 0.514380774494264,
+          "dev_bacc": 0.7396498631942914
+        },
+        {
+          "step": 400,
+          "loss": 0.5182928554534831,
+          "dev_wnll": 0.5287196585643182,
+          "dev_nll": 0.5173646232102957,
+          "dev_bacc": 0.7426541282560831
+        },
+        {
+          "step": 420,
+          "loss": 0.4809417799148994,
+          "dev_wnll": 0.5291751731274589,
+          "dev_nll": 0.5221322331522631,
+          "dev_bacc": 0.7509960586694645
+        },
+        {
+          "step": 440,
+          "loss": 0.5049251797905718,
+          "dev_wnll": 0.5280344846624614,
+          "dev_nll": 0.5182990994499109,
+          "dev_bacc": 0.7464101909039318
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7767287234042554,
+        "test_bacc": 0.7629069299877507,
+        "cal_acc": 0.7756666666666666,
+        "cal_bacc": 0.7607402624300978
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7841755319148936,
+          "test_bacc": 0.7391309001823125,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8263297872340426,
+          "test_bacc": 0.783496368020711,
+          "n_params": 1728
+        }
+      },
+      "dump": "results\\instances\\cc_mg_tsw_seed19.npz",
+      "dataset": "magic_gamma_uci159",
+      "dataset_key": "mg",
+      "steps": 440,
+      "n_qubits": 8,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "mg_ts",
+      "config": {
+        "tag": "mg_tsw",
+        "dataset_key": "mg",
+        "ref_tag": "mg_ts",
+        "n_qubits": 8,
+        "n_components": 8,
+        "n_layers": 3,
+        "steps": 440,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 1,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": {
+        "path": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      },
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_mg_tsw_seed19_altckpt.npz",
+        "sha256": "6dd664754cfd720a6add1bb393b28595e19023d143daa4264d066d3e6b0a2112",
+        "select": "nll",
+        "step": 260
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_159\\magic04.data",
+        "data_sha256": "e9314b7ebd4b4b59a3b3d65f7316663963777b16a46786877651dbbaa640b36a"
+      }
+    }
+  ]
+}

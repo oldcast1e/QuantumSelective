@@ -1,0 +1,12 @@
+
+Secondary (test split, 20 seeds; margins pooled)
+ model        | acc    bacc   | NLL    | margin mean  >0.9    <0.2  | dev NLL
+ sb_ts        | 0.8597 0.8460 | 0.3515 | 0.634       0.1807  0.1059 | 0.3519
+ sb           | 0.8409 0.8234 | 0.4400 | 0.439       0.0096  0.2288 | 0.4419
+ sb_ctl       | 0.8393 0.8200 | 0.4349 | 0.452       0.0115  0.2177 | 0.4367
+ logreg       | 0.8785 0.8641 | 0.3221 | 0.690       0.2908  0.0850 | nan
+ svm          | 0.9013 0.8935 | 0.2759 | 0.794       0.4478  0.0462 | nan
+ paired test NLL sb_ts - sb: mean -0.0885, lower in 20/20
+ paired vs LogReg (same PCA features): test NLL diff mean +0.0295 (VQC lower in 1/20); bacc diff mean -0.0181 (VQC higher in 1/20)
+
+M1 (dev NLL of selected checkpoint, sb_ts vs control sb_ctl): lower in 20/20, mean diff -0.0848, max diff -0.0408  pass=True

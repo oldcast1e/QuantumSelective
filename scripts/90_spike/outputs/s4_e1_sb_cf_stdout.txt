@@ -1,0 +1,13 @@
+E1 joint policy grid  |  20 seeds, |Lambda|=360, Bonferroni p<= 2.78e-04, alpha=0.8 x dev risk
+
+seeds fully certified at L=360: 20/20
+
+ budget B |         selected policy (count over seeds) | mean test cov  mean risk   held
+----------------------------------------------------------------------------------------------
+       64 |                                     M64:20 |         0.627     0.0959   19/20
+      128 |                             M128:16, M64:4 |         0.676     0.0971   19/20
+      256 |                     M256:12, M128:6, M64:2 |         0.693     0.0994   19/20
+      512 |          ladder:10, M512:8, M128:1, M256:1 |         0.716     0.0995   20/20
+     1024 |                 M1024:10, ladder:6, M512:4 |         0.720     0.1006   20/20
+
+wrote C:\AIMLAB\projects\QuantumSelective\results\cc_e1_joint_grid_sb_cf.json

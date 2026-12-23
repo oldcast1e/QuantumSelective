@@ -1,0 +1,2877 @@
+{
+ "config": {
+  "tag": "sb_ts_cf",
+  "dataset": "sb",
+  "plan": "docs/03_protocols/06_audit_response_plan_v14c.md section 3 (S27)",
+  "audit": "docs/05_review/26_fable_audit_plan_v14c.md",
+  "seeds": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "role": "confirmation seeds: values reported alongside the main tag",
+  "criterion": {
+   "main_tag": "sb_ts",
+   "file": "cc_sb_ts.json",
+   "n_runs": 20,
+   "mean_selected_dev_bacc": 0.8467340135028731,
+   "threshold": 0.7,
+   "meets": true
+  },
+  "delta": 0.1,
+  "alpha_scale": 0.8,
+  "definition": {
+   "class_risk": "R_y(c) = Pr(Yhat != Y | A = 1, Y = y), classes by the TRUE label",
+   "target": "alpha_y = 0.8 x error rate of argmax p_exact_dev over the dev inputs of true class y",
+   "p_value": "max(P_{c,0}, P_{c,1}), P_{c,y} = A1.binom_pvalues(k_y, m_y, alpha_y); intersection-union test, no correction for the number of classes; NaN when a class has no accepted input (not certified)",
+   "zero_target": "alpha_y = 0 -> the seed has no certified configuration (counted)",
+   "procedure": "360-configuration joint grid, lambda-descending fixed sequence, delta/54 per chain (A1.primary_order, A1.fixed_sequence_reject)",
+   "deployment": "A1.select_and_deploy unchanged: calibration coverage over all inputs, budget on the calibration mean shots",
+   "test_class_risk": "cc_s14_classwise.classwise error_rate_accepted per true class; exceeding counted over deployed seeds with >= 1 accepted input of the class",
+   "undeployed": "test coverage 0, counted",
+   "overall_cert": "stored S8 per_seed[].procedures.fs_d54 (delta/54 overall-risk certificate, same seed)"
+  },
+  "budgets_reported": [
+   256,
+   1024
+  ],
+  "reading_rule": {
+   "all_deployed": "every seed of the tag deploys at B = 256: 'is certified' may be written without a count",
+   "partial": "some but not all seeds deploy at B = 256: 'class-wise targets are certified in k of n seeds, with a coverage of x at B = 256' (n\uac1c \uc2dc\ub4dc \uac00\uc6b4\ub370 k\uac1c\uc5d0\uc11c \uc778\uc99d\ub418\uba70 B = 256\uc758 \ucee4\ubc84\ub9ac\uc9c0\ub294 x)",
+   "none_deployed": "no seed deploys at B = 256: the tag is left out of the body sentence"
+  },
+  "workers": 4,
+  "streams": {
+   "cal": "fresh default_rng(1000 + seed) per policy (A1.config_decisions)",
+   "test": "fresh default_rng(2000 + seed) per deployed configuration"
+  }
+ },
+ "provenance": {
+  "script": "scripts/20_analysis/cc_s27_classwise_certificate.py",
+  "script_sha256": "74b0b914dc5223dd720ba24c3fb395ab5c7a2e57bcc6dcbf5af31f08da443355",
+  "created": "2026-11-21T01:22:21",
+  "started": "2026-11-21T01:22:10",
+  "command_line": [
+   "python.exe",
+   "scripts/20_analysis/cc_s27_classwise_certificate.py",
+   "--tag",
+   "sb_ts_cf",
+   "--workers",
+   "4"
+  ],
+  "python": "3.12.13",
+  "numpy": "2.5.2",
+  "scipy": "1.18.0",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "omp_num_threads": "1",
+  "free_memory_gb_at_start": 7.25,
+  "plan_sha256": "56aaf207794b11a4ca6eb741ac50b5af1897f051fe9080a2eb397831c055de4b",
+  "plan_sha256_expected": "56aaf207794b11a4ca6eb741ac50b5af1897f051fe9080a2eb397831c055de4b",
+  "audit_sha256": {
+   "docs/05_review/26_fable_audit_plan_v14c.md": "664b1ce4f6bb8523e472af49274fa5ad2643547c2f3137c85cd5ec8617380088"
+  },
+  "modules": {
+   "sha256": {
+    "cc_a1_fixed_sequence.py": "98614a513f85d544853ec1aa417f3e65951e2c72bd90020643407a936ff36a82",
+    "cc_a2_real_task_gain.py": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+    "cc_e1_joint_grid.py": "8f3ac2344b3f0d72d99e1f50faeae50125bad23446bdaa017bc9be517696d435",
+    "cc_e2_heterogeneity.py": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+    "cc_e2r_perseed.py": "d60448b0df43f423948831031044bb6bd0aef899318ff75191a364bfca3f69aa",
+    "cc_ladder_dp.py": "ce9fb7c3d94ca5d464848e225f045d0dc08a41e8953c9c2ac821959349cc8f47",
+    "cc_risk_control.py": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+    "cc_s11_fine_fixed.py": "1f849ef7925fd9e3a05a60fc7cfee1b463f9eadfcdac0294e989bcf0f1ba68c8",
+    "cc_s14_classwise.py": "0f554d3ed5ed3ef5baea867e20e11aad020e4821cd9138e35cf8bcfa7577a886",
+    "cc_s17_frontier_gap.py": "4080ff2379b67fd7db22ec64610bebbfeb9a43f7868c2131ad0fe2481098a715",
+    "cc_s20_cal_selected_comparator.py": "2e192673ef58c0d94fbc48b6b929de2d270650abb319b40d51bd14d9bf6a628d",
+    "cc_s21_fixed_only_grid.py": "1a6869d157979a7a849ea1749aed8a1548ea0859b28077b6cf8c970275ce5068",
+    "cc_s27_classwise_certificate.py": "74b0b914dc5223dd720ba24c3fb395ab5c7a2e57bcc6dcbf5af31f08da443355",
+    "cc_s6_early_deferral.py": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+    "cc_s7_cost_diagnostics.py": "32a852af29ebf9ec5b7c677e61bda9cbf150f19bfb2367dc5ec588c077ab2290"
+   },
+   "imported_project_modules": [
+    "cc_a1_fixed_sequence.py",
+    "cc_a2_real_task_gain.py",
+    "cc_e1_joint_grid.py",
+    "cc_e2_heterogeneity.py",
+    "cc_e2r_perseed.py",
+    "cc_ladder_dp.py",
+    "cc_risk_control.py",
+    "cc_s11_fine_fixed.py",
+    "cc_s14_classwise.py",
+    "cc_s17_frontier_gap.py",
+    "cc_s20_cal_selected_comparator.py",
+    "cc_s21_fixed_only_grid.py",
+    "cc_s27_classwise_certificate.py",
+    "cc_s6_early_deferral.py",
+    "cc_s7_cost_diagnostics.py"
+   ]
+  },
+  "stored_file_sha256": {
+   "cc_s8_fs_levels_sb_ts_cf.json": "fe4d621aaf720eb16792e09658ce2612ff7f26d43bf097af946940a596de2ab7",
+   "cc_sb_ts.json": "59f2d558041193e6767815b46af3d3cf78698b68b0d38806953d9d3f3d563d82"
+  },
+  "dumps_sha256": {
+   "cc_sb_ts_cf_seed20.npz": "408d9d17990717c7a11f3861e6a99e4b1dadf0a87ae146eea533b70d5d492249",
+   "cc_sb_ts_cf_seed21.npz": "ffb63d151043caa0750819a06169423471dce5527007c5b6844be6f590133fd5",
+   "cc_sb_ts_cf_seed22.npz": "bdde1c09d882df801db699819563b17a35f4b5434b8b0d1633de79baa8406edd",
+   "cc_sb_ts_cf_seed23.npz": "783987ff5b835ef0bea254e3a59a9bd287ddd5821faa0b4aad5b81950d692f3a",
+   "cc_sb_ts_cf_seed24.npz": "74262db9164fc05edd86fc856614d6bd3071dc10d3f6403fed49edc2aaa3dfe0",
+   "cc_sb_ts_cf_seed25.npz": "7c7cb110e0719949b92f38c339fa26b43ee51063cdcf63b8e38f052a79f43656",
+   "cc_sb_ts_cf_seed26.npz": "4a930b40b9cb5b48a202d452c233dd6f50ca248a3cd27034743180000425b2d5",
+   "cc_sb_ts_cf_seed27.npz": "116a62a182800b4ef49e9fffaf142b029274c06ca8f1ff565a9f20b673be1848",
+   "cc_sb_ts_cf_seed28.npz": "b402f39a9cd4ac87d0d26bbcf2be3d963e88b8ab97b1c0b9747bf3f8b9e947e8",
+   "cc_sb_ts_cf_seed29.npz": "ce900ccfe72a8eaac5bf44d1bc7d6ae93e229890222b097daffebf51023d2d28",
+   "cc_sb_ts_cf_seed30.npz": "352e73d60c0b7211e7a5ac042e30691479308b4c370c31a8cd4dd416e8990607",
+   "cc_sb_ts_cf_seed31.npz": "9c2b5dc1aab8851742598a4f03be404cc7aee5e44421eb832cb8d399b22d5371",
+   "cc_sb_ts_cf_seed32.npz": "c44c0d0500f0b309b9d977cdcf385f2ffa468f3c86bc8935b7332adca63977d0",
+   "cc_sb_ts_cf_seed33.npz": "3788f7c20ffd90a653ba6e2621029db74943e4b98a7bc36296fe44298b8045ff",
+   "cc_sb_ts_cf_seed34.npz": "a41ce1389830b21ac6d870b83a057855ac7eca74c675e38cc1d49686c5b4ae1c",
+   "cc_sb_ts_cf_seed35.npz": "ece0a5f42d42afaf680952d1983c152a3b29272d2528182c0d5197d2b2240d9c",
+   "cc_sb_ts_cf_seed36.npz": "30501a77e80bd2da644fb2b3fcbeb3833c5400158b37f610858cbebf8044c5c0",
+   "cc_sb_ts_cf_seed37.npz": "720505049f142100023ee91edc4e78d2f2cff8bbd1a35561a6fa91217714a8b7",
+   "cc_sb_ts_cf_seed38.npz": "09e4ab91bbcf668b505928c8a2e9eaab8bec3c3c9af6e3c33d61599744fd5290",
+   "cc_sb_ts_cf_seed39.npz": "7e753be340a054acecf492c906463da269b04a3a75ec78c7e33ebdeb41a2a97e"
+  },
+  "elapsed_sec": 11.1
+ },
+ "regression": {
+  "overall_target_path_equals_stored_S8_fs_d54": {
+   "compared": "the class-wise code path with one class (overall accepted count, overall error count, overall target) -> certification and A1.select_and_deploy vs cc_s8_fs_levels_<tag>.json per_seed[].procedures.fs_d54 (by_budget every key, n_certified, chain_prefix_len, level, alpha, n_cal)",
+   "n_seeds": 20,
+   "max_abs_diff_numeric_fields": 0.0,
+   "tolerance": 1e-12,
+   "pass": true
+  },
+  "class_counts_sum_to_overall_counts": {
+   "compared": "accepted and error counts of the two classes vs the overall counts on all 360 configurations of every seed",
+   "n_seed_configurations": 7200,
+   "pass": true
+  },
+  "test_decisions_equal_select_and_deploy": {
+   "compared": "overall test_cov, test_risk, test_cost of the recomputed test decisions vs A1.select_and_deploy, exact",
+   "n_cells": 32,
+   "pass": true
+  },
+  "frozen_files_sha256": {
+   "before": {
+    "cc_s6_early_deferral.py": {
+     "sha256": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+     "expected_D21": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+     "match": true
+    },
+    "cc_e2_heterogeneity.py": {
+     "sha256": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+     "expected_D21": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+     "match": true
+    },
+    "cc_risk_control.py": {
+     "sha256": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+     "expected_D21": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+     "match": true
+    },
+    "cc_a2_real_task_gain.py": {
+     "sha256": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+     "expected_D21": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+     "match": true
+    }
+   },
+   "after": {
+    "cc_s6_early_deferral.py": {
+     "sha256": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+     "expected_D21": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+     "match": true
+    },
+    "cc_e2_heterogeneity.py": {
+     "sha256": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+     "expected_D21": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+     "match": true
+    },
+    "cc_risk_control.py": {
+     "sha256": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+     "expected_D21": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+     "match": true
+    },
+    "cc_a2_real_task_gain.py": {
+     "sha256": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+     "expected_D21": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+     "match": true
+    }
+   },
+   "all_equal_D21_before_and_after": true
+  }
+ },
+ "summary": {
+  "n_seeds": 20,
+  "level_per_chain": 0.001851851851851852,
+  "by_budget": {
+   "256": {
+    "budget": 256,
+    "n_seeds": 20,
+    "n_seeds_with_certified_class_configuration": 16,
+    "n_seeds_with_certified_overall_configuration": 20,
+    "n_seeds_alpha_zero_class": 0,
+    "seeds_alpha_zero_class": [],
+    "n_deployed_class": 16,
+    "seeds_undeployed_class": [
+     22,
+     23,
+     29,
+     36
+    ],
+    "n_deployed_overall_cert": 20,
+    "mean_test_cov_all_seeds_undeployed_as_0": 0.5503,
+    "mean_test_cov_deployed": 0.687875,
+    "mean_test_cov_overall_cert_all_seeds_undeployed_as_0": 0.8258000000000001,
+    "mean_test_cov_overall_cert_deployed": 0.8258000000000001,
+    "test_cov_difference_class_minus_overall_cert": {
+     "n": 20,
+     "mean": -0.27549999999999997,
+     "sd": 0.2774973684085747,
+     "ci95_t": [
+      -0.4053727661588288,
+      -0.14562723384117113
+     ],
+     "df": 19,
+     "median": -0.13799999999999996,
+     "min": -0.849,
+     "max": -0.051999999999999935,
+     "n_positive": 0,
+     "n_negative": 20,
+     "n_zero": 0,
+     "interval_side": "below",
+     "interval_class": "below zero",
+     "denominator": "all seeds, undeployed coverage 0"
+    },
+    "test_cov_difference_deployed_by_both": {
+     "n": 16,
+     "mean": -0.1528125,
+     "sd": 0.1229971375005668,
+     "ci95_t": [
+      -0.2183530482076841,
+      -0.08727195179231591
+     ],
+     "df": 15,
+     "n_both_deployed": 16
+    },
+    "test_shots_difference_deployed_by_both": {
+     "n": 16,
+     "mean": -31.94,
+     "sd": 99.77862446836998,
+     "ci95_t": [
+      -85.10827594492167,
+      21.228275944921673
+     ],
+     "df": 15,
+     "n_both_deployed": 16
+    },
+    "mean_test_shots_class_deployed": 178.748,
+    "policy_counts": {
+     "M64": 3,
+     "M256": 3,
+     "none": 4,
+     "ladder": 5,
+     "M128": 5
+    },
+    "class": {
+     "0": {
+      "coverage_mean_deployed": 0.728960396039604,
+      "n_deployed_seeds_class_has_accepted_input": 16,
+      "error_rate_accepted_mean": 0.038440847141322995,
+      "target_mean_same_seeds": 0.06485148514851485,
+      "target_mean_all_seeds": 0.06376237623762375,
+      "n_exceed_target": 0,
+      "pooled_accepted": 7068,
+      "pooled_errors_accepted": 279,
+      "n_deployed_seeds_class_has_no_accepted_input": 0
+     },
+     "1": {
+      "coverage_mean_deployed": 0.6246827411167513,
+      "n_deployed_seeds_class_has_accepted_input": 16,
+      "error_rate_accepted_mean": 0.13360308110440303,
+      "target_mean_same_seeds": 0.1865482233502538,
+      "target_mean_all_seeds": 0.18538071065989847,
+      "n_exceed_target": 0,
+      "pooled_accepted": 3938,
+      "pooled_errors_accepted": 538,
+      "n_deployed_seeds_class_has_no_accepted_input": 0
+     }
+    },
+    "overall_test_risk_mean_deployed": 0.07181304945351365,
+    "n_overall_test_risk_above_overall_target": 0
+   },
+   "1024": {
+    "budget": 1024,
+    "n_seeds": 20,
+    "n_seeds_with_certified_class_configuration": 16,
+    "n_seeds_with_certified_overall_configuration": 20,
+    "n_seeds_alpha_zero_class": 0,
+    "seeds_alpha_zero_class": [],
+    "n_deployed_class": 16,
+    "seeds_undeployed_class": [
+     22,
+     23,
+     29,
+     36
+    ],
+    "n_deployed_overall_cert": 20,
+    "mean_test_cov_all_seeds_undeployed_as_0": 0.5551999999999999,
+    "mean_test_cov_deployed": 0.6940000000000001,
+    "mean_test_cov_overall_cert_all_seeds_undeployed_as_0": 0.8277999999999999,
+    "mean_test_cov_overall_cert_deployed": 0.8277999999999999,
+    "test_cov_difference_class_minus_overall_cert": {
+     "n": 20,
+     "mean": -0.2726,
+     "sd": 0.2806016843555254,
+     "ci95_t": [
+      -0.4039256307440809,
+      -0.14127436925591913
+     ],
+     "df": 19,
+     "median": -0.125,
+     "min": -0.849,
+     "max": -0.06099999999999994,
+     "n_positive": 0,
+     "n_negative": 20,
+     "n_zero": 0,
+     "interval_side": "below",
+     "interval_class": "below zero",
+     "denominator": "all seeds, undeployed coverage 0"
+    },
+    "test_cov_difference_deployed_by_both": {
+     "n": 16,
+     "mean": -0.148125,
+     "sd": 0.1235156535288814,
+     "ci95_t": [
+      -0.21394184589591325,
+      -0.08230815410408678
+     ],
+     "df": 15,
+     "n_both_deployed": 16
+    },
+    "test_shots_difference_deployed_by_both": {
+     "n": 16,
+     "mean": -3.260000000000005,
+     "sd": 225.62268538424942,
+     "ci95_t": [
+      -123.48584255755867,
+      116.96584255755866
+     ],
+     "df": 15,
+     "n_both_deployed": 16
+    },
+    "mean_test_shots_class_deployed": 295.28,
+    "policy_counts": {
+     "ladder": 5,
+     "M512": 5,
+     "none": 4,
+     "M256": 1,
+     "M64": 2,
+     "M128": 3
+    },
+    "class": {
+     "0": {
+      "coverage_mean_deployed": 0.7367986798679867,
+      "n_deployed_seeds_class_has_accepted_input": 16,
+      "error_rate_accepted_mean": 0.037161225724887476,
+      "target_mean_same_seeds": 0.06485148514851485,
+      "target_mean_all_seeds": 0.06376237623762375,
+      "n_exceed_target": 0,
+      "pooled_accepted": 7144,
+      "pooled_errors_accepted": 273,
+      "n_deployed_seeds_class_has_no_accepted_input": 0
+     },
+     "1": {
+      "coverage_mean_deployed": 0.6281725888324873,
+      "n_deployed_seeds_class_has_accepted_input": 16,
+      "error_rate_accepted_mean": 0.13418834526269274,
+      "target_mean_same_seeds": 0.1865482233502538,
+      "target_mean_all_seeds": 0.18538071065989847,
+      "n_exceed_target": 0,
+      "pooled_accepted": 3960,
+      "pooled_errors_accepted": 541,
+      "n_deployed_seeds_class_has_no_accepted_input": 0
+     }
+    },
+    "overall_test_risk_mean_deployed": 0.07106894736549098,
+    "n_overall_test_risk_above_overall_target": 0
+   }
+  },
+  "reading_rule": {
+   "budget": 256,
+   "branch": "partial",
+   "text": "some but not all seeds deploy at B = 256: 'class-wise targets are certified in k of n seeds, with a coverage of x at B = 256' (n\uac1c \uc2dc\ub4dc \uac00\uc6b4\ub370 k\uac1c\uc5d0\uc11c \uc778\uc99d\ub418\uba70 B = 256\uc758 \ucee4\ubc84\ub9ac\uc9c0\ub294 x)",
+   "n_seeds": 20,
+   "n_deployed": 16,
+   "mean_test_cov_all_seeds_undeployed_as_0": 0.5503,
+   "mean_test_cov_deployed": 0.687875,
+   "denominator_of_coverage_mean": "all n seeds, a seed without a deployed configuration counts 0"
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 20,
+   "alpha_overall": 0.1152,
+   "alpha_class": {
+    "0": 0.07392739273927393,
+    "1": 0.1786802030456853
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 182,
+   "n_certified_overall": 276,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 18,
+    "M64|dshot=0.05": 15,
+    "M64|dshot=0.1": 14,
+    "M128|dshot=0.01": 14,
+    "M128|dshot=0.05": 12,
+    "M128|dshot=0.1": 11,
+    "M256|dshot=0.01": 11,
+    "M256|dshot=0.05": 9,
+    "M256|dshot=0.1": 9,
+    "M512|dshot=0.01": 8,
+    "M512|dshot=0.05": 7,
+    "M512|dshot=0.1": 6,
+    "M1024|dshot=0.01": 8,
+    "M1024|dshot=0.05": 6,
+    "M1024|dshot=0.1": 8,
+    "ladder|dshot=0.01": 10,
+    "ladder|dshot=0.05": 7,
+    "ladder|dshot=0.1": 9
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "M64",
+     "lambda": 0.0811,
+     "dshot": 0.01,
+     "cal_cov": 0.7086666666666667,
+     "cal_cost": 64.0,
+     "test_cov": 0.706,
+     "test_risk": 0.08356940509915015,
+     "test_cost": 64.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 444,
+       "n_errors_accepted": 17,
+       "coverage": 0.7326732673267327,
+       "error_rate_accepted": 0.038288288288288286,
+       "target": 0.07392739273927393,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 262,
+       "n_errors_accepted": 42,
+       "coverage": 0.6649746192893401,
+       "error_rate_accepted": 0.16030534351145037,
+       "target": 0.1786802030456853,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M256",
+      "lambda": 0.1421,
+      "dshot": 0.05,
+      "cal_cov": 0.83,
+      "cal_cost": 256.0,
+      "test_cov": 0.828,
+      "test_risk": 0.10144927536231885,
+      "test_cost": 256.0,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "ladder",
+     "lambda": 0.3253,
+     "dshot": 0.01,
+     "cal_cov": 0.714,
+     "cal_cost": 318.12266666666665,
+     "test_cov": 0.703,
+     "test_risk": 0.07681365576102418,
+     "test_cost": 337.856,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 452,
+       "n_errors_accepted": 13,
+       "coverage": 0.7458745874587459,
+       "error_rate_accepted": 0.028761061946902654,
+       "target": 0.07392739273927393,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 251,
+       "n_errors_accepted": 41,
+       "coverage": 0.6370558375634517,
+       "error_rate_accepted": 0.16334661354581673,
+       "target": 0.1786802030456853,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M256",
+      "lambda": 0.1421,
+      "dshot": 0.05,
+      "cal_cov": 0.83,
+      "cal_cost": 256.0,
+      "test_cov": 0.828,
+      "test_risk": 0.10144927536231885,
+      "test_cost": 256.0,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 21,
+   "alpha_overall": 0.1184,
+   "alpha_class": {
+    "0": 0.07392739273927393,
+    "1": 0.1868020304568528
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 239,
+   "n_certified_overall": 321,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 20,
+    "M64|dshot=0.05": 17,
+    "M64|dshot=0.1": 16,
+    "M128|dshot=0.01": 15,
+    "M128|dshot=0.05": 14,
+    "M128|dshot=0.1": 13,
+    "M256|dshot=0.01": 15,
+    "M256|dshot=0.05": 14,
+    "M256|dshot=0.1": 13,
+    "M512|dshot=0.01": 14,
+    "M512|dshot=0.05": 13,
+    "M512|dshot=0.1": 12,
+    "M1024|dshot=0.01": 11,
+    "M1024|dshot=0.05": 11,
+    "M1024|dshot=0.1": 10,
+    "ladder|dshot=0.01": 11,
+    "ladder|dshot=0.05": 10,
+    "ladder|dshot=0.1": 10
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "M256",
+     "lambda": 0.2032,
+     "dshot": 0.05,
+     "cal_cov": 0.816,
+     "cal_cost": 256.0,
+     "test_cov": 0.818,
+     "test_risk": 0.1039119804400978,
+     "test_cost": 256.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 509,
+       "n_errors_accepted": 28,
+       "coverage": 0.8399339933993399,
+       "error_rate_accepted": 0.0550098231827112,
+       "target": 0.07392739273927393,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 309,
+       "n_errors_accepted": 57,
+       "coverage": 0.7842639593908629,
+       "error_rate_accepted": 0.18446601941747573,
+       "target": 0.1868020304568528,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.1116,
+      "dshot": 0.05,
+      "cal_cov": 0.89,
+      "cal_cost": 206.37866666666667,
+      "test_cov": 0.893,
+      "test_risk": 0.1187010078387458,
+      "test_cost": 212.096,
+      "held": false
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "M512",
+     "lambda": 0.2032,
+     "dshot": 0.01,
+     "cal_cov": 0.818,
+     "cal_cost": 512.0,
+     "test_cov": 0.819,
+     "test_risk": 0.10012210012210013,
+     "test_cost": 512.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 515,
+       "n_errors_accepted": 29,
+       "coverage": 0.8498349834983498,
+       "error_rate_accepted": 0.05631067961165048,
+       "target": 0.07392739273927393,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 304,
+       "n_errors_accepted": 53,
+       "coverage": 0.7715736040609137,
+       "error_rate_accepted": 0.17434210526315788,
+       "target": 0.1868020304568528,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.1116,
+      "dshot": 0.05,
+      "cal_cov": 0.89,
+      "cal_cost": 206.37866666666667,
+      "test_cov": 0.893,
+      "test_risk": 0.1187010078387458,
+      "test_cost": 212.096,
+      "held": false
+     }
+    }
+   }
+  },
+  {
+   "seed": 22,
+   "alpha_overall": 0.1376,
+   "alpha_class": {
+    "0": 0.08184818481848186,
+    "1": 0.2233502538071066
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 0,
+   "n_certified_overall": 241,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 0,
+    "M64|dshot=0.05": 0,
+    "M64|dshot=0.1": 0,
+    "M128|dshot=0.01": 0,
+    "M128|dshot=0.05": 0,
+    "M128|dshot=0.1": 0,
+    "M256|dshot=0.01": 0,
+    "M256|dshot=0.05": 0,
+    "M256|dshot=0.1": 0,
+    "M512|dshot=0.01": 0,
+    "M512|dshot=0.05": 0,
+    "M512|dshot=0.1": 0,
+    "M1024|dshot=0.01": 0,
+    "M1024|dshot=0.05": 0,
+    "M1024|dshot=0.1": 0,
+    "ladder|dshot=0.01": 0,
+    "ladder|dshot=0.05": 0,
+    "ladder|dshot=0.1": 0
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 0
+   },
+   "by_budget": {
+    "256": {
+     "deployed": false,
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.2642,
+      "dshot": 0.1,
+      "cal_cov": 0.8113333333333334,
+      "cal_cost": 234.70933333333332,
+      "test_cov": 0.812,
+      "test_risk": 0.11206896551724138,
+      "test_cost": 218.688,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": false,
+     "overall_cert": {
+      "policy": "M512",
+      "lambda": 0.2642,
+      "dshot": 0.1,
+      "cal_cov": 0.8133333333333334,
+      "cal_cost": 512.0,
+      "test_cov": 0.81,
+      "test_risk": 0.10740740740740741,
+      "test_cost": 512.0,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 23,
+   "alpha_overall": 0.0752,
+   "alpha_class": {
+    "0": 0.044884488448844885,
+    "1": 0.12182741116751271
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 0,
+   "n_certified_overall": 66,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 0,
+    "M64|dshot=0.05": 0,
+    "M64|dshot=0.1": 0,
+    "M128|dshot=0.01": 0,
+    "M128|dshot=0.05": 0,
+    "M128|dshot=0.1": 0,
+    "M256|dshot=0.01": 0,
+    "M256|dshot=0.05": 0,
+    "M256|dshot=0.1": 0,
+    "M512|dshot=0.01": 0,
+    "M512|dshot=0.05": 0,
+    "M512|dshot=0.1": 0,
+    "M1024|dshot=0.01": 0,
+    "M1024|dshot=0.05": 0,
+    "M1024|dshot=0.1": 0,
+    "ladder|dshot=0.01": 0,
+    "ladder|dshot=0.05": 0,
+    "ladder|dshot=0.1": 0
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 0
+   },
+   "by_budget": {
+    "256": {
+     "deployed": false,
+     "overall_cert": {
+      "policy": "M256",
+      "lambda": 0.4779,
+      "dshot": 0.01,
+      "cal_cov": 0.618,
+      "cal_cost": 256.0,
+      "test_cov": 0.616,
+      "test_risk": 0.060064935064935064,
+      "test_cost": 256.0,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": false,
+     "overall_cert": {
+      "policy": "M1024",
+      "lambda": 0.5695,
+      "dshot": 0.1,
+      "cal_cov": 0.63,
+      "cal_cost": 1024.0,
+      "test_cov": 0.631,
+      "test_risk": 0.0554675118858954,
+      "test_cost": 1024.0,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 24,
+   "alpha_overall": 0.1024,
+   "alpha_class": {
+    "0": 0.050165016501650166,
+    "1": 0.18274111675126903
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 88,
+   "n_certified_overall": 185,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 10,
+    "M64|dshot=0.05": 7,
+    "M64|dshot=0.1": 6,
+    "M128|dshot=0.01": 9,
+    "M128|dshot=0.05": 7,
+    "M128|dshot=0.1": 6,
+    "M256|dshot=0.01": 5,
+    "M256|dshot=0.05": 4,
+    "M256|dshot=0.1": 3,
+    "M512|dshot=0.01": 4,
+    "M512|dshot=0.05": 3,
+    "M512|dshot=0.1": 3,
+    "M1024|dshot=0.01": 3,
+    "M1024|dshot=0.05": 3,
+    "M1024|dshot=0.1": 2,
+    "ladder|dshot=0.01": 5,
+    "ladder|dshot=0.05": 4,
+    "ladder|dshot=0.1": 4
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "ladder",
+     "lambda": 0.5084,
+     "dshot": 0.1,
+     "cal_cov": 0.6613333333333333,
+     "cal_cost": 232.96,
+     "test_cov": 0.647,
+     "test_risk": 0.06800618238021638,
+     "test_cost": 240.192,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 406,
+       "n_errors_accepted": 17,
+       "coverage": 0.66996699669967,
+       "error_rate_accepted": 0.04187192118226601,
+       "target": 0.050165016501650166,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 241,
+       "n_errors_accepted": 27,
+       "coverage": 0.6116751269035533,
+       "error_rate_accepted": 0.11203319502074689,
+       "target": 0.18274111675126903,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M128",
+      "lambda": 0.2337,
+      "dshot": 0.05,
+      "cal_cov": 0.7613333333333333,
+      "cal_cost": 128.0,
+      "test_cov": 0.757,
+      "test_risk": 0.08586525759577279,
+      "test_cost": 128.0,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "ladder",
+     "lambda": 0.4779,
+     "dshot": 0.01,
+     "cal_cov": 0.666,
+     "cal_cost": 290.9866666666667,
+     "test_cov": 0.658,
+     "test_risk": 0.06838905775075987,
+     "test_cost": 299.712,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 413,
+       "n_errors_accepted": 17,
+       "coverage": 0.6815181518151815,
+       "error_rate_accepted": 0.04116222760290557,
+       "target": 0.050165016501650166,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 245,
+       "n_errors_accepted": 28,
+       "coverage": 0.6218274111675127,
+       "error_rate_accepted": 0.11428571428571428,
+       "target": 0.18274111675126903,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M128",
+      "lambda": 0.2337,
+      "dshot": 0.05,
+      "cal_cov": 0.7613333333333333,
+      "cal_cost": 128.0,
+      "test_cov": 0.757,
+      "test_risk": 0.08586525759577279,
+      "test_cost": 128.0,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 25,
+   "alpha_overall": 0.1184,
+   "alpha_class": {
+    "0": 0.05808580858085809,
+    "1": 0.21116751269035536
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 150,
+   "n_certified_overall": 307,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 13,
+    "M64|dshot=0.05": 11,
+    "M64|dshot=0.1": 10,
+    "M128|dshot=0.01": 10,
+    "M128|dshot=0.05": 8,
+    "M128|dshot=0.1": 7,
+    "M256|dshot=0.01": 11,
+    "M256|dshot=0.05": 10,
+    "M256|dshot=0.1": 9,
+    "M512|dshot=0.01": 8,
+    "M512|dshot=0.05": 7,
+    "M512|dshot=0.1": 6,
+    "M1024|dshot=0.01": 7,
+    "M1024|dshot=0.05": 6,
+    "M1024|dshot=0.1": 6,
+    "ladder|dshot=0.01": 7,
+    "ladder|dshot=0.05": 7,
+    "ladder|dshot=0.1": 7
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "M256",
+     "lambda": 0.3253,
+     "dshot": 0.05,
+     "cal_cov": 0.7293333333333333,
+     "cal_cost": 256.0,
+     "test_cov": 0.748,
+     "test_risk": 0.08155080213903744,
+     "test_cost": 256.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 456,
+       "n_errors_accepted": 21,
+       "coverage": 0.7524752475247525,
+       "error_rate_accepted": 0.046052631578947366,
+       "target": 0.05808580858085809,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 292,
+       "n_errors_accepted": 40,
+       "coverage": 0.7411167512690355,
+       "error_rate_accepted": 0.136986301369863,
+       "target": 0.21116751269035536,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.1421,
+      "dshot": 0.1,
+      "cal_cov": 0.8773333333333333,
+      "cal_cost": 210.64533333333333,
+      "test_cov": 0.894,
+      "test_risk": 0.116331096196868,
+      "test_cost": 201.024,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "M256",
+     "lambda": 0.3253,
+     "dshot": 0.05,
+     "cal_cov": 0.7293333333333333,
+     "cal_cost": 256.0,
+     "test_cov": 0.748,
+     "test_risk": 0.08155080213903744,
+     "test_cost": 256.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 456,
+       "n_errors_accepted": 21,
+       "coverage": 0.7524752475247525,
+       "error_rate_accepted": 0.046052631578947366,
+       "target": 0.05808580858085809,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 292,
+       "n_errors_accepted": 40,
+       "coverage": 0.7411167512690355,
+       "error_rate_accepted": 0.136986301369863,
+       "target": 0.21116751269035536,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.1421,
+      "dshot": 0.1,
+      "cal_cov": 0.8773333333333333,
+      "cal_cost": 210.64533333333333,
+      "test_cov": 0.894,
+      "test_risk": 0.116331096196868,
+      "test_cost": 201.024,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 26,
+   "alpha_overall": 0.11040000000000001,
+   "alpha_class": {
+    "0": 0.05544554455445545,
+    "1": 0.19492385786802033
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 2,
+   "n_certified_overall": 279,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 2,
+    "M64|dshot=0.05": 0,
+    "M64|dshot=0.1": 0,
+    "M128|dshot=0.01": 0,
+    "M128|dshot=0.05": 0,
+    "M128|dshot=0.1": 0,
+    "M256|dshot=0.01": 0,
+    "M256|dshot=0.05": 0,
+    "M256|dshot=0.1": 0,
+    "M512|dshot=0.01": 0,
+    "M512|dshot=0.05": 0,
+    "M512|dshot=0.1": 0,
+    "M1024|dshot=0.01": 0,
+    "M1024|dshot=0.05": 0,
+    "M1024|dshot=0.1": 0,
+    "ladder|dshot=0.01": 0,
+    "ladder|dshot=0.05": 0,
+    "ladder|dshot=0.1": 0
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "M64",
+     "lambda": 0.5695,
+     "dshot": 0.01,
+     "cal_cov": 0.332,
+     "cal_cost": 64.0,
+     "test_cov": 0.294,
+     "test_risk": 0.030612244897959183,
+     "test_cost": 64.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 218,
+       "n_errors_accepted": 2,
+       "coverage": 0.35973597359735976,
+       "error_rate_accepted": 0.009174311926605505,
+       "target": 0.05544554455445545,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 76,
+       "n_errors_accepted": 7,
+       "coverage": 0.19289340101522842,
+       "error_rate_accepted": 0.09210526315789473,
+       "target": 0.19492385786802033,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M128",
+      "lambda": 0.02,
+      "dshot": 0.01,
+      "cal_cov": 0.8566666666666667,
+      "cal_cost": 128.0,
+      "test_cov": 0.874,
+      "test_risk": 0.10983981693363844,
+      "test_cost": 128.0,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "M64",
+     "lambda": 0.5695,
+     "dshot": 0.01,
+     "cal_cov": 0.332,
+     "cal_cost": 64.0,
+     "test_cov": 0.294,
+     "test_risk": 0.030612244897959183,
+     "test_cost": 64.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 218,
+       "n_errors_accepted": 2,
+       "coverage": 0.35973597359735976,
+       "error_rate_accepted": 0.009174311926605505,
+       "target": 0.05544554455445545,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 76,
+       "n_errors_accepted": 7,
+       "coverage": 0.19289340101522842,
+       "error_rate_accepted": 0.09210526315789473,
+       "target": 0.19492385786802033,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M128",
+      "lambda": 0.02,
+      "dshot": 0.01,
+      "cal_cov": 0.8566666666666667,
+      "cal_cost": 128.0,
+      "test_cov": 0.874,
+      "test_risk": 0.10983981693363844,
+      "test_cost": 128.0,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 27,
+   "alpha_overall": 0.11359999999999999,
+   "alpha_class": {
+    "0": 0.07128712871287128,
+    "1": 0.1786802030456853
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 172,
+   "n_certified_overall": 253,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 16,
+    "M64|dshot=0.05": 13,
+    "M64|dshot=0.1": 12,
+    "M128|dshot=0.01": 13,
+    "M128|dshot=0.05": 11,
+    "M128|dshot=0.1": 11,
+    "M256|dshot=0.01": 9,
+    "M256|dshot=0.05": 8,
+    "M256|dshot=0.1": 7,
+    "M512|dshot=0.01": 8,
+    "M512|dshot=0.05": 7,
+    "M512|dshot=0.1": 7,
+    "M1024|dshot=0.01": 9,
+    "M1024|dshot=0.05": 8,
+    "M1024|dshot=0.1": 7,
+    "ladder|dshot=0.01": 9,
+    "ladder|dshot=0.05": 9,
+    "ladder|dshot=0.1": 8
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "M128",
+     "lambda": 0.2947,
+     "dshot": 0.1,
+     "cal_cov": 0.7213333333333334,
+     "cal_cost": 128.0,
+     "test_cov": 0.741,
+     "test_risk": 0.06477732793522267,
+     "test_cost": 128.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 458,
+       "n_errors_accepted": 20,
+       "coverage": 0.7557755775577558,
+       "error_rate_accepted": 0.043668122270742356,
+       "target": 0.07128712871287128,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 283,
+       "n_errors_accepted": 28,
+       "coverage": 0.7182741116751269,
+       "error_rate_accepted": 0.0989399293286219,
+       "target": 0.1786802030456853,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.2337,
+      "dshot": 0.05,
+      "cal_cov": 0.8206666666666667,
+      "cal_cost": 232.02133333333333,
+      "test_cov": 0.827,
+      "test_risk": 0.0761789600967352,
+      "test_cost": 234.752,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "ladder",
+     "lambda": 0.3558,
+     "dshot": 0.05,
+     "cal_cov": 0.7386666666666667,
+     "cal_cost": 260.77866666666665,
+     "test_cov": 0.759,
+     "test_risk": 0.06060606060606061,
+     "test_cost": 243.392,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 473,
+       "n_errors_accepted": 18,
+       "coverage": 0.7805280528052805,
+       "error_rate_accepted": 0.03805496828752643,
+       "target": 0.07128712871287128,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 286,
+       "n_errors_accepted": 28,
+       "coverage": 0.7258883248730964,
+       "error_rate_accepted": 0.0979020979020979,
+       "target": 0.1786802030456853,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.2337,
+      "dshot": 0.05,
+      "cal_cov": 0.8206666666666667,
+      "cal_cost": 232.02133333333333,
+      "test_cov": 0.827,
+      "test_risk": 0.0761789600967352,
+      "test_cost": 234.752,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 28,
+   "alpha_overall": 0.1168,
+   "alpha_class": {
+    "0": 0.047524752475247525,
+    "1": 0.2233502538071066
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 134,
+   "n_certified_overall": 245,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 12,
+    "M64|dshot=0.05": 10,
+    "M64|dshot=0.1": 8,
+    "M128|dshot=0.01": 9,
+    "M128|dshot=0.05": 8,
+    "M128|dshot=0.1": 7,
+    "M256|dshot=0.01": 9,
+    "M256|dshot=0.05": 5,
+    "M256|dshot=0.1": 7,
+    "M512|dshot=0.01": 7,
+    "M512|dshot=0.05": 6,
+    "M512|dshot=0.1": 7,
+    "M1024|dshot=0.01": 7,
+    "M1024|dshot=0.05": 6,
+    "M1024|dshot=0.1": 6,
+    "ladder|dshot=0.01": 7,
+    "ladder|dshot=0.05": 7,
+    "ladder|dshot=0.1": 6
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "M256",
+     "lambda": 0.3558,
+     "dshot": 0.01,
+     "cal_cov": 0.682,
+     "cal_cost": 256.0,
+     "test_cov": 0.67,
+     "test_risk": 0.03880597014925373,
+     "test_cost": 256.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 482,
+       "n_errors_accepted": 2,
+       "coverage": 0.7953795379537953,
+       "error_rate_accepted": 0.004149377593360996,
+       "target": 0.047524752475247525,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 188,
+       "n_errors_accepted": 24,
+       "coverage": 0.47715736040609136,
+       "error_rate_accepted": 0.1276595744680851,
+       "target": 0.2233502538071066,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M128",
+      "lambda": 0.0811,
+      "dshot": 0.01,
+      "cal_cov": 0.8186666666666667,
+      "cal_cost": 128.0,
+      "test_cov": 0.814,
+      "test_risk": 0.0773955773955774,
+      "test_cost": 128.0,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "M512",
+     "lambda": 0.4168,
+     "dshot": 0.1,
+     "cal_cov": 0.6986666666666667,
+     "cal_cost": 512.0,
+     "test_cov": 0.689,
+     "test_risk": 0.04354136429608128,
+     "test_cost": 512.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 483,
+       "n_errors_accepted": 1,
+       "coverage": 0.7970297029702971,
+       "error_rate_accepted": 0.002070393374741201,
+       "target": 0.047524752475247525,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 206,
+       "n_errors_accepted": 29,
+       "coverage": 0.5228426395939086,
+       "error_rate_accepted": 0.1407766990291262,
+       "target": 0.2233502538071066,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M128",
+      "lambda": 0.0811,
+      "dshot": 0.01,
+      "cal_cov": 0.8186666666666667,
+      "cal_cost": 128.0,
+      "test_cov": 0.814,
+      "test_risk": 0.0773955773955774,
+      "test_cost": 128.0,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 29,
+   "alpha_overall": 0.10880000000000001,
+   "alpha_class": {
+    "0": 0.050165016501650166,
+    "1": 0.19898477157360406
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 0,
+   "n_certified_overall": 278,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 0,
+    "M64|dshot=0.05": 0,
+    "M64|dshot=0.1": 0,
+    "M128|dshot=0.01": 0,
+    "M128|dshot=0.05": 0,
+    "M128|dshot=0.1": 0,
+    "M256|dshot=0.01": 0,
+    "M256|dshot=0.05": 0,
+    "M256|dshot=0.1": 0,
+    "M512|dshot=0.01": 0,
+    "M512|dshot=0.05": 0,
+    "M512|dshot=0.1": 0,
+    "M1024|dshot=0.01": 0,
+    "M1024|dshot=0.05": 0,
+    "M1024|dshot=0.1": 0,
+    "ladder|dshot=0.01": 0,
+    "ladder|dshot=0.05": 0,
+    "ladder|dshot=0.1": 0
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 0
+   },
+   "by_budget": {
+    "256": {
+     "deployed": false,
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.1726,
+      "dshot": 0.05,
+      "cal_cov": 0.8473333333333334,
+      "cal_cost": 240.21333333333334,
+      "test_cov": 0.849,
+      "test_risk": 0.0895170789163722,
+      "test_cost": 229.632,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": false,
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.1726,
+      "dshot": 0.05,
+      "cal_cov": 0.8473333333333334,
+      "cal_cost": 240.21333333333334,
+      "test_cov": 0.849,
+      "test_risk": 0.0895170789163722,
+      "test_cost": 229.632,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 30,
+   "alpha_overall": 0.12,
+   "alpha_class": {
+    "0": 0.07656765676567658,
+    "1": 0.1868020304568528
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 103,
+   "n_certified_overall": 253,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 12,
+    "M64|dshot=0.05": 10,
+    "M64|dshot=0.1": 8,
+    "M128|dshot=0.01": 7,
+    "M128|dshot=0.05": 5,
+    "M128|dshot=0.1": 5,
+    "M256|dshot=0.01": 6,
+    "M256|dshot=0.05": 5,
+    "M256|dshot=0.1": 5,
+    "M512|dshot=0.01": 7,
+    "M512|dshot=0.05": 6,
+    "M512|dshot=0.1": 3,
+    "M1024|dshot=0.01": 0,
+    "M1024|dshot=0.05": 5,
+    "M1024|dshot=0.1": 5,
+    "ladder|dshot=0.01": 5,
+    "ladder|dshot=0.05": 5,
+    "ladder|dshot=0.1": 4
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "ladder",
+     "lambda": 0.4779,
+     "dshot": 0.05,
+     "cal_cov": 0.628,
+     "cal_cost": 253.09866666666667,
+     "test_cov": 0.648,
+     "test_risk": 0.06635802469135803,
+     "test_cost": 267.84,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 415,
+       "n_errors_accepted": 18,
+       "coverage": 0.6848184818481848,
+       "error_rate_accepted": 0.043373493975903614,
+       "target": 0.07656765676567658,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 233,
+       "n_errors_accepted": 25,
+       "coverage": 0.5913705583756346,
+       "error_rate_accepted": 0.1072961373390558,
+       "target": 0.1868020304568528,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M256",
+      "lambda": 0.1421,
+      "dshot": 0.01,
+      "cal_cov": 0.8113333333333334,
+      "cal_cost": 256.0,
+      "test_cov": 0.831,
+      "test_risk": 0.09626955475330927,
+      "test_cost": 256.0,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "M512",
+     "lambda": 0.4168,
+     "dshot": 0.01,
+     "cal_cov": 0.646,
+     "cal_cost": 512.0,
+     "test_cov": 0.67,
+     "test_risk": 0.06865671641791045,
+     "test_cost": 512.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 431,
+       "n_errors_accepted": 19,
+       "coverage": 0.7112211221122112,
+       "error_rate_accepted": 0.04408352668213457,
+       "target": 0.07656765676567658,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 239,
+       "n_errors_accepted": 27,
+       "coverage": 0.6065989847715736,
+       "error_rate_accepted": 0.11297071129707113,
+       "target": 0.1868020304568528,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M256",
+      "lambda": 0.1421,
+      "dshot": 0.01,
+      "cal_cov": 0.8113333333333334,
+      "cal_cost": 256.0,
+      "test_cov": 0.831,
+      "test_risk": 0.09626955475330927,
+      "test_cost": 256.0,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 31,
+   "alpha_overall": 0.1008,
+   "alpha_class": {
+    "0": 0.05544554455445545,
+    "1": 0.17055837563451778
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 99,
+   "n_certified_overall": 256,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 4,
+    "M64|dshot=0.05": 1,
+    "M64|dshot=0.1": 0,
+    "M128|dshot=0.01": 10,
+    "M128|dshot=0.05": 7,
+    "M128|dshot=0.1": 6,
+    "M256|dshot=0.01": 8,
+    "M256|dshot=0.05": 7,
+    "M256|dshot=0.1": 6,
+    "M512|dshot=0.01": 7,
+    "M512|dshot=0.05": 6,
+    "M512|dshot=0.1": 5,
+    "M1024|dshot=0.01": 6,
+    "M1024|dshot=0.05": 5,
+    "M1024|dshot=0.1": 5,
+    "ladder|dshot=0.01": 6,
+    "ladder|dshot=0.05": 5,
+    "ladder|dshot=0.1": 5
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "M128",
+     "lambda": 0.3253,
+     "dshot": 0.01,
+     "cal_cov": 0.6986666666666667,
+     "cal_cost": 128.0,
+     "test_cov": 0.676,
+     "test_risk": 0.07544378698224852,
+     "test_cost": 128.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 440,
+       "n_errors_accepted": 14,
+       "coverage": 0.7260726072607261,
+       "error_rate_accepted": 0.031818181818181815,
+       "target": 0.05544554455445545,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 236,
+       "n_errors_accepted": 37,
+       "coverage": 0.5989847715736041,
+       "error_rate_accepted": 0.15677966101694915,
+       "target": 0.17055837563451778,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M128",
+      "lambda": 0.0811,
+      "dshot": 0.01,
+      "cal_cov": 0.8413333333333334,
+      "cal_cost": 128.0,
+      "test_cov": 0.834,
+      "test_risk": 0.09352517985611511,
+      "test_cost": 128.0,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "M512",
+     "lambda": 0.4168,
+     "dshot": 0.01,
+     "cal_cov": 0.7113333333333334,
+     "cal_cost": 512.0,
+     "test_cov": 0.687,
+     "test_risk": 0.07132459970887918,
+     "test_cost": 512.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 449,
+       "n_errors_accepted": 13,
+       "coverage": 0.740924092409241,
+       "error_rate_accepted": 0.028953229398663696,
+       "target": 0.05544554455445545,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 238,
+       "n_errors_accepted": 36,
+       "coverage": 0.6040609137055838,
+       "error_rate_accepted": 0.15126050420168066,
+       "target": 0.17055837563451778,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M512",
+      "lambda": 0.2032,
+      "dshot": 0.01,
+      "cal_cov": 0.8453333333333334,
+      "cal_cost": 512.0,
+      "test_cov": 0.837,
+      "test_risk": 0.09438470728793309,
+      "test_cost": 512.0,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 32,
+   "alpha_overall": 0.10560000000000001,
+   "alpha_class": {
+    "0": 0.05808580858085809,
+    "1": 0.1786802030456853
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 211,
+   "n_certified_overall": 321,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 0,
+    "M64|dshot=0.05": 0,
+    "M64|dshot=0.1": 0,
+    "M128|dshot=0.01": 18,
+    "M128|dshot=0.05": 16,
+    "M128|dshot=0.1": 15,
+    "M256|dshot=0.01": 15,
+    "M256|dshot=0.05": 14,
+    "M256|dshot=0.1": 12,
+    "M512|dshot=0.01": 14,
+    "M512|dshot=0.05": 13,
+    "M512|dshot=0.1": 13,
+    "M1024|dshot=0.01": 13,
+    "M1024|dshot=0.05": 13,
+    "M1024|dshot=0.1": 12,
+    "ladder|dshot=0.01": 15,
+    "ladder|dshot=0.05": 14,
+    "ladder|dshot=0.1": 14
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "ladder",
+     "lambda": 0.1726,
+     "dshot": 0.01,
+     "cal_cov": 0.8473333333333334,
+     "cal_cost": 246.784,
+     "test_cov": 0.824,
+     "test_risk": 0.08616504854368932,
+     "test_cost": 281.024,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 520,
+       "n_errors_accepted": 25,
+       "coverage": 0.858085808580858,
+       "error_rate_accepted": 0.04807692307692308,
+       "target": 0.05808580858085809,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 304,
+       "n_errors_accepted": 46,
+       "coverage": 0.7715736040609137,
+       "error_rate_accepted": 0.1513157894736842,
+       "target": 0.1786802030456853,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.1116,
+      "dshot": 0.1,
+      "cal_cov": 0.9033333333333333,
+      "cal_cost": 197.07733333333334,
+      "test_cov": 0.896,
+      "test_risk": 0.10044642857142858,
+      "test_cost": 214.912,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "ladder",
+     "lambda": 0.1726,
+     "dshot": 0.01,
+     "cal_cov": 0.8473333333333334,
+     "cal_cost": 246.784,
+     "test_cov": 0.824,
+     "test_risk": 0.08616504854368932,
+     "test_cost": 281.024,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 520,
+       "n_errors_accepted": 25,
+       "coverage": 0.858085808580858,
+       "error_rate_accepted": 0.04807692307692308,
+       "target": 0.05808580858085809,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 304,
+       "n_errors_accepted": 46,
+       "coverage": 0.7715736040609137,
+       "error_rate_accepted": 0.1513157894736842,
+       "target": 0.1786802030456853,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.1116,
+      "dshot": 0.1,
+      "cal_cov": 0.9033333333333333,
+      "cal_cost": 197.07733333333334,
+      "test_cov": 0.896,
+      "test_risk": 0.10044642857142858,
+      "test_cost": 214.912,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 33,
+   "alpha_overall": 0.1152,
+   "alpha_class": {
+    "0": 0.07128712871287128,
+    "1": 0.18274111675126903
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 99,
+   "n_certified_overall": 263,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 6,
+    "M64|dshot=0.05": 4,
+    "M64|dshot=0.1": 3,
+    "M128|dshot=0.01": 9,
+    "M128|dshot=0.05": 10,
+    "M128|dshot=0.1": 10,
+    "M256|dshot=0.01": 10,
+    "M256|dshot=0.05": 8,
+    "M256|dshot=0.1": 8,
+    "M512|dshot=0.01": 3,
+    "M512|dshot=0.05": 2,
+    "M512|dshot=0.1": 3,
+    "M1024|dshot=0.01": 2,
+    "M1024|dshot=0.05": 1,
+    "M1024|dshot=0.1": 0,
+    "ladder|dshot=0.01": 7,
+    "ladder|dshot=0.05": 7,
+    "ladder|dshot=0.1": 6
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "M128",
+     "lambda": 0.3253,
+     "dshot": 0.1,
+     "cal_cov": 0.7226666666666667,
+     "cal_cost": 128.0,
+     "test_cov": 0.719,
+     "test_risk": 0.08205841446453407,
+     "test_cost": 128.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 462,
+       "n_errors_accepted": 19,
+       "coverage": 0.7623762376237624,
+       "error_rate_accepted": 0.04112554112554113,
+       "target": 0.07128712871287128,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 257,
+       "n_errors_accepted": 40,
+       "coverage": 0.6522842639593909,
+       "error_rate_accepted": 0.1556420233463035,
+       "target": 0.18274111675126903,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.2337,
+      "dshot": 0.1,
+      "cal_cov": 0.8453333333333334,
+      "cal_cost": 203.98933333333332,
+      "test_cov": 0.832,
+      "test_risk": 0.09735576923076923,
+      "test_cost": 216.0,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "M128",
+     "lambda": 0.3253,
+     "dshot": 0.1,
+     "cal_cov": 0.7226666666666667,
+     "cal_cost": 128.0,
+     "test_cov": 0.719,
+     "test_risk": 0.08205841446453407,
+     "test_cost": 128.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 462,
+       "n_errors_accepted": 19,
+       "coverage": 0.7623762376237624,
+       "error_rate_accepted": 0.04112554112554113,
+       "target": 0.07128712871287128,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 257,
+       "n_errors_accepted": 40,
+       "coverage": 0.6522842639593909,
+       "error_rate_accepted": 0.1556420233463035,
+       "target": 0.18274111675126903,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.2337,
+      "dshot": 0.1,
+      "cal_cov": 0.8453333333333334,
+      "cal_cost": 203.98933333333332,
+      "test_cov": 0.832,
+      "test_risk": 0.09735576923076923,
+      "test_cost": 216.0,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 34,
+   "alpha_overall": 0.11359999999999999,
+   "alpha_class": {
+    "0": 0.05544554455445545,
+    "1": 0.20304568527918782
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 88,
+   "n_certified_overall": 321,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 0,
+    "M64|dshot=0.05": 0,
+    "M64|dshot=0.1": 5,
+    "M128|dshot=0.01": 12,
+    "M128|dshot=0.05": 10,
+    "M128|dshot=0.1": 10,
+    "M256|dshot=0.01": 0,
+    "M256|dshot=0.05": 2,
+    "M256|dshot=0.1": 0,
+    "M512|dshot=0.01": 5,
+    "M512|dshot=0.05": 4,
+    "M512|dshot=0.1": 4,
+    "M1024|dshot=0.01": 6,
+    "M1024|dshot=0.05": 6,
+    "M1024|dshot=0.1": 5,
+    "ladder|dshot=0.01": 7,
+    "ladder|dshot=0.05": 6,
+    "ladder|dshot=0.1": 6
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "M128",
+     "lambda": 0.3253,
+     "dshot": 0.1,
+     "cal_cov": 0.6693333333333333,
+     "cal_cost": 128.0,
+     "test_cov": 0.636,
+     "test_risk": 0.05817610062893082,
+     "test_cost": 128.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 419,
+       "n_errors_accepted": 17,
+       "coverage": 0.6914191419141914,
+       "error_rate_accepted": 0.0405727923627685,
+       "target": 0.05544554455445545,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 217,
+       "n_errors_accepted": 20,
+       "coverage": 0.550761421319797,
+       "error_rate_accepted": 0.09216589861751152,
+       "target": 0.20304568527918782,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.0811,
+      "dshot": 0.01,
+      "cal_cov": 0.896,
+      "cal_cost": 228.26666666666668,
+      "test_cov": 0.88,
+      "test_risk": 0.10909090909090909,
+      "test_cost": 254.528,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "M128",
+     "lambda": 0.3253,
+     "dshot": 0.1,
+     "cal_cov": 0.6693333333333333,
+     "cal_cost": 128.0,
+     "test_cov": 0.636,
+     "test_risk": 0.05817610062893082,
+     "test_cost": 128.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 419,
+       "n_errors_accepted": 17,
+       "coverage": 0.6914191419141914,
+       "error_rate_accepted": 0.0405727923627685,
+       "target": 0.05544554455445545,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 217,
+       "n_errors_accepted": 20,
+       "coverage": 0.550761421319797,
+       "error_rate_accepted": 0.09216589861751152,
+       "target": 0.20304568527918782,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.0811,
+      "dshot": 0.01,
+      "cal_cov": 0.896,
+      "cal_cost": 228.26666666666668,
+      "test_cov": 0.88,
+      "test_risk": 0.10909090909090909,
+      "test_cost": 254.528,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 35,
+   "alpha_overall": 0.128,
+   "alpha_class": {
+    "0": 0.06600660066006601,
+    "1": 0.2233502538071066
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 214,
+   "n_certified_overall": 309,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 19,
+    "M64|dshot=0.05": 16,
+    "M64|dshot=0.1": 15,
+    "M128|dshot=0.01": 15,
+    "M128|dshot=0.05": 13,
+    "M128|dshot=0.1": 12,
+    "M256|dshot=0.01": 13,
+    "M256|dshot=0.05": 12,
+    "M256|dshot=0.1": 11,
+    "M512|dshot=0.01": 11,
+    "M512|dshot=0.05": 10,
+    "M512|dshot=0.1": 10,
+    "M1024|dshot=0.01": 10,
+    "M1024|dshot=0.05": 9,
+    "M1024|dshot=0.1": 9,
+    "ladder|dshot=0.01": 11,
+    "ladder|dshot=0.05": 9,
+    "ladder|dshot=0.1": 9
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "M64",
+     "lambda": 0.0505,
+     "dshot": 0.01,
+     "cal_cov": 0.7373333333333333,
+     "cal_cost": 64.0,
+     "test_cov": 0.742,
+     "test_risk": 0.09433962264150944,
+     "test_cost": 64.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 504,
+       "n_errors_accepted": 22,
+       "coverage": 0.8316831683168316,
+       "error_rate_accepted": 0.04365079365079365,
+       "target": 0.06600660066006601,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 238,
+       "n_errors_accepted": 48,
+       "coverage": 0.6040609137055838,
+       "error_rate_accepted": 0.20168067226890757,
+       "target": 0.2233502538071066,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M256",
+      "lambda": 0.0505,
+      "dshot": 0.01,
+      "cal_cov": 0.8613333333333333,
+      "cal_cost": 256.0,
+      "test_cov": 0.86,
+      "test_risk": 0.11976744186046512,
+      "test_cost": 256.0,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "M64",
+     "lambda": 0.0505,
+     "dshot": 0.01,
+     "cal_cov": 0.7373333333333333,
+     "cal_cost": 64.0,
+     "test_cov": 0.742,
+     "test_risk": 0.09433962264150944,
+     "test_cost": 64.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 504,
+       "n_errors_accepted": 22,
+       "coverage": 0.8316831683168316,
+       "error_rate_accepted": 0.04365079365079365,
+       "target": 0.06600660066006601,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 238,
+       "n_errors_accepted": 48,
+       "coverage": 0.6040609137055838,
+       "error_rate_accepted": 0.20168067226890757,
+       "target": 0.2233502538071066,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M256",
+      "lambda": 0.0505,
+      "dshot": 0.01,
+      "cal_cov": 0.8613333333333333,
+      "cal_cost": 256.0,
+      "test_cov": 0.86,
+      "test_risk": 0.11976744186046512,
+      "test_cost": 256.0,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 36,
+   "alpha_overall": 0.10720000000000002,
+   "alpha_class": {
+    "0": 0.060726072607260734,
+    "1": 0.1786802030456853
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 0,
+   "n_certified_overall": 256,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 0,
+    "M64|dshot=0.05": 0,
+    "M64|dshot=0.1": 0,
+    "M128|dshot=0.01": 0,
+    "M128|dshot=0.05": 0,
+    "M128|dshot=0.1": 0,
+    "M256|dshot=0.01": 0,
+    "M256|dshot=0.05": 0,
+    "M256|dshot=0.1": 0,
+    "M512|dshot=0.01": 0,
+    "M512|dshot=0.05": 0,
+    "M512|dshot=0.1": 0,
+    "M1024|dshot=0.01": 0,
+    "M1024|dshot=0.05": 0,
+    "M1024|dshot=0.1": 0,
+    "ladder|dshot=0.01": 0,
+    "ladder|dshot=0.05": 0,
+    "ladder|dshot=0.1": 0
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 0
+   },
+   "by_budget": {
+    "256": {
+     "deployed": false,
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.2337,
+      "dshot": 0.1,
+      "cal_cov": 0.822,
+      "cal_cost": 220.16,
+      "test_cov": 0.788,
+      "test_risk": 0.07106598984771574,
+      "test_cost": 249.792,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": false,
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.2032,
+      "dshot": 0.01,
+      "cal_cov": 0.8253333333333334,
+      "cal_cost": 264.02133333333336,
+      "test_cov": 0.792,
+      "test_risk": 0.07449494949494949,
+      "test_cost": 303.808,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 37,
+   "alpha_overall": 0.10720000000000002,
+   "alpha_class": {
+    "0": 0.07656765676567658,
+    "1": 0.15431472081218275
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 92,
+   "n_certified_overall": 221,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 7,
+    "M64|dshot=0.05": 5,
+    "M64|dshot=0.1": 4,
+    "M128|dshot=0.01": 10,
+    "M128|dshot=0.05": 8,
+    "M128|dshot=0.1": 7,
+    "M256|dshot=0.01": 7,
+    "M256|dshot=0.05": 6,
+    "M256|dshot=0.1": 5,
+    "M512|dshot=0.01": 5,
+    "M512|dshot=0.05": 5,
+    "M512|dshot=0.1": 5,
+    "M1024|dshot=0.01": 3,
+    "M1024|dshot=0.05": 3,
+    "M1024|dshot=0.1": 2,
+    "ladder|dshot=0.01": 4,
+    "ladder|dshot=0.05": 3,
+    "ladder|dshot=0.1": 3
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "M128",
+     "lambda": 0.3253,
+     "dshot": 0.01,
+     "cal_cov": 0.6753333333333333,
+     "cal_cost": 128.0,
+     "test_cov": 0.709,
+     "test_risk": 0.06629055007052186,
+     "test_cost": 128.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 437,
+       "n_errors_accepted": 14,
+       "coverage": 0.7211221122112211,
+       "error_rate_accepted": 0.032036613272311214,
+       "target": 0.07656765676567658,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 272,
+       "n_errors_accepted": 33,
+       "coverage": 0.6903553299492385,
+       "error_rate_accepted": 0.1213235294117647,
+       "target": 0.15431472081218275,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.2642,
+      "dshot": 0.01,
+      "cal_cov": 0.8073333333333333,
+      "cal_cost": 255.31733333333332,
+      "test_cov": 0.819,
+      "test_risk": 0.08302808302808302,
+      "test_cost": 243.328,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "M128",
+     "lambda": 0.3253,
+     "dshot": 0.01,
+     "cal_cov": 0.6753333333333333,
+     "cal_cost": 128.0,
+     "test_cov": 0.709,
+     "test_risk": 0.06629055007052186,
+     "test_cost": 128.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 437,
+       "n_errors_accepted": 14,
+       "coverage": 0.7211221122112211,
+       "error_rate_accepted": 0.032036613272311214,
+       "target": 0.07656765676567658,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 272,
+       "n_errors_accepted": 33,
+       "coverage": 0.6903553299492385,
+       "error_rate_accepted": 0.1213235294117647,
+       "target": 0.15431472081218275,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.2642,
+      "dshot": 0.01,
+      "cal_cov": 0.8073333333333333,
+      "cal_cost": 255.31733333333332,
+      "test_cov": 0.819,
+      "test_risk": 0.08302808302808302,
+      "test_cost": 243.328,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 38,
+   "alpha_overall": 0.10400000000000001,
+   "alpha_class": {
+    "0": 0.06600660066006601,
+    "1": 0.16243654822335027
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 37,
+   "n_certified_overall": 213,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 1,
+    "M64|dshot=0.05": 0,
+    "M64|dshot=0.1": 0,
+    "M128|dshot=0.01": 3,
+    "M128|dshot=0.05": 1,
+    "M128|dshot=0.1": 3,
+    "M256|dshot=0.01": 5,
+    "M256|dshot=0.05": 4,
+    "M256|dshot=0.1": 3,
+    "M512|dshot=0.01": 2,
+    "M512|dshot=0.05": 1,
+    "M512|dshot=0.1": 5,
+    "M1024|dshot=0.01": 1,
+    "M1024|dshot=0.05": 1,
+    "M1024|dshot=0.1": 0,
+    "ladder|dshot=0.01": 2,
+    "ladder|dshot=0.05": 1,
+    "ladder|dshot=0.1": 4
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "ladder",
+     "lambda": 0.5084,
+     "dshot": 0.1,
+     "cal_cov": 0.664,
+     "cal_cost": 235.43466666666666,
+     "test_cov": 0.646,
+     "test_risk": 0.0696594427244582,
+     "test_cost": 236.416,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 400,
+       "n_errors_accepted": 20,
+       "coverage": 0.6600660066006601,
+       "error_rate_accepted": 0.05,
+       "target": 0.06600660066006601,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 246,
+       "n_errors_accepted": 25,
+       "coverage": 0.6243654822335025,
+       "error_rate_accepted": 0.1016260162601626,
+       "target": 0.16243654822335027,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M256",
+      "lambda": 0.2642,
+      "dshot": 0.05,
+      "cal_cov": 0.7833333333333333,
+      "cal_cost": 256.0,
+      "test_cov": 0.778,
+      "test_risk": 0.07840616966580977,
+      "test_cost": 256.0,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "M512",
+     "lambda": 0.4779,
+     "dshot": 0.1,
+     "cal_cov": 0.6813333333333333,
+     "cal_cost": 512.0,
+     "test_cov": 0.665,
+     "test_risk": 0.06917293233082707,
+     "test_cost": 512.0,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 414,
+       "n_errors_accepted": 20,
+       "coverage": 0.6831683168316832,
+       "error_rate_accepted": 0.04830917874396135,
+       "target": 0.06600660066006601,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 251,
+       "n_errors_accepted": 26,
+       "coverage": 0.6370558375634517,
+       "error_rate_accepted": 0.10358565737051793,
+       "target": 0.16243654822335027,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M1024",
+      "lambda": 0.2947,
+      "dshot": 0.01,
+      "cal_cov": 0.7973333333333333,
+      "cal_cost": 1024.0,
+      "test_cov": 0.789,
+      "test_risk": 0.07858048162230671,
+      "test_cost": 1024.0,
+      "held": true
+     }
+    }
+   }
+  },
+  {
+   "seed": 39,
+   "alpha_overall": 0.1152,
+   "alpha_class": {
+    "0": 0.08184818481848186,
+    "1": 0.16649746192893403
+   },
+   "alpha_zero_class": false,
+   "n_cal": 1500,
+   "n_cal_class": {
+    "0": 909,
+    "1": 591
+   },
+   "n_test": 1000,
+   "n_test_class": {
+    "0": 606,
+    "1": 394
+   },
+   "n_certified_class": 227,
+   "n_certified_overall": 283,
+   "chain_prefix_len_class": {
+    "M64|dshot=0.01": 20,
+    "M64|dshot=0.05": 17,
+    "M64|dshot=0.1": 16,
+    "M128|dshot=0.01": 15,
+    "M128|dshot=0.05": 14,
+    "M128|dshot=0.1": 13,
+    "M256|dshot=0.01": 14,
+    "M256|dshot=0.05": 12,
+    "M256|dshot=0.1": 12,
+    "M512|dshot=0.01": 11,
+    "M512|dshot=0.05": 10,
+    "M512|dshot=0.1": 10,
+    "M1024|dshot=0.01": 11,
+    "M1024|dshot=0.05": 9,
+    "M1024|dshot=0.1": 10,
+    "ladder|dshot=0.01": 11,
+    "ladder|dshot=0.05": 11,
+    "ladder|dshot=0.1": 11
+   },
+   "checks": {
+    "overall_path_equals_stored_S8_max_abs_diff": 0.0,
+    "class_counts_sum_to_totals": true,
+    "test_decisions_equal_select_and_deploy_cells": 2
+   },
+   "by_budget": {
+    "256": {
+     "deployed": true,
+     "policy": "ladder",
+     "lambda": 0.2947,
+     "dshot": 0.1,
+     "cal_cov": 0.8113333333333334,
+     "cal_cost": 213.46133333333333,
+     "test_cov": 0.782,
+     "test_risk": 0.0792838874680307,
+     "test_cost": 234.496,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 498,
+       "n_errors_accepted": 23,
+       "coverage": 0.8217821782178217,
+       "error_rate_accepted": 0.04618473895582329,
+       "target": 0.08184818481848186,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 284,
+       "n_errors_accepted": 39,
+       "coverage": 0.7208121827411168,
+       "error_rate_accepted": 0.13732394366197184,
+       "target": 0.16649746192893403,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "ladder",
+      "lambda": 0.1726,
+      "dshot": 0.01,
+      "cal_cov": 0.8653333333333333,
+      "cal_cost": 236.33066666666667,
+      "test_cov": 0.834,
+      "test_risk": 0.08872901678657075,
+      "test_cost": 258.368,
+      "held": true
+     }
+    },
+    "1024": {
+     "deployed": true,
+     "policy": "ladder",
+     "lambda": 0.2947,
+     "dshot": 0.1,
+     "cal_cov": 0.8113333333333334,
+     "cal_cost": 213.46133333333333,
+     "test_cov": 0.782,
+     "test_risk": 0.0792838874680307,
+     "test_cost": 234.496,
+     "test_risk_held_overall_target": true,
+     "class": {
+      "0": {
+       "n": 606,
+       "n_accepted": 498,
+       "n_errors_accepted": 23,
+       "coverage": 0.8217821782178217,
+       "error_rate_accepted": 0.04618473895582329,
+       "target": 0.08184818481848186,
+       "exceeds_target": false
+      },
+      "1": {
+       "n": 394,
+       "n_accepted": 284,
+       "n_errors_accepted": 39,
+       "coverage": 0.7208121827411168,
+       "error_rate_accepted": 0.13732394366197184,
+       "target": 0.16649746192893403,
+       "exceeds_target": false
+      }
+     },
+     "overall_cert": {
+      "policy": "M512",
+      "lambda": 0.1421,
+      "dshot": 0.01,
+      "cal_cov": 0.8673333333333333,
+      "cal_cost": 512.0,
+      "test_cov": 0.843,
+      "test_risk": 0.08896797153024912,
+      "test_cost": 512.0,
+      "held": true
+     }
+    }
+   }
+  }
+ ]
+}

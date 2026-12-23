@@ -1,0 +1,54 @@
+====================================================================================================
+[2026-11-14T13:12:32] cc_a1_fixed_sequence.py --mode main --tag sb_ts
+====================================================================================================
+A1 main [sb_ts] 20 seeds | primary: 18 chains, lambda descending, level delta/18 = 5.556e-03 | Bonferroni delta/360 = 2.778e-04 | alpha = 0.8 x dev error
+  seed  0 alpha=0.1024  certified: primary 224  bonferroni 182  dev_order 222  (min cal p 4.862e-10)
+  seed  1 alpha=0.1072  certified: primary 196  bonferroni 143  dev_order 190  (min cal p 8.459e-09)
+  seed 10 alpha=0.1248  certified: primary 360  bonferroni 351  dev_order 360  (min cal p 1.378e-17)
+  seed 11 alpha=0.1248  certified: primary 288  bonferroni 255  dev_order 287  (min cal p 2.425e-16)
+  seed 12 alpha=0.1104  certified: primary 176  bonferroni 133  dev_order 173  (min cal p 2.732e-08)
+  seed 13 alpha=0.1136  certified: primary 229  bonferroni 192  dev_order 225  (min cal p 5.333e-14)
+  seed 14 alpha=0.1104  certified: primary 191  bonferroni 161  dev_order 187  (min cal p 8.468e-11)
+  seed 15 alpha=0.1168  certified: primary 303  bonferroni 259  dev_order 303  (min cal p 1.664e-13)
+  seed 16 alpha=0.1120  certified: primary 268  bonferroni 242  dev_order 256  (min cal p 8.461e-12)
+  seed 17 alpha=0.1216  certified: primary 298  bonferroni 258  dev_order 298  (min cal p 1.046e-15)
+  seed 18 alpha=0.1168  certified: primary 332  bonferroni 301  dev_order 332  (min cal p 1.174e-12)
+  seed 19 alpha=0.0928  certified: primary 224  bonferroni 170  dev_order 208  (min cal p 9.222e-12)
+  seed  2 alpha=0.1104  certified: primary 216  bonferroni 167  dev_order 206  (min cal p 3.551e-10)
+  seed  3 alpha=0.1136  certified: primary 270  bonferroni 226  dev_order 259  (min cal p 2.649e-13)
+  seed  4 alpha=0.1216  certified: primary 304  bonferroni 273  dev_order 303  (min cal p 4.393e-13)
+  seed  5 alpha=0.0928  certified: primary  41  bonferroni   9  dev_order   1  (min cal p 3.169e-05)
+  seed  6 alpha=0.1088  certified: primary 271  bonferroni 230  dev_order 271  (min cal p 3.693e-15)
+  seed  7 alpha=0.1072  certified: primary 188  bonferroni 130  dev_order 181  (min cal p 9.479e-08)
+  seed  8 alpha=0.1056  certified: primary 278  bonferroni 244  dev_order 276  (min cal p 1.121e-10)
+  seed  9 alpha=0.1104  certified: primary 233  bonferroni 204  dev_order 227  (min cal p 2.359e-17)
+
+certified seeds: primary 20/20  bonferroni 20/20  dev_order 20/20
+mean certified configurations per seed: primary 244.5  bonferroni 206.5  dev_order 238.2
+
+[primary]     B |                         selection counts |    cov    risk    cost   held
+             64 |                                   M64:20 |  0.789  0.0858    64.0  18/20
+            128 |                           M128:12, M64:8 |  0.800  0.0877   102.4  19/20
+            256 |          ladder:7, M256:6, M64:4, M128:3 |  0.815  0.0912   180.8  18/20
+            512 |  ladder:7, M512:5, M256:4, M64:3, M128:1 |  0.816  0.0908   279.9  18/20
+           1024 | ladder:6, M1024:4, M512:3, M64:3, M256:3, M128:1 |  0.818  0.0915   411.9  18/20
+
+[bonferroni]     B |                         selection counts |    cov    risk    cost   held
+             64 |                                   M64:20 |  0.740  0.0778    64.0  20/20
+            128 |                           M128:15, M64:5 |  0.758  0.0811   112.0  19/20
+            256 |         ladder:10, M256:5, M64:3, M128:2 |  0.769  0.0820   198.9  20/20
+            512 |  ladder:8, M512:5, M256:4, M64:2, M128:1 |  0.771  0.0822   289.3  20/20
+           1024 | M1024:8, ladder:4, M256:3, M512:3, M64:2 |  0.774  0.0820   581.4  20/20
+
+[dev_order]     B |                         selection counts |    cov    risk    cost   held
+             64 |                                   M64:19 |  0.801  0.0870    64.0  17/19
+            128 |                           M128:12, M64:7 |  0.812  0.0886   104.4  18/19
+            256 |          ladder:7, M256:7, M64:4, M128:1 |  0.828  0.0924   190.3  17/19
+            512 |          ladder:6, M512:5, M256:5, M64:3 |  0.829  0.0919   283.4  17/19
+           1024 | ladder:5, M1024:5, M256:4, M512:3, M64:3 |  0.817  0.0911   452.5  18/20
+
+V1 inside main: Bonferroni rows match cc_e1_joint_grid_sb_ts.json: True
+
+this tag: primary certified seeds 20 >= Bonferroni 20: True
+wrote C:\AIMLAB\projects\QuantumSelective\results\cc_a1_fixed_sequence_sb_ts.json
+

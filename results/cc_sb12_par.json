@@ -1,0 +1,2337 @@
+{
+  "provenance": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "torch": "2.13.0+cu126",
+    "pennylane": "0.45.1",
+    "sklearn": "1.9.0",
+    "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+  },
+  "n_qubits": 12,
+  "dataset": "spambase",
+  "readout": "parity",
+  "schema_version": "readout-v1",
+  "complete": true,
+  "runs": [
+    {
+      "seed": 0,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 0,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.44018446209802187
+      },
+      "elapsed": 1995.3,
+      "timing_sec": {
+        "train": 1969.6,
+        "forward": 10.8
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8333668392219933,
+        "selected_step": 100,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5438478488854037,
+          "dev_bacc": 0.7814662176877587
+        },
+        {
+          "step": 40,
+          "loss": 0.4973743812327654,
+          "dev_bacc": 0.8081117756445695
+        },
+        {
+          "step": 60,
+          "loss": 0.4748853638875127,
+          "dev_bacc": 0.7961836792816337
+        },
+        {
+          "step": 80,
+          "loss": 0.4754215526456396,
+          "dev_bacc": 0.8139501767435626
+        },
+        {
+          "step": 100,
+          "loss": 0.4773782209844002,
+          "dev_bacc": 0.8333668392219933
+        },
+        {
+          "step": 120,
+          "loss": 0.48518690481807636,
+          "dev_bacc": 0.8224522959910204
+        },
+        {
+          "step": 140,
+          "loss": 0.48083080287468116,
+          "dev_bacc": 0.7918697961166674
+        },
+        {
+          "step": 160,
+          "loss": 0.46530437011419273,
+          "dev_bacc": 0.7739776515722638
+        },
+        {
+          "step": 180,
+          "loss": 0.47563230649760846,
+          "dev_bacc": 0.8332411921395184
+        },
+        {
+          "step": 200,
+          "loss": 0.4699091778466845,
+          "dev_bacc": 0.7875559129517012
+        },
+        {
+          "step": 220,
+          "loss": 0.46701907552168714,
+          "dev_bacc": 0.8265148849910372
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.847,
+        "test_bacc": 0.8275912616642375,
+        "cal_acc": 0.8433333333333334,
+        "cal_bacc": 0.8195344915202181
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.906,
+          "test_bacc": 0.8944732036655443,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.931,
+          "test_bacc": 0.9253111859409291,
+          "n_params": 541
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed0.npz"
+    },
+    {
+      "seed": 1,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 1,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.4357148542396836
+      },
+      "elapsed": 2537.1,
+      "timing_sec": {
+        "train": 2512.9,
+        "forward": 11.4
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8023990216280511,
+        "selected_step": 120,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5543071707624229,
+          "dev_bacc": 0.7537987301268199
+        },
+        {
+          "step": 40,
+          "loss": 0.4898500910145486,
+          "dev_bacc": 0.788184148364075
+        },
+        {
+          "step": 60,
+          "loss": 0.47963919298137525,
+          "dev_bacc": 0.8008745036940242
+        },
+        {
+          "step": 80,
+          "loss": 0.47183816944985574,
+          "dev_bacc": 0.8022733745455763
+        },
+        {
+          "step": 100,
+          "loss": 0.4708024300460007,
+          "dev_bacc": 0.7990986915950478
+        },
+        {
+          "step": 120,
+          "loss": 0.4669759488351552,
+          "dev_bacc": 0.8023990216280511
+        },
+        {
+          "step": 140,
+          "loss": 0.45622164038841007,
+          "dev_bacc": 0.7930089963311052
+        },
+        {
+          "step": 160,
+          "loss": 0.47041937340580775,
+          "dev_bacc": 0.7964349734465832
+        },
+        {
+          "step": 180,
+          "loss": 0.4606422908957962,
+          "dev_bacc": 0.79313464341358
+        },
+        {
+          "step": 200,
+          "loss": 0.4624602424195973,
+          "dev_bacc": 0.7998609505620613
+        },
+        {
+          "step": 220,
+          "loss": 0.4681708193670435,
+          "dev_bacc": 0.7990986915950478
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.842,
+        "test_bacc": 0.8185823658507982,
+        "cal_acc": 0.828,
+        "cal_bacc": 0.8030356335125899
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.898,
+          "test_bacc": 0.8878725435995376,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.917,
+          "test_bacc": 0.9102084066274647,
+          "n_params": 556
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed1.npz"
+    },
+    {
+      "seed": 2,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 2,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.433546179062528
+      },
+      "elapsed": 1818.1,
+      "timing_sec": {
+        "train": 1798.4,
+        "forward": 9.7
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8280394029250641,
+        "selected_step": 100,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5984685202479529,
+          "dev_bacc": 0.5400981722537737
+        },
+        {
+          "step": 40,
+          "loss": 0.5001899342746483,
+          "dev_bacc": 0.7567221189123988
+        },
+        {
+          "step": 60,
+          "loss": 0.46637460159898253,
+          "dev_bacc": 0.7780402405722806
+        },
+        {
+          "step": 80,
+          "loss": 0.45696913221898056,
+          "dev_bacc": 0.7874302658692265
+        },
+        {
+          "step": 100,
+          "loss": 0.44605777461278423,
+          "dev_bacc": 0.8280394029250641
+        },
+        {
+          "step": 120,
+          "loss": 0.43794671502927274,
+          "dev_bacc": 0.7992327151496876
+        },
+        {
+          "step": 140,
+          "loss": 0.4446602312194786,
+          "dev_bacc": 0.7762644284733042
+        },
+        {
+          "step": 160,
+          "loss": 0.4372165231532517,
+          "dev_bacc": 0.7941565730177078
+        },
+        {
+          "step": 180,
+          "loss": 0.4453397737851622,
+          "dev_bacc": 0.816236953644603
+        },
+        {
+          "step": 200,
+          "loss": 0.441287853310527,
+          "dev_bacc": 0.7771523345227924
+        },
+        {
+          "step": 220,
+          "loss": 0.45114625494414784,
+          "dev_bacc": 0.8102729054631351
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.839,
+        "test_bacc": 0.8156631653013018,
+        "cal_acc": 0.8433333333333334,
+        "cal_bacc": 0.8204223975697063
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.873,
+          "test_bacc": 0.857922467373641,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.906,
+          "test_bacc": 0.8984687808882411,
+          "n_params": 565
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed2.npz"
+    },
+    {
+      "seed": 3,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 3,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.4402534476471278
+      },
+      "elapsed": 1827.4,
+      "timing_sec": {
+        "train": 1796.8,
+        "forward": 14.1
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8056993516610544,
+        "selected_step": 180,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5754360903471601,
+          "dev_bacc": 0.658625253388283
+        },
+        {
+          "step": 40,
+          "loss": 0.4452217669150568,
+          "dev_bacc": 0.7633144025062405
+        },
+        {
+          "step": 60,
+          "loss": 0.43223044081371065,
+          "dev_bacc": 0.7820944531001324
+        },
+        {
+          "step": 80,
+          "loss": 0.42918862967692745,
+          "dev_bacc": 0.7706773215392606
+        },
+        {
+          "step": 100,
+          "loss": 0.42427076551143467,
+          "dev_bacc": 0.7912331842321287
+        },
+        {
+          "step": 120,
+          "loss": 0.42471478651415817,
+          "dev_bacc": 0.7946591613476068
+        },
+        {
+          "step": 140,
+          "loss": 0.4140552652402147,
+          "dev_bacc": 0.7996096563971118
+        },
+        {
+          "step": 160,
+          "loss": 0.38467834855107064,
+          "dev_bacc": 0.7879328541991255
+        },
+        {
+          "step": 180,
+          "loss": 0.40668761237538475,
+          "dev_bacc": 0.8056993516610544
+        },
+        {
+          "step": 200,
+          "loss": 0.39633309244189385,
+          "dev_bacc": 0.8040491866445527
+        },
+        {
+          "step": 220,
+          "loss": 0.3995798944365396,
+          "dev_bacc": 0.8048114456115663
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.844,
+        "test_bacc": 0.8184567187683236,
+        "cal_acc": 0.8473333333333334,
+        "cal_bacc": 0.8278662891669877
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.878,
+          "test_bacc": 0.8598281147911746,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.917,
+          "test_bacc": 0.9075446884790002,
+          "n_params": 526
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed3.npz"
+    },
+    {
+      "seed": 4,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 4,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.43455683577119114
+      },
+      "elapsed": 1909.9,
+      "timing_sec": {
+        "train": 1892.3,
+        "forward": 8.6
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8364158750900471,
+        "selected_step": 200,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5941324004300409,
+          "dev_bacc": 0.5914878289859442
+        },
+        {
+          "step": 40,
+          "loss": 0.5038078058642188,
+          "dev_bacc": 0.753673083044345
+        },
+        {
+          "step": 60,
+          "loss": 0.4848738127942533,
+          "dev_bacc": 0.7579869662093113
+        },
+        {
+          "step": 80,
+          "loss": 0.4881066104296855,
+          "dev_bacc": 0.7808296058032199
+        },
+        {
+          "step": 100,
+          "loss": 0.47444901507208753,
+          "dev_bacc": 0.7867936539846878
+        },
+        {
+          "step": 120,
+          "loss": 0.45073192908898124,
+          "dev_bacc": 0.8069725754301318
+        },
+        {
+          "step": 140,
+          "loss": 0.4532780257584352,
+          "dev_bacc": 0.8136988825786132
+        },
+        {
+          "step": 160,
+          "loss": 0.4497888164453703,
+          "dev_bacc": 0.8220753547435962
+        },
+        {
+          "step": 180,
+          "loss": 0.4422697255011919,
+          "dev_bacc": 0.805959022298169
+        },
+        {
+          "step": 200,
+          "loss": 0.4335109465196376,
+          "dev_bacc": 0.8364158750900471
+        },
+        {
+          "step": 220,
+          "loss": 0.42615799403069937,
+          "dev_bacc": 0.8025330451826909
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.833,
+        "test_bacc": 0.8067170930290999,
+        "cal_acc": 0.866,
+        "cal_bacc": 0.8447476727368168
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.877,
+          "test_bacc": 0.860334891357156,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.886,
+          "test_bacc": 0.874863882327319,
+          "n_params": 558
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed4.npz"
+    },
+    {
+      "seed": 5,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 5,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.4216020853339155
+      },
+      "elapsed": 1568.9,
+      "timing_sec": {
+        "train": 1552.8,
+        "forward": 8.0
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8342547452714815,
+        "selected_step": 60,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5618627776492415,
+          "dev_bacc": 0.6918714714111005
+        },
+        {
+          "step": 40,
+          "loss": 0.4760031090494832,
+          "dev_bacc": 0.787681560034176
+        },
+        {
+          "step": 60,
+          "loss": 0.4816785939290458,
+          "dev_bacc": 0.8342547452714815
+        },
+        {
+          "step": 80,
+          "loss": 0.4738950467294926,
+          "dev_bacc": 0.8164882478095525
+        },
+        {
+          "step": 100,
+          "loss": 0.46640783746396364,
+          "dev_bacc": 0.8224522959910204
+        },
+        {
+          "step": 120,
+          "loss": 0.4439953685554876,
+          "dev_bacc": 0.8265148849910372
+        },
+        {
+          "step": 140,
+          "loss": 0.4423829516209027,
+          "dev_bacc": 0.8121743646445863
+        },
+        {
+          "step": 160,
+          "loss": 0.44444889841872154,
+          "dev_bacc": 0.7963093263641086
+        },
+        {
+          "step": 180,
+          "loss": 0.4342339099348694,
+          "dev_bacc": 0.7988473974300984
+        },
+        {
+          "step": 200,
+          "loss": 0.440052607971842,
+          "dev_bacc": 0.8072238695950813
+        },
+        {
+          "step": 220,
+          "loss": 0.44070638182977273,
+          "dev_bacc": 0.7944078671826573
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.825,
+        "test_bacc": 0.7965648087651405,
+        "cal_acc": 0.8206666666666667,
+        "cal_bacc": 0.7928414668878054
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.904,
+          "test_bacc": 0.8945988507480189,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.919,
+          "test_bacc": 0.9136343837429428,
+          "n_params": 489
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed5.npz"
+    },
+    {
+      "seed": 6,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 6,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.44261177653093564
+      },
+      "elapsed": 1519.3,
+      "timing_sec": {
+        "train": 1502.9,
+        "forward": 8.2
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8381916871890234,
+        "selected_step": 180,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6074145643462964,
+          "dev_bacc": 0.6170025632004825
+        },
+        {
+          "step": 40,
+          "loss": 0.5200709284538032,
+          "dev_bacc": 0.8229632607930844
+        },
+        {
+          "step": 60,
+          "loss": 0.4896848396337627,
+          "dev_bacc": 0.817250506776566
+        },
+        {
+          "step": 80,
+          "loss": 0.4740442300550448,
+          "dev_bacc": 0.8148380827930508
+        },
+        {
+          "step": 100,
+          "loss": 0.47232257205860995,
+          "dev_bacc": 0.8367928163374714
+        },
+        {
+          "step": 120,
+          "loss": 0.4626444238280469,
+          "dev_bacc": 0.8291786031395018
+        },
+        {
+          "step": 140,
+          "loss": 0.4720106373793022,
+          "dev_bacc": 0.8299408621065152
+        },
+        {
+          "step": 160,
+          "loss": 0.46568350077640214,
+          "dev_bacc": 0.8357792632055083
+        },
+        {
+          "step": 180,
+          "loss": 0.4719715731432944,
+          "dev_bacc": 0.8381916871890234
+        },
+        {
+          "step": 200,
+          "loss": 0.4548712154034336,
+          "dev_bacc": 0.8341290981890067
+        },
+        {
+          "step": 220,
+          "loss": 0.4614832891470457,
+          "dev_bacc": 0.8300665091889899
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.822,
+        "test_bacc": 0.7954214203146204,
+        "cal_acc": 0.8473333333333334,
+        "cal_bacc": 0.8234267589195468
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.885,
+          "test_bacc": 0.87315089376958,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.911,
+          "test_bacc": 0.9048139585532158,
+          "n_params": 520
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed6.npz"
+    },
+    {
+      "seed": 7,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 7,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.434467806515415
+      },
+      "elapsed": 1522.2,
+      "timing_sec": {
+        "train": 1505.9,
+        "forward": 8.1
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8227035901559698,
+        "selected_step": 80,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5913715970165491,
+          "dev_bacc": 0.6408587559263541
+        },
+        {
+          "step": 40,
+          "loss": 0.4576556324221354,
+          "dev_bacc": 0.817250506776566
+        },
+        {
+          "step": 60,
+          "loss": 0.4144555972223617,
+          "dev_bacc": 0.8139501767435626
+        },
+        {
+          "step": 80,
+          "loss": 0.43005777056374367,
+          "dev_bacc": 0.8227035901559698
+        },
+        {
+          "step": 100,
+          "loss": 0.4139267859813021,
+          "dev_bacc": 0.8200398720075053
+        },
+        {
+          "step": 120,
+          "loss": 0.4077414185825068,
+          "dev_bacc": 0.812300011727061
+        },
+        {
+          "step": 140,
+          "loss": 0.4197961123012626,
+          "dev_bacc": 0.8098875877435459
+        },
+        {
+          "step": 160,
+          "loss": 0.41080418396765306,
+          "dev_bacc": 0.8140758238260375
+        },
+        {
+          "step": 180,
+          "loss": 0.4169448458281973,
+          "dev_bacc": 0.816739541974502
+        },
+        {
+          "step": 200,
+          "loss": 0.4152825641200445,
+          "dev_bacc": 0.8045601514466167
+        },
+        {
+          "step": 220,
+          "loss": 0.41310197537312215,
+          "dev_bacc": 0.8206764838920441
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.845,
+        "test_bacc": 0.8357080631921061,
+        "cal_acc": 0.856,
+        "cal_bacc": 0.8444880020997023
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.888,
+          "test_bacc": 0.8765140473438207,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.905,
+          "test_bacc": 0.8980876514047345,
+          "n_params": 507
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed7.npz"
+    },
+    {
+      "seed": 8,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 8,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.4263726562732492
+      },
+      "elapsed": 1515.0,
+      "timing_sec": {
+        "train": 1498.6,
+        "forward": 8.1
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8131879177765493,
+        "selected_step": 120,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6067258269044055,
+          "dev_bacc": 0.5861603926890151
+        },
+        {
+          "step": 40,
+          "loss": 0.5028906792757017,
+          "dev_bacc": 0.7902196311001659
+        },
+        {
+          "step": 60,
+          "loss": 0.4926427613038611,
+          "dev_bacc": 0.79313464341358
+        },
+        {
+          "step": 80,
+          "loss": 0.4708723660565078,
+          "dev_bacc": 0.7956727144795698
+        },
+        {
+          "step": 100,
+          "loss": 0.4716197759538037,
+          "dev_bacc": 0.8016367626610377
+        },
+        {
+          "step": 120,
+          "loss": 0.4734269574427001,
+          "dev_bacc": 0.8131879177765493
+        },
+        {
+          "step": 140,
+          "loss": 0.46673232560399114,
+          "dev_bacc": 0.8120487175621116
+        },
+        {
+          "step": 160,
+          "loss": 0.4638712065516894,
+          "dev_bacc": 0.8097619406610712
+        },
+        {
+          "step": 180,
+          "loss": 0.46363164270764845,
+          "dev_bacc": 0.8055737045785797
+        },
+        {
+          "step": 200,
+          "loss": 0.4621224515118186,
+          "dev_bacc": 0.7954214203146204
+        },
+        {
+          "step": 220,
+          "loss": 0.45722383964708085,
+          "dev_bacc": 0.7894573721331524
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.847,
+        "test_bacc": 0.8267033556147493,
+        "cal_acc": 0.8386666666666667,
+        "cal_bacc": 0.8156841064817142
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.878,
+          "test_bacc": 0.8642676450386155,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.898,
+          "test_bacc": 0.8923120738469785,
+          "n_params": 561
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed8.npz"
+    },
+    {
+      "seed": 9,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 9,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.44179795114583276
+      },
+      "elapsed": 1512.0,
+      "timing_sec": {
+        "train": 1495.6,
+        "forward": 8.1
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8095106464961217,
+        "selected_step": 220,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5544317580943188,
+          "dev_bacc": 0.7381933624834565
+        },
+        {
+          "step": 40,
+          "loss": 0.5022246343634746,
+          "dev_bacc": 0.7985961032651488
+        },
+        {
+          "step": 60,
+          "loss": 0.4885612670830869,
+          "dev_bacc": 0.7907305959022298
+        },
+        {
+          "step": 80,
+          "loss": 0.4797667879103969,
+          "dev_bacc": 0.7855288066877755
+        },
+        {
+          "step": 100,
+          "loss": 0.47544250681426503,
+          "dev_bacc": 0.7879412306712905
+        },
+        {
+          "step": 120,
+          "loss": 0.4675412498345162,
+          "dev_bacc": 0.7893317250506777
+        },
+        {
+          "step": 140,
+          "loss": 0.4649667230931272,
+          "dev_bacc": 0.7917441490341928
+        },
+        {
+          "step": 160,
+          "loss": 0.45638846623065155,
+          "dev_bacc": 0.7942822201001827
+        },
+        {
+          "step": 180,
+          "loss": 0.4503435712736379,
+          "dev_bacc": 0.8008828801661892
+        },
+        {
+          "step": 200,
+          "loss": 0.45997944983636463,
+          "dev_bacc": 0.804434504364142
+        },
+        {
+          "step": 220,
+          "loss": 0.4534231870532785,
+          "dev_bacc": 0.8095106464961217
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.857,
+        "test_bacc": 0.8362860397714899,
+        "cal_acc": 0.856,
+        "cal_bacc": 0.8341290981890067
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.88,
+          "test_bacc": 0.8663617630798612,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.899,
+          "test_bacc": 0.8886976261077885,
+          "n_params": 539
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed9.npz"
+    },
+    {
+      "seed": 10,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 10,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.43389540414133915
+      },
+      "elapsed": 1515.5,
+      "timing_sec": {
+        "train": 1499.0,
+        "forward": 8.2
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.7450453167144127,
+        "selected_step": 220,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6221066007329459,
+          "dev_bacc": 0.5472014206496791
+        },
+        {
+          "step": 40,
+          "loss": 0.5508964395200658,
+          "dev_bacc": 0.6843829052956057
+        },
+        {
+          "step": 60,
+          "loss": 0.5389687055497608,
+          "dev_bacc": 0.7425072456484227
+        },
+        {
+          "step": 80,
+          "loss": 0.5201001955429541,
+          "dev_bacc": 0.7102745807575681
+        },
+        {
+          "step": 100,
+          "loss": 0.5212605507141017,
+          "dev_bacc": 0.7399691745824328
+        },
+        {
+          "step": 120,
+          "loss": 0.5215048239311865,
+          "dev_bacc": 0.6959340604111173
+        },
+        {
+          "step": 140,
+          "loss": 0.5242128138494071,
+          "dev_bacc": 0.7425072456484227
+        },
+        {
+          "step": 160,
+          "loss": 0.5187004589847583,
+          "dev_bacc": 0.7051984386255885
+        },
+        {
+          "step": 180,
+          "loss": 0.5199694270033293,
+          "dev_bacc": 0.7289289842689852
+        },
+        {
+          "step": 200,
+          "loss": 0.5186322654465607,
+          "dev_bacc": 0.728041078219497
+        },
+        {
+          "step": 220,
+          "loss": 0.5232474565889134,
+          "dev_bacc": 0.7450453167144127
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.791,
+        "test_bacc": 0.7503099294701043,
+        "cal_acc": 0.8066666666666666,
+        "cal_bacc": 0.7688596270794592
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.884,
+          "test_bacc": 0.8709939521870969,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.903,
+          "test_bacc": 0.8968814394129769,
+          "n_params": 540
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed10.npz"
+    },
+    {
+      "seed": 11,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 11,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.41333257893747244
+      },
+      "elapsed": 1512.8,
+      "timing_sec": {
+        "train": 1496.3,
+        "forward": 8.2
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8376807223869596,
+        "selected_step": 80,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.4951702285572075,
+          "dev_bacc": 0.8022733745455763
+        },
+        {
+          "step": 40,
+          "loss": 0.4618924357550839,
+          "dev_bacc": 0.8125513058920105
+        },
+        {
+          "step": 60,
+          "loss": 0.4488656523114837,
+          "dev_bacc": 0.8351426513209697
+        },
+        {
+          "step": 80,
+          "loss": 0.4375832689567085,
+          "dev_bacc": 0.8376807223869596
+        },
+        {
+          "step": 100,
+          "loss": 0.4379956454841994,
+          "dev_bacc": 0.8209277780569935
+        },
+        {
+          "step": 120,
+          "loss": 0.42459642605658693,
+          "dev_bacc": 0.8185153540734784
+        },
+        {
+          "step": 140,
+          "loss": 0.4140533500786482,
+          "dev_bacc": 0.8277797322879497
+        },
+        {
+          "step": 160,
+          "loss": 0.418297962547022,
+          "dev_bacc": 0.8200398720075053
+        },
+        {
+          "step": 180,
+          "loss": 0.4122651806542253,
+          "dev_bacc": 0.8115377527600476
+        },
+        {
+          "step": 200,
+          "loss": 0.42618320963235634,
+          "dev_bacc": 0.8276540852054748
+        },
+        {
+          "step": 220,
+          "loss": 0.40500119097782106,
+          "dev_bacc": 0.8310800623209529
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.861,
+        "test_bacc": 0.84358194702719,
+        "cal_acc": 0.8426666666666667,
+        "cal_bacc": 0.8219441233463447
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.896,
+          "test_bacc": 0.8800070362366186,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.921,
+          "test_bacc": 0.9135087366604681,
+          "n_params": 558
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed11.npz"
+    },
+    {
+      "seed": 12,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 12,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.4354947840062654
+      },
+      "elapsed": 1512.8,
+      "timing_sec": {
+        "train": 1495.9,
+        "forward": 8.6
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.824102461007522,
+        "selected_step": 120,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5709047167058773,
+          "dev_bacc": 0.6925080832956392
+        },
+        {
+          "step": 40,
+          "loss": 0.48664421589697787,
+          "dev_bacc": 0.7703003802918363
+        },
+        {
+          "step": 60,
+          "loss": 0.4532080279290738,
+          "dev_bacc": 0.804434504364142
+        },
+        {
+          "step": 80,
+          "loss": 0.4460863246350362,
+          "dev_bacc": 0.8129366236115997
+        },
+        {
+          "step": 100,
+          "loss": 0.43785171216192026,
+          "dev_bacc": 0.7993583622321623
+        },
+        {
+          "step": 120,
+          "loss": 0.45349341572229585,
+          "dev_bacc": 0.824102461007522
+        },
+        {
+          "step": 140,
+          "loss": 0.43928898592866816,
+          "dev_bacc": 0.804434504364142
+        },
+        {
+          "step": 160,
+          "loss": 0.43803469114493665,
+          "dev_bacc": 0.8214387428590575
+        },
+        {
+          "step": 180,
+          "loss": 0.4358382890883515,
+          "dev_bacc": 0.8171248596940912
+        },
+        {
+          "step": 200,
+          "loss": 0.437857604158161,
+          "dev_bacc": 0.8120487175621116
+        },
+        {
+          "step": 220,
+          "loss": 0.43115270925170623,
+          "dev_bacc": 0.80786048147962
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.852,
+        "test_bacc": 0.8357122514281885,
+        "cal_acc": 0.8406666666666667,
+        "cal_bacc": 0.822661707795145
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.888,
+          "test_bacc": 0.8751821882695885,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.898,
+          "test_bacc": 0.8883164966242817,
+          "n_params": 542
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed12.npz"
+    },
+    {
+      "seed": 13,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 13,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.43725542455339383
+      },
+      "elapsed": 1513.4,
+      "timing_sec": {
+        "train": 1496.3,
+        "forward": 8.3
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8040491866445527,
+        "selected_step": 140,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5701316926321246,
+          "dev_bacc": 0.7768926638856779
+        },
+        {
+          "step": 40,
+          "loss": 0.508964568859936,
+          "dev_bacc": 0.772453133638237
+        },
+        {
+          "step": 60,
+          "loss": 0.5038439272408118,
+          "dev_bacc": 0.7725787807207116
+        },
+        {
+          "step": 80,
+          "loss": 0.49919013828185727,
+          "dev_bacc": 0.7989730445125731
+        },
+        {
+          "step": 100,
+          "loss": 0.48503529219084746,
+          "dev_bacc": 0.7857801008527249
+        },
+        {
+          "step": 120,
+          "loss": 0.46544352744423567,
+          "dev_bacc": 0.8037978924796033
+        },
+        {
+          "step": 140,
+          "loss": 0.4723277028850006,
+          "dev_bacc": 0.8040491866445527
+        },
+        {
+          "step": 160,
+          "loss": 0.45950620915507284,
+          "dev_bacc": 0.7945335142651321
+        },
+        {
+          "step": 180,
+          "loss": 0.4586347229256023,
+          "dev_bacc": 0.7988473974300984
+        },
+        {
+          "step": 200,
+          "loss": 0.4520613871037529,
+          "dev_bacc": 0.7784171818197048
+        },
+        {
+          "step": 220,
+          "loss": 0.4523460981416782,
+          "dev_bacc": 0.7834933239516846
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.83,
+        "test_bacc": 0.8042418455043474,
+        "cal_acc": 0.824,
+        "cal_bacc": 0.7997353034795864
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.89,
+          "test_bacc": 0.8755004942118577,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.91,
+          "test_bacc": 0.9008812048717563,
+          "n_params": 505
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed13.npz"
+    },
+    {
+      "seed": 14,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 14,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.45551104789409586
+      },
+      "elapsed": 1514.3,
+      "timing_sec": {
+        "train": 1497.8,
+        "forward": 8.2
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.816739541974502,
+        "selected_step": 180,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5948390595749328,
+          "dev_bacc": 0.6969476135430802
+        },
+        {
+          "step": 40,
+          "loss": 0.5227093512664053,
+          "dev_bacc": 0.7304451257308472
+        },
+        {
+          "step": 60,
+          "loss": 0.4776442162219236,
+          "dev_bacc": 0.808874034611583
+        },
+        {
+          "step": 80,
+          "loss": 0.47309705552090375,
+          "dev_bacc": 0.7963093263641086
+        },
+        {
+          "step": 100,
+          "loss": 0.4662567045721845,
+          "dev_bacc": 0.8032869276775394
+        },
+        {
+          "step": 120,
+          "loss": 0.46945049896412067,
+          "dev_bacc": 0.7861570421001491
+        },
+        {
+          "step": 140,
+          "loss": 0.45855175493015005,
+          "dev_bacc": 0.8091253287765325
+        },
+        {
+          "step": 160,
+          "loss": 0.46279693677241723,
+          "dev_bacc": 0.8098875877435459
+        },
+        {
+          "step": 180,
+          "loss": 0.4563973790365514,
+          "dev_bacc": 0.816739541974502
+        },
+        {
+          "step": 200,
+          "loss": 0.46379307515190604,
+          "dev_bacc": 0.7945335142651321
+        },
+        {
+          "step": 220,
+          "loss": 0.4574581776049477,
+          "dev_bacc": 0.8073495166775561
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.832,
+        "test_bacc": 0.8112194468177782,
+        "cal_acc": 0.8206666666666667,
+        "cal_bacc": 0.7999447152837111
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.897,
+          "test_bacc": 0.8861595550417987,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.907,
+          "test_bacc": 0.8984059573470038,
+          "n_params": 518
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed14.npz"
+    },
+    {
+      "seed": 15,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 15,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.43637867761515575
+      },
+      "elapsed": 1513.4,
+      "timing_sec": {
+        "train": 1497.1,
+        "forward": 8.2
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8119230704796367,
+        "selected_step": 180,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.497950856314688,
+          "dev_bacc": 0.7828567120671458
+        },
+        {
+          "step": 40,
+          "loss": 0.44779511057246246,
+          "dev_bacc": 0.7777805699351661
+        },
+        {
+          "step": 60,
+          "loss": 0.4356195420178828,
+          "dev_bacc": 0.8018964332981522
+        },
+        {
+          "step": 80,
+          "loss": 0.4251363306639665,
+          "dev_bacc": 0.7951701261496708
+        },
+        {
+          "step": 100,
+          "loss": 0.41637140406845197,
+          "dev_bacc": 0.7952957732321455
+        },
+        {
+          "step": 120,
+          "loss": 0.41579797438052574,
+          "dev_bacc": 0.7985961032651488
+        },
+        {
+          "step": 140,
+          "loss": 0.40784725624688983,
+          "dev_bacc": 0.7984704561826741
+        },
+        {
+          "step": 160,
+          "loss": 0.40120180352673107,
+          "dev_bacc": 0.7966946440836977
+        },
+        {
+          "step": 180,
+          "loss": 0.3891819965461759,
+          "dev_bacc": 0.8119230704796367
+        },
+        {
+          "step": 200,
+          "loss": 0.38576719319716424,
+          "dev_bacc": 0.7992327151496876
+        },
+        {
+          "step": 220,
+          "loss": 0.3835428129658738,
+          "dev_bacc": 0.8077348343971453
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.831,
+        "test_bacc": 0.8063987870868305,
+        "cal_acc": 0.8393333333333334,
+        "cal_bacc": 0.8144583493882384
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.885,
+          "test_bacc": 0.8767025179675327,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.896,
+          "test_bacc": 0.891105861855221,
+          "n_params": 474
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed15.npz"
+    },
+    {
+      "seed": 16,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 16,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.44021291896615267
+      },
+      "elapsed": 1513.3,
+      "timing_sec": {
+        "train": 1496.5,
+        "forward": 8.5
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.851258983766397,
+        "selected_step": 220,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5331917038991658,
+          "dev_bacc": 0.7945335142651321
+        },
+        {
+          "step": 40,
+          "loss": 0.4636862707055719,
+          "dev_bacc": 0.7971972324135967
+        },
+        {
+          "step": 60,
+          "loss": 0.45514485701838536,
+          "dev_bacc": 0.7961836792816337
+        },
+        {
+          "step": 80,
+          "loss": 0.44821788319772493,
+          "dev_bacc": 0.8055737045785797
+        },
+        {
+          "step": 100,
+          "loss": 0.45213426252763794,
+          "dev_bacc": 0.8454205826674037
+        },
+        {
+          "step": 120,
+          "loss": 0.4370849866669556,
+          "dev_bacc": 0.8359049102879832
+        },
+        {
+          "step": 140,
+          "loss": 0.4287973667028103,
+          "dev_bacc": 0.8351426513209697
+        },
+        {
+          "step": 160,
+          "loss": 0.4164553579428991,
+          "dev_bacc": 0.8200398720075053
+        },
+        {
+          "step": 180,
+          "loss": 0.42598050951712635,
+          "dev_bacc": 0.8404700876178988
+        },
+        {
+          "step": 200,
+          "loss": 0.4073846152439616,
+          "dev_bacc": 0.8496088187498954
+        },
+        {
+          "step": 220,
+          "loss": 0.4138628309217322,
+          "dev_bacc": 0.851258983766397
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.867,
+        "test_bacc": 0.8445368648539981,
+        "cal_acc": 0.852,
+        "cal_bacc": 0.8296448934233525
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.892,
+          "test_bacc": 0.8789264713273357,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.906,
+          "test_bacc": 0.8966929687892646,
+          "n_params": 560
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed16.npz"
+    },
+    {
+      "seed": 17,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 17,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.4439341566712455
+      },
+      "elapsed": 1513.3,
+      "timing_sec": {
+        "train": 1496.8,
+        "forward": 8.2
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.820173895562145,
+        "selected_step": 220,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6095084672912958,
+          "dev_bacc": 0.6018997838870181
+        },
+        {
+          "step": 40,
+          "loss": 0.5088287549179461,
+          "dev_bacc": 0.7364175503844801
+        },
+        {
+          "step": 60,
+          "loss": 0.4767805465715724,
+          "dev_bacc": 0.759134542895914
+        },
+        {
+          "step": 80,
+          "loss": 0.45783049783947677,
+          "dev_bacc": 0.7387043272855205
+        },
+        {
+          "step": 100,
+          "loss": 0.4491654049889153,
+          "dev_bacc": 0.7812149235228092
+        },
+        {
+          "step": 120,
+          "loss": 0.4459966125952469,
+          "dev_bacc": 0.8100216112981856
+        },
+        {
+          "step": 140,
+          "loss": 0.43645571634938174,
+          "dev_bacc": 0.7786768524568193
+        },
+        {
+          "step": 160,
+          "loss": 0.4446480302970704,
+          "dev_bacc": 0.8135732354961385
+        },
+        {
+          "step": 180,
+          "loss": 0.43772357321289934,
+          "dev_bacc": 0.7862910656547888
+        },
+        {
+          "step": 200,
+          "loss": 0.438627175623088,
+          "dev_bacc": 0.7989814209847381
+        },
+        {
+          "step": 220,
+          "loss": 0.43948497643505113,
+          "dev_bacc": 0.820173895562145
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.851,
+        "test_bacc": 0.8268960144745439,
+        "cal_acc": 0.8566666666666667,
+        "cal_bacc": 0.8343831845113445
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.886,
+          "test_bacc": 0.8726441172035986,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.904,
+          "test_bacc": 0.8945988507480189,
+          "n_params": 518
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed17.npz"
+    },
+    {
+      "seed": 18,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 18,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.4530728255878721
+      },
+      "elapsed": 1511.7,
+      "timing_sec": {
+        "train": 1495.3,
+        "forward": 8.1
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8048114456115663,
+        "selected_step": 120,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5789939264531287,
+          "dev_bacc": 0.6909835653616123
+        },
+        {
+          "step": 40,
+          "loss": 0.4588142042139409,
+          "dev_bacc": 0.7681392504732707
+        },
+        {
+          "step": 60,
+          "loss": 0.43075902645983644,
+          "dev_bacc": 0.7725787807207116
+        },
+        {
+          "step": 80,
+          "loss": 0.3949097410406007,
+          "dev_bacc": 0.7919954431991423
+        },
+        {
+          "step": 100,
+          "loss": 0.3803401463030191,
+          "dev_bacc": 0.7913588313146036
+        },
+        {
+          "step": 120,
+          "loss": 0.3795627572968434,
+          "dev_bacc": 0.8048114456115663
+        },
+        {
+          "step": 140,
+          "loss": 0.3764291847438305,
+          "dev_bacc": 0.7851434889681862
+        },
+        {
+          "step": 160,
+          "loss": 0.3693830562431961,
+          "dev_bacc": 0.7723274865557621
+        },
+        {
+          "step": 180,
+          "loss": 0.38375898009726234,
+          "dev_bacc": 0.7894573721331524
+        },
+        {
+          "step": 200,
+          "loss": 0.3788532417461056,
+          "dev_bacc": 0.7971972324135967
+        },
+        {
+          "step": 220,
+          "loss": 0.37711374919726076,
+          "dev_bacc": 0.7945335142651321
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.853,
+        "test_bacc": 0.8329857097384865,
+        "cal_acc": 0.8666666666666667,
+        "cal_bacc": 0.8461856337918056
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.897,
+          "test_bacc": 0.8892672262150073,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.907,
+          "test_bacc": 0.9032894406191889,
+          "n_params": 463
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed18.npz"
+    },
+    {
+      "seed": 19,
+      "tag": "sb12_par",
+      "readout": "parity",
+      "n_layers": 3,
+      "class_weight": false,
+      "split_meta": {
+        "seed": 19,
+        "n_components": 12,
+        "dataset": "spambase_uci94",
+        "sizes": {
+          "train": 1601,
+          "dev": 500,
+          "cal": 1500,
+          "test": 1000
+        },
+        "pos_rate": {
+          "train": 0.39412866958151155,
+          "dev": 0.394,
+          "cal": 0.394,
+          "test": 0.394
+        },
+        "evr": 0.432300768553223
+      },
+      "elapsed": 1512.7,
+      "timing_sec": {
+        "train": 1496.3,
+        "forward": 8.1
+      },
+      "train_info": {
+        "selected_dev_bacc": 0.8510076896014473,
+        "selected_step": 160,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 108,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5592860481230181,
+          "dev_bacc": 0.7610360020773651
+        },
+        {
+          "step": 40,
+          "loss": 0.48753881989237174,
+          "dev_bacc": 0.8237255197600979
+        },
+        {
+          "step": 60,
+          "loss": 0.474443494255446,
+          "dev_bacc": 0.8214387428590575
+        },
+        {
+          "step": 80,
+          "loss": 0.4675630249307753,
+          "dev_bacc": 0.8239768139250474
+        },
+        {
+          "step": 100,
+          "loss": 0.44561657661842835,
+          "dev_bacc": 0.8299408621065152
+        },
+        {
+          "step": 120,
+          "loss": 0.4316279013781879,
+          "dev_bacc": 0.8407297582550133
+        },
+        {
+          "step": 140,
+          "loss": 0.4363354010572657,
+          "dev_bacc": 0.8435191234859527
+        },
+        {
+          "step": 160,
+          "loss": 0.4356312417075291,
+          "dev_bacc": 0.8510076896014473
+        },
+        {
+          "step": 180,
+          "loss": 0.43106355391998824,
+          "dev_bacc": 0.8433934764034778
+        },
+        {
+          "step": 200,
+          "loss": 0.4440973039527119,
+          "dev_bacc": 0.8426312174364645
+        },
+        {
+          "step": 220,
+          "loss": 0.418878651638752,
+          "dev_bacc": 0.8365415221725219
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.822,
+        "test_bacc": 0.8007488566115495,
+        "cal_acc": 0.8473333333333334,
+        "cal_bacc": 0.8275703204838251
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.883,
+          "test_bacc": 0.8701688696788461,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.915,
+          "test_bacc": 0.9094461476604514,
+          "n_params": 569
+        }
+      },
+      "dump": "results\\instances\\cc_sb12_par_seed19.npz"
+    }
+  ]
+}

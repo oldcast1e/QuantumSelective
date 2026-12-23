@@ -1,0 +1,227 @@
+{
+ "runner": "scripts/20_analysis/run_s39_chain.py",
+ "runner_sha256": "e551dba84b7b5339a9b77d67cca6486e7427d123e7c9ce07a1c20ad92f7848e2",
+ "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 2 (S39 analysis chain)",
+ "mode": "new tag",
+ "tag": "sb_tsw",
+ "main_tag": "sb_ts",
+ "from_step": null,
+ "started": "2026-12-08T07:12:58+09:00",
+ "python": "3.12.13",
+ "omp_num_threads": "1",
+ "workers": 2,
+ "guards": {
+  "merged": {
+   "file": "cc_sb_tsw.json",
+   "sha256": "6815667ae14de53096e890008ebf0c6b3f96e3aae65db450872071d8d78d3db7",
+   "bytes": 175002,
+   "mtime": "2026-12-08T07:12:55+09:00"
+  },
+  "n_dumps": 20
+ },
+ "regress_record": {
+  "path": "<scratch>\\s39_analysis\\regress_try1\\s39_regress_record.json",
+  "sha256": "c55d8c9ece01071686143a3ec1b8909152263311377d8109a205f901b2f3d1f1"
+ },
+ "module_sha256_before": {
+  "20_analysis/cc_a1_fixed_sequence.py": "98614a513f85d544853ec1aa417f3e65951e2c72bd90020643407a936ff36a82",
+  "20_analysis/cc_a2_real_task_gain.py": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+  "20_analysis/cc_e1_joint_grid.py": "8f3ac2344b3f0d72d99e1f50faeae50125bad23446bdaa017bc9be517696d435",
+  "20_analysis/cc_e2_heterogeneity.py": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+  "20_analysis/cc_e2r_perseed.py": "d60448b0df43f423948831031044bb6bd0aef899318ff75191a364bfca3f69aa",
+  "20_analysis/cc_ladder_dp.py": "ce9fb7c3d94ca5d464848e225f045d0dc08a41e8953c9c2ac821959349cc8f47",
+  "20_analysis/cc_risk_control.py": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+  "20_analysis/cc_s11_fine_fixed.py": "1f849ef7925fd9e3a05a60fc7cfee1b463f9eadfcdac0294e989bcf0f1ba68c8",
+  "20_analysis/cc_s14_classwise.py": "0f554d3ed5ed3ef5baea867e20e11aad020e4821cd9138e35cf8bcfa7577a886",
+  "20_analysis/cc_s17_frontier_gap.py": "4080ff2379b67fd7db22ec64610bebbfeb9a43f7868c2131ad0fe2481098a715",
+  "20_analysis/cc_s20_cal_selected_comparator.py": "2e192673ef58c0d94fbc48b6b929de2d270650abb319b40d51bd14d9bf6a628d",
+  "20_analysis/cc_s21_fixed_only_grid.py": "1a6869d157979a7a849ea1749aed8a1548ea0859b28077b6cf8c970275ce5068",
+  "20_analysis/cc_s27_classwise_certificate.py": "74b0b914dc5223dd720ba24c3fb395ab5c7a2e57bcc6dcbf5af31f08da443355",
+  "20_analysis/cc_s34_prior_threshold.py": "9e491d9283a8a744c08425ca0e0affe9c225599390082516a8703b442195580c",
+  "20_analysis/cc_s3_confirm_summary.py": "5d0ee99e6a618a4c27f91ae6f898d9af9699717fcaa3ec650b71a7a27f64cdc9",
+  "20_analysis/cc_s6_early_deferral.py": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+  "20_analysis/cc_s7_cost_diagnostics.py": "32a852af29ebf9ec5b7c677e61bda9cbf150f19bfb2367dc5ec588c077ab2290",
+  "20_analysis/cc_s8_fs_levels.py": "fda9908b603326fc85ad789fcda96152f23c933019fcdd35713779a689f18f0f",
+  "20_analysis/cc_s39_class_weight.py": "3fb463c78280b7996e1a59aeee1e8ec49118df719b9c0e04a87ad4370a4accb2"
+ },
+ "registry_changes": [
+  {
+   "module": "cc_s8_fs_levels.py",
+   "name": "TAG_SEEDS",
+   "key": "sb_tsw",
+   "old": "<absent>",
+   "new": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "module": "cc_s39_class_weight.py",
+   "name": "TAG_SEEDS",
+   "key": "sb_tsw",
+   "old": "<absent>",
+   "new": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "module": "cc_s39_class_weight.py",
+   "name": "DATASET",
+   "key": "sb_tsw",
+   "old": "<absent>",
+   "new": "sb"
+  }
+ ],
+ "steps": [
+  {
+   "step": "A1",
+   "module": "cc_a1_fixed_sequence",
+   "argv": [
+    "--mode",
+    "main",
+    "--tag",
+    "sb_tsw"
+   ],
+   "started": "2026-12-08T07:13:04+09:00",
+   "finished": "2026-12-08T07:14:51+09:00",
+   "elapsed_sec": 106.9,
+   "status": "ok",
+   "outputs": [
+    {
+     "file": "cc_a1_fixed_sequence_sb_tsw.json",
+     "sha256": "fc3dc373116c60deda066b4a14e401cf6df2335a7ac5e6c5e0814f9c8cc78db8",
+     "bytes": 1636429,
+     "mtime": "2026-12-08T07:14:51+09:00"
+    }
+   ]
+  },
+  {
+   "step": "S8",
+   "module": "cc_s8_fs_levels",
+   "argv": [
+    "--tag",
+    "sb_tsw"
+   ],
+   "started": "2026-12-08T07:14:51+09:00",
+   "finished": "2026-12-08T07:16:43+09:00",
+   "elapsed_sec": 112.0,
+   "status": "ok",
+   "outputs": [
+    {
+     "file": "cc_s8_fs_levels_sb_tsw.json",
+     "sha256": "05ad9856f81b9b17d6a2e314f1cdc7a06843f11c252366f666fd79995d73a97e",
+     "bytes": 311331,
+     "mtime": "2026-12-08T07:16:43+09:00"
+    }
+   ]
+  },
+  {
+   "step": "S39",
+   "module": "cc_s39_class_weight",
+   "argv": [
+    "--tag",
+    "sb_tsw",
+    "--workers",
+    "2",
+    "--regress-record",
+    "<scratch>\\s39_analysis\\regress_try1\\s39_regress_record.json"
+   ],
+   "started": "2026-12-08T07:16:43+09:00",
+   "finished": "2026-12-08T07:18:21+09:00",
+   "elapsed_sec": 98.1,
+   "status": "ok",
+   "outputs": [
+    {
+     "file": "cc_s39_class_weight_sb_tsw.json",
+     "sha256": "82354946063e1a41ea55c57b80a47b508dee8794a1469584f616ad16e1ccef1e",
+     "bytes": 3609870,
+     "mtime": "2026-12-08T07:18:21+09:00"
+    }
+   ]
+  }
+ ],
+ "status": "ok",
+ "module_sha256_after": {
+  "20_analysis/cc_a1_fixed_sequence.py": "98614a513f85d544853ec1aa417f3e65951e2c72bd90020643407a936ff36a82",
+  "20_analysis/cc_a2_real_task_gain.py": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+  "20_analysis/cc_e1_joint_grid.py": "8f3ac2344b3f0d72d99e1f50faeae50125bad23446bdaa017bc9be517696d435",
+  "20_analysis/cc_e2_heterogeneity.py": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+  "20_analysis/cc_e2r_perseed.py": "d60448b0df43f423948831031044bb6bd0aef899318ff75191a364bfca3f69aa",
+  "20_analysis/cc_ladder_dp.py": "ce9fb7c3d94ca5d464848e225f045d0dc08a41e8953c9c2ac821959349cc8f47",
+  "20_analysis/cc_risk_control.py": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+  "20_analysis/cc_s11_fine_fixed.py": "1f849ef7925fd9e3a05a60fc7cfee1b463f9eadfcdac0294e989bcf0f1ba68c8",
+  "20_analysis/cc_s14_classwise.py": "0f554d3ed5ed3ef5baea867e20e11aad020e4821cd9138e35cf8bcfa7577a886",
+  "20_analysis/cc_s17_frontier_gap.py": "4080ff2379b67fd7db22ec64610bebbfeb9a43f7868c2131ad0fe2481098a715",
+  "20_analysis/cc_s20_cal_selected_comparator.py": "2e192673ef58c0d94fbc48b6b929de2d270650abb319b40d51bd14d9bf6a628d",
+  "20_analysis/cc_s21_fixed_only_grid.py": "1a6869d157979a7a849ea1749aed8a1548ea0859b28077b6cf8c970275ce5068",
+  "20_analysis/cc_s27_classwise_certificate.py": "74b0b914dc5223dd720ba24c3fb395ab5c7a2e57bcc6dcbf5af31f08da443355",
+  "20_analysis/cc_s34_prior_threshold.py": "9e491d9283a8a744c08425ca0e0affe9c225599390082516a8703b442195580c",
+  "20_analysis/cc_s3_confirm_summary.py": "5d0ee99e6a618a4c27f91ae6f898d9af9699717fcaa3ec650b71a7a27f64cdc9",
+  "20_analysis/cc_s6_early_deferral.py": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+  "20_analysis/cc_s7_cost_diagnostics.py": "32a852af29ebf9ec5b7c677e61bda9cbf150f19bfb2367dc5ec588c077ab2290",
+  "20_analysis/cc_s8_fs_levels.py": "fda9908b603326fc85ad789fcda96152f23c933019fcdd35713779a689f18f0f",
+  "20_analysis/cc_s39_class_weight.py": "3fb463c78280b7996e1a59aeee1e8ec49118df719b9c0e04a87ad4370a4accb2"
+ },
+ "module_hashes_unchanged": true,
+ "imported_project_modules": {
+  "20_analysis/cc_a1_fixed_sequence.py": "98614a513f85d544853ec1aa417f3e65951e2c72bd90020643407a936ff36a82",
+  "20_analysis/cc_a2_real_task_gain.py": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+  "20_analysis/cc_e1_joint_grid.py": "8f3ac2344b3f0d72d99e1f50faeae50125bad23446bdaa017bc9be517696d435",
+  "20_analysis/cc_e2_heterogeneity.py": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+  "20_analysis/cc_e2r_perseed.py": "d60448b0df43f423948831031044bb6bd0aef899318ff75191a364bfca3f69aa",
+  "20_analysis/cc_ladder_dp.py": "ce9fb7c3d94ca5d464848e225f045d0dc08a41e8953c9c2ac821959349cc8f47",
+  "20_analysis/cc_risk_control.py": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+  "20_analysis/cc_s11_fine_fixed.py": "1f849ef7925fd9e3a05a60fc7cfee1b463f9eadfcdac0294e989bcf0f1ba68c8",
+  "20_analysis/cc_s14_classwise.py": "0f554d3ed5ed3ef5baea867e20e11aad020e4821cd9138e35cf8bcfa7577a886",
+  "20_analysis/cc_s17_frontier_gap.py": "4080ff2379b67fd7db22ec64610bebbfeb9a43f7868c2131ad0fe2481098a715",
+  "20_analysis/cc_s20_cal_selected_comparator.py": "2e192673ef58c0d94fbc48b6b929de2d270650abb319b40d51bd14d9bf6a628d",
+  "20_analysis/cc_s21_fixed_only_grid.py": "1a6869d157979a7a849ea1749aed8a1548ea0859b28077b6cf8c970275ce5068",
+  "20_analysis/cc_s27_classwise_certificate.py": "74b0b914dc5223dd720ba24c3fb395ab5c7a2e57bcc6dcbf5af31f08da443355",
+  "20_analysis/cc_s34_prior_threshold.py": "9e491d9283a8a744c08425ca0e0affe9c225599390082516a8703b442195580c",
+  "20_analysis/cc_s39_class_weight.py": "3fb463c78280b7996e1a59aeee1e8ec49118df719b9c0e04a87ad4370a4accb2",
+  "20_analysis/cc_s3_confirm_summary.py": "5d0ee99e6a618a4c27f91ae6f898d9af9699717fcaa3ec650b71a7a27f64cdc9",
+  "20_analysis/cc_s6_early_deferral.py": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+  "20_analysis/cc_s7_cost_diagnostics.py": "32a852af29ebf9ec5b7c677e61bda9cbf150f19bfb2367dc5ec588c077ab2290",
+  "20_analysis/cc_s8_fs_levels.py": "fda9908b603326fc85ad789fcda96152f23c933019fcdd35713779a689f18f0f",
+  "20_analysis/run_s39_chain.py": "e551dba84b7b5339a9b77d67cca6486e7427d123e7c9ce07a1c20ad92f7848e2"
+ },
+ "imported_outside_table": [],
+ "finished": "2026-12-08T07:18:22+09:00"
+}

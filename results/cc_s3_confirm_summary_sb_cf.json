@@ -1,0 +1,300 @@
+{
+  "config": {
+    "tags": [
+      "sb_cf"
+    ],
+    "rule_budget": 256,
+    "ci": "two-sided 95% t interval, n-1 degrees of freedom",
+    "c2_condition": "n < 3 or sd = 0 -> not satisfied",
+    "primary_is": "chainwise fixed-sequence testing (A1 'primary')",
+    "plan": "docs/03_protocols/06_audit_response_plan_v08.md section 3.3",
+    "note": "rule_holds is per listed tag; the S3 decision pairs one tag per dataset and is taken once, after all confirmation seeds have finished (plan section 1)"
+  },
+  "provenance": {
+    "script": "scripts/20_analysis/cc_s3_confirm_summary.py",
+    "created": "2026-11-14T13:20:42",
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0"
+  },
+  "tags": {
+    "sb_cf": {
+      "tag": "sb_cf",
+      "source": "results/cc_a1_fixed_sequence_sb_cf.json",
+      "n_seeds": 20,
+      "c1": {
+        "n_seeds": 20,
+        "certified_seeds_fixed_sequence": 20,
+        "certified_seeds_bonferroni": 20,
+        "uncertified_seeds_fixed_sequence": [],
+        "uncertified_seeds_bonferroni": [],
+        "fixed_sequence_at_least_bonferroni": true
+      },
+      "c2_by_budget": {
+        "64": {
+          "n": 18,
+          "mean": -0.02044444444444445,
+          "sd": 0.22038528354364856,
+          "ci_low": -0.13003946760001459,
+          "ci_high": 0.0891505787111257,
+          "t_crit": 2.1098155778333156,
+          "status": "computed",
+          "ci_lower_above_0": false,
+          "seeds": [
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        },
+        "128": {
+          "n": 19,
+          "mean": 0.04384210526315789,
+          "sd": 0.03354476802704565,
+          "ci_low": 0.027674044613982283,
+          "ci_high": 0.0600101659123335,
+          "t_crit": 2.1009220402410382,
+          "status": "computed",
+          "ci_lower_above_0": true,
+          "seeds": [
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        },
+        "256": {
+          "n": 20,
+          "mean": 0.05635,
+          "sd": 0.02644811206076812,
+          "ci_low": 0.04397190253295209,
+          "ci_high": 0.0687280974670479,
+          "t_crit": 2.0930240544083087,
+          "status": "computed",
+          "ci_lower_above_0": true,
+          "seeds": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        },
+        "512": {
+          "n": 20,
+          "mean": 0.05104999999999997,
+          "sd": 0.021394723894603465,
+          "ci_low": 0.04103696099594906,
+          "ci_high": 0.061063039004050884,
+          "t_crit": 2.0930240544083087,
+          "status": "computed",
+          "ci_lower_above_0": true,
+          "seeds": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        },
+        "1024": {
+          "n": 20,
+          "mean": 0.049649999999999986,
+          "sd": 0.021300543605615722,
+          "ci_low": 0.03968103872799613,
+          "ci_high": 0.05961896127200384,
+          "t_crit": 2.0930240544083087,
+          "status": "computed",
+          "ci_lower_above_0": true,
+          "seeds": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        }
+      },
+      "c3_by_budget": {
+        "64": {
+          "primary": {
+            "deployed": 18,
+            "test_risk_above_alpha": 1,
+            "seeds_above_alpha": [
+              31
+            ],
+            "a1_held_false": 1
+          },
+          "bonferroni": {
+            "deployed": 20,
+            "test_risk_above_alpha": 1,
+            "seeds_above_alpha": [
+              31
+            ],
+            "a1_held_false": 1
+          }
+        },
+        "128": {
+          "primary": {
+            "deployed": 19,
+            "test_risk_above_alpha": 2,
+            "seeds_above_alpha": [
+              21,
+              31
+            ],
+            "a1_held_false": 2
+          },
+          "bonferroni": {
+            "deployed": 20,
+            "test_risk_above_alpha": 1,
+            "seeds_above_alpha": [
+              31
+            ],
+            "a1_held_false": 1
+          }
+        },
+        "256": {
+          "primary": {
+            "deployed": 20,
+            "test_risk_above_alpha": 2,
+            "seeds_above_alpha": [
+              21,
+              31
+            ],
+            "a1_held_false": 2
+          },
+          "bonferroni": {
+            "deployed": 20,
+            "test_risk_above_alpha": 1,
+            "seeds_above_alpha": [
+              31
+            ],
+            "a1_held_false": 1
+          }
+        },
+        "512": {
+          "primary": {
+            "deployed": 20,
+            "test_risk_above_alpha": 2,
+            "seeds_above_alpha": [
+              21,
+              26
+            ],
+            "a1_held_false": 2
+          },
+          "bonferroni": {
+            "deployed": 20,
+            "test_risk_above_alpha": 0,
+            "seeds_above_alpha": [],
+            "a1_held_false": 0
+          }
+        },
+        "1024": {
+          "primary": {
+            "deployed": 20,
+            "test_risk_above_alpha": 3,
+            "seeds_above_alpha": [
+              21,
+              24,
+              26
+            ],
+            "a1_held_false": 3
+          },
+          "bonferroni": {
+            "deployed": 20,
+            "test_risk_above_alpha": 0,
+            "seeds_above_alpha": [],
+            "a1_held_false": 0
+          }
+        }
+      },
+      "rule": {
+        "budget": 256,
+        "c1_holds": true,
+        "c2_lower_end_above_0": true,
+        "c2_value": {
+          "n": 20,
+          "mean": 0.05635,
+          "ci_low": 0.04397190253295209,
+          "ci_high": 0.0687280974670479
+        },
+        "rule_holds": true
+      }
+    }
+  },
+  "rule_holds_for_every_listed_tag": true
+}

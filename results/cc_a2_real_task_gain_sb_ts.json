@@ -1,0 +1,1590 @@
+{
+  "config": {
+    "tag": "sb_ts",
+    "plan": "docs/03_protocols/06_audit_response_plan_v03.md section 4.2",
+    "lambda_grid": [
+      0.02,
+      0.0544,
+      0.0889,
+      0.1233,
+      0.1578,
+      0.1922,
+      0.2267,
+      0.2611,
+      0.2956,
+      0.33,
+      0.3644,
+      0.3989,
+      0.4333,
+      0.4678,
+      0.5022,
+      0.5367,
+      0.5711,
+      0.6056,
+      0.64,
+      0.6744,
+      0.7089,
+      0.7433,
+      0.7778,
+      0.8122,
+      0.8467,
+      0.8811,
+      0.9156,
+      0.95
+    ],
+    "dshot_grid": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "L_family": 84,
+    "delta": 0.1,
+    "alpha_scale": 0.8,
+    "fixed_Ms": [
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "cal_shot_seed": "1000+seed",
+    "test_shot_seed": "2000+seed",
+    "note": "unmodified p_exact, no temper, no mixing; E2 certification path"
+  },
+  "provenance": {
+    "script": "cc_a2_real_task_gain.py",
+    "python": "3.12.13",
+    "numpy": "2.5.2"
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "alpha": 0.1024,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.1233,
+          "dshot": 0.01,
+          "cal_accepted": 1069,
+          "test_cov": 0.722,
+          "test_risk": 0.04986149584487535,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.2611,
+          "dshot": 0.05,
+          "cal_accepted": 1097,
+          "test_cov": 0.733,
+          "test_risk": 0.0504774897680764,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.2611,
+          "dshot": 0.01,
+          "cal_accepted": 1113,
+          "test_cov": 0.737,
+          "test_risk": 0.051560379918588875,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.3644,
+          "dshot": 0.1,
+          "cal_accepted": 1080,
+          "test_cov": 0.724,
+          "test_risk": 0.052486187845303865,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.33,
+          "dshot": 0.01,
+          "cal_accepted": 1116,
+          "test_cov": 0.742,
+          "test_risk": 0.05256064690026954,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.33,
+        "dshot": 0.05,
+        "cal_accepted": 1123,
+        "test_cov": 0.746,
+        "test_shots": 249.536,
+        "test_risk": 0.04825737265415549,
+        "test_risk_held": true
+      },
+      "g": 0.013000000000000012,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        256,
+        512,
+        1024
+      ],
+      "bacc_test": 0.8578554555963211
+    },
+    {
+      "seed": 1,
+      "alpha": 0.10720000000000002,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.2267,
+          "dshot": 0.01,
+          "cal_accepted": 915,
+          "test_cov": 0.616,
+          "test_risk": 0.05844155844155844,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.2956,
+          "dshot": 0.05,
+          "cal_accepted": 1041,
+          "test_cov": 0.704,
+          "test_risk": 0.06818181818181818,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.3644,
+          "dshot": 0.1,
+          "cal_accepted": 1034,
+          "test_cov": 0.699,
+          "test_risk": 0.06437768240343347,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.3989,
+          "dshot": 0.01,
+          "cal_accepted": 977,
+          "test_cov": 0.673,
+          "test_risk": 0.05943536404160475,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.3989,
+          "dshot": 0.01,
+          "cal_accepted": 1019,
+          "test_cov": 0.688,
+          "test_risk": 0.061046511627906974,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.3989,
+        "dshot": 0.05,
+        "cal_accepted": 1029,
+        "test_cov": 0.696,
+        "test_shots": 277.248,
+        "test_risk": 0.06321839080459771,
+        "test_risk_held": true
+      },
+      "g": -0.008000000000000007,
+      "ladder_nondominated": false,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        512,
+        1024
+      ],
+      "bacc_test": 0.8458645356921479
+    },
+    {
+      "seed": 2,
+      "alpha": 0.11040000000000001,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.1578,
+          "dshot": 0.01,
+          "cal_accepted": 1130,
+          "test_cov": 0.726,
+          "test_risk": 0.07988980716253444,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.2267,
+          "dshot": 0.01,
+          "cal_accepted": 1160,
+          "test_cov": 0.761,
+          "test_risk": 0.09067017082785808,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.2956,
+          "dshot": 0.1,
+          "cal_accepted": 1211,
+          "test_cov": 0.786,
+          "test_risk": 0.09414758269720101,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.3644,
+          "dshot": 0.1,
+          "cal_accepted": 1179,
+          "test_cov": 0.762,
+          "test_risk": 0.09186351706036745,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.3644,
+          "dshot": 0.01,
+          "cal_accepted": 1177,
+          "test_cov": 0.753,
+          "test_risk": 0.0849933598937583,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.3644,
+        "dshot": 0.1,
+        "cal_accepted": 1183,
+        "test_cov": 0.767,
+        "test_shots": 202.048,
+        "test_risk": 0.08604954367666232,
+        "test_risk_held": true
+      },
+      "g": 0.006000000000000005,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        512,
+        1024
+      ],
+      "bacc_test": 0.8371697575848955
+    },
+    {
+      "seed": 3,
+      "alpha": 0.11359999999999999,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.02,
+          "dshot": 0.01,
+          "cal_accepted": 1191,
+          "test_cov": 0.768,
+          "test_risk": 0.08203125,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.1578,
+          "dshot": 0.05,
+          "cal_accepted": 1205,
+          "test_cov": 0.785,
+          "test_risk": 0.08280254777070063,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.2611,
+          "dshot": 0.1,
+          "cal_accepted": 1178,
+          "test_cov": 0.772,
+          "test_risk": 0.06865284974093264,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.2267,
+          "dshot": 0.01,
+          "cal_accepted": 1207,
+          "test_cov": 0.791,
+          "test_risk": 0.07585335018963338,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.2611,
+          "dshot": 0.01,
+          "cal_accepted": 1208,
+          "test_cov": 0.784,
+          "test_risk": 0.07653061224489796,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.2611,
+        "dshot": 0.1,
+        "cal_accepted": 1221,
+        "test_cov": 0.798,
+        "test_shots": 234.496,
+        "test_risk": 0.08521303258145363,
+        "test_risk_held": true
+      },
+      "g": 0.013000000000000012,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        256,
+        512,
+        1024
+      ],
+      "bacc_test": 0.8395821815684106
+    },
+    {
+      "seed": 4,
+      "alpha": 0.1216,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.0889,
+          "dshot": 0.1,
+          "cal_accepted": 1265,
+          "test_cov": 0.823,
+          "test_risk": 0.09963547995139732,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.0544,
+          "dshot": 0.01,
+          "cal_accepted": 1284,
+          "test_cov": 0.844,
+          "test_risk": 0.1066350710900474,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.1578,
+          "dshot": 0.1,
+          "cal_accepted": 1307,
+          "test_cov": 0.853,
+          "test_risk": 0.10550996483001172,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.1922,
+          "dshot": 0.1,
+          "cal_accepted": 1297,
+          "test_cov": 0.846,
+          "test_risk": 0.10756501182033097,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.1922,
+          "dshot": 0.01,
+          "cal_accepted": 1293,
+          "test_cov": 0.827,
+          "test_risk": 0.10157194679564692,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.1922,
+        "dshot": 0.1,
+        "cal_accepted": 1300,
+        "test_cov": 0.85,
+        "test_shots": 216.896,
+        "test_risk": 0.11058823529411765,
+        "test_risk_held": true
+      },
+      "g": 0.006000000000000005,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        512,
+        1024
+      ],
+      "bacc_test": 0.8331741803621986
+    },
+    {
+      "seed": 5,
+      "alpha": 0.09280000000000001,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.4333,
+          "dshot": 0.01,
+          "cal_accepted": 729,
+          "test_cov": 0.463,
+          "test_risk": 0.05183585313174946,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.5711,
+          "dshot": 0.05,
+          "cal_accepted": 778,
+          "test_cov": 0.484,
+          "test_risk": 0.05578512396694215,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.64,
+          "dshot": 0.05,
+          "cal_accepted": 730,
+          "test_cov": 0.465,
+          "test_risk": 0.05591397849462366,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.6744,
+          "dshot": 0.01,
+          "cal_accepted": 697,
+          "test_cov": 0.429,
+          "test_risk": 0.04895104895104895,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.7089,
+          "dshot": 0.01,
+          "cal_accepted": 674,
+          "test_cov": 0.417,
+          "test_risk": 0.047961630695443645,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.6744,
+        "dshot": 0.01,
+        "cal_accepted": 712,
+        "test_cov": 0.443,
+        "test_shots": 365.632,
+        "test_risk": 0.05417607223476298,
+        "test_risk_held": true
+      },
+      "g": -0.04099999999999998,
+      "ladder_nondominated": false,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        512,
+        1024
+      ],
+      "bacc_test": 0.8451022767251344
+    },
+    {
+      "seed": 6,
+      "alpha": 0.10880000000000001,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.02,
+          "dshot": 0.01,
+          "cal_accepted": 1181,
+          "test_cov": 0.772,
+          "test_risk": 0.07124352331606218,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.1233,
+          "dshot": 0.01,
+          "cal_accepted": 1194,
+          "test_cov": 0.778,
+          "test_risk": 0.07455012853470437,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.2267,
+          "dshot": 0.05,
+          "cal_accepted": 1202,
+          "test_cov": 0.77,
+          "test_risk": 0.07792207792207792,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.2267,
+          "dshot": 0.05,
+          "cal_accepted": 1238,
+          "test_cov": 0.801,
+          "test_risk": 0.08364544319600499,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.2611,
+          "dshot": 0.01,
+          "cal_accepted": 1220,
+          "test_cov": 0.789,
+          "test_risk": 0.07858048162230671,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.2267,
+        "dshot": 0.01,
+        "cal_accepted": 1234,
+        "test_cov": 0.799,
+        "test_shots": 286.72,
+        "test_risk": 0.08010012515644556,
+        "test_risk_held": true
+      },
+      "g": 0.02100000000000002,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        1024
+      ],
+      "bacc_test": 0.8480843008158684
+    },
+    {
+      "seed": 7,
+      "alpha": 0.10720000000000002,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.1922,
+          "dshot": 0.01,
+          "cal_accepted": 1094,
+          "test_cov": 0.736,
+          "test_risk": 0.06929347826086957,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.2956,
+          "dshot": 0.05,
+          "cal_accepted": 1142,
+          "test_cov": 0.765,
+          "test_risk": 0.0784313725490196,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.33,
+          "dshot": 0.1,
+          "cal_accepted": 1169,
+          "test_cov": 0.784,
+          "test_risk": 0.07908163265306123,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.4678,
+          "dshot": 0.1,
+          "cal_accepted": 1084,
+          "test_cov": 0.715,
+          "test_risk": 0.06433566433566433,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.4333,
+          "dshot": 0.01,
+          "cal_accepted": 1102,
+          "test_cov": 0.734,
+          "test_risk": 0.0681198910081744,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.3989,
+        "dshot": 0.01,
+        "cal_accepted": 1116,
+        "test_cov": 0.753,
+        "test_shots": 262.208,
+        "test_risk": 0.07304116865869854,
+        "test_risk_held": true
+      },
+      "g": -0.031000000000000028,
+      "ladder_nondominated": false,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        512,
+        1024
+      ],
+      "bacc_test": 0.8587433616458092
+    },
+    {
+      "seed": 8,
+      "alpha": 0.10560000000000001,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.0544,
+          "dshot": 0.05,
+          "cal_accepted": 1207,
+          "test_cov": 0.796,
+          "test_risk": 0.08668341708542714,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.1578,
+          "dshot": 0.05,
+          "cal_accepted": 1188,
+          "test_cov": 0.794,
+          "test_risk": 0.08564231738035265,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.1578,
+          "dshot": 0.01,
+          "cal_accepted": 1212,
+          "test_cov": 0.812,
+          "test_risk": 0.08374384236453201,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.2267,
+          "dshot": 0.05,
+          "cal_accepted": 1216,
+          "test_cov": 0.803,
+          "test_risk": 0.08343711083437111,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.2267,
+          "dshot": 0.05,
+          "cal_accepted": 1234,
+          "test_cov": 0.821,
+          "test_risk": 0.09378806333739342,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.2267,
+        "dshot": 0.1,
+        "cal_accepted": 1234,
+        "test_cov": 0.816,
+        "test_shots": 219.264,
+        "test_risk": 0.08700980392156862,
+        "test_risk_held": true
+      },
+      "g": 0.019999999999999907,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        256,
+        512
+      ],
+      "bacc_test": 0.8404700876178988
+    },
+    {
+      "seed": 9,
+      "alpha": 0.11040000000000001,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.0889,
+          "dshot": 0.01,
+          "cal_accepted": 1120,
+          "test_cov": 0.75,
+          "test_risk": 0.084,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.1578,
+          "dshot": 0.01,
+          "cal_accepted": 1153,
+          "test_cov": 0.77,
+          "test_risk": 0.07792207792207792,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.2956,
+          "dshot": 0.1,
+          "cal_accepted": 1153,
+          "test_cov": 0.758,
+          "test_risk": 0.08443271767810026,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.33,
+          "dshot": 0.1,
+          "cal_accepted": 1142,
+          "test_cov": 0.747,
+          "test_risk": 0.07764390896921017,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.2956,
+          "dshot": 0.05,
+          "cal_accepted": 1190,
+          "test_cov": 0.786,
+          "test_risk": 0.08778625954198473,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.2956,
+        "dshot": 0.01,
+        "cal_accepted": 1161,
+        "test_cov": 0.766,
+        "test_shots": 280.064,
+        "test_risk": 0.07702349869451697,
+        "test_risk_held": true
+      },
+      "g": -0.0040000000000000036,
+      "ladder_nondominated": false,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        512
+      ],
+      "bacc_test": 0.848465430299375
+    },
+    {
+      "seed": 10,
+      "alpha": 0.12480000000000001,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.02,
+          "dshot": 0.1,
+          "cal_accepted": 1320,
+          "test_cov": 0.881,
+          "test_risk": 0.09761634506242906,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.02,
+          "dshot": 0.1,
+          "cal_accepted": 1360,
+          "test_cov": 0.915,
+          "test_risk": 0.10273224043715846,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.02,
+          "dshot": 0.1,
+          "cal_accepted": 1413,
+          "test_cov": 0.945,
+          "test_risk": 0.1111111111111111,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.02,
+          "dshot": 0.05,
+          "cal_accepted": 1427,
+          "test_cov": 0.952,
+          "test_risk": 0.11449579831932773,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.02,
+          "dshot": 0.01,
+          "cal_accepted": 1427,
+          "test_cov": 0.955,
+          "test_risk": 0.11204188481675392,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.02,
+        "dshot": 0.01,
+        "cal_accepted": 1409,
+        "test_cov": 0.959,
+        "test_shots": 159.68,
+        "test_risk": 0.11574556830031282,
+        "test_risk_held": true
+      },
+      "g": 0.04399999999999993,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        256,
+        512,
+        1024
+      ],
+      "bacc_test": 0.8581737615385904
+    },
+    {
+      "seed": 11,
+      "alpha": 0.12480000000000001,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.0544,
+          "dshot": 0.05,
+          "cal_accepted": 1216,
+          "test_cov": 0.826,
+          "test_risk": 0.08595641646489104,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.1233,
+          "dshot": 0.05,
+          "cal_accepted": 1252,
+          "test_cov": 0.841,
+          "test_risk": 0.089179548156956,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.1578,
+          "dshot": 0.01,
+          "cal_accepted": 1225,
+          "test_cov": 0.832,
+          "test_risk": 0.08653846153846154,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.1578,
+          "dshot": 0.01,
+          "cal_accepted": 1269,
+          "test_cov": 0.861,
+          "test_risk": 0.09059233449477352,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.1922,
+          "dshot": 0.01,
+          "cal_accepted": 1266,
+          "test_cov": 0.861,
+          "test_risk": 0.09175377468060394,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.2267,
+        "dshot": 0.1,
+        "cal_accepted": 1252,
+        "test_cov": 0.843,
+        "test_shots": 207.36,
+        "test_risk": 0.08896797153024912,
+        "test_risk_held": true
+      },
+      "g": 0.0020000000000000018,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        256
+      ],
+      "bacc_test": 0.8585548910220971
+    },
+    {
+      "seed": 12,
+      "alpha": 0.11040000000000001,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.1922,
+          "dshot": 0.01,
+          "cal_accepted": 1040,
+          "test_cov": 0.709,
+          "test_risk": 0.07052186177715092,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.33,
+          "dshot": 0.05,
+          "cal_accepted": 1066,
+          "test_cov": 0.74,
+          "test_risk": 0.07567567567567568,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.3989,
+          "dshot": 0.1,
+          "cal_accepted": 1056,
+          "test_cov": 0.722,
+          "test_risk": 0.07063711911357341,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.3989,
+          "dshot": 0.1,
+          "cal_accepted": 1078,
+          "test_cov": 0.747,
+          "test_risk": 0.07228915662650602,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.4333,
+          "dshot": 0.01,
+          "cal_accepted": 1049,
+          "test_cov": 0.727,
+          "test_risk": 0.07152682255845942,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.3989,
+        "dshot": 0.01,
+        "cal_accepted": 1071,
+        "test_cov": 0.733,
+        "test_shots": 277.248,
+        "test_risk": 0.06957708049113233,
+        "test_risk_held": true
+      },
+      "g": -0.007000000000000006,
+      "ladder_nondominated": false,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        1024
+      ],
+      "bacc_test": 0.8505595483406209
+    },
+    {
+      "seed": 13,
+      "alpha": 0.11359999999999999,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.0544,
+          "dshot": 0.01,
+          "cal_accepted": 1162,
+          "test_cov": 0.789,
+          "test_risk": 0.08111533586818757,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.1922,
+          "dshot": 0.01,
+          "cal_accepted": 1140,
+          "test_cov": 0.768,
+          "test_risk": 0.08203125,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.2956,
+          "dshot": 0.1,
+          "cal_accepted": 1148,
+          "test_cov": 0.778,
+          "test_risk": 0.07712082262210797,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.2956,
+          "dshot": 0.05,
+          "cal_accepted": 1160,
+          "test_cov": 0.781,
+          "test_risk": 0.07682458386683738,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.33,
+          "dshot": 0.01,
+          "cal_accepted": 1135,
+          "test_cov": 0.765,
+          "test_risk": 0.0718954248366013,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.33,
+        "dshot": 0.1,
+        "cal_accepted": 1151,
+        "test_cov": 0.778,
+        "test_shots": 234.816,
+        "test_risk": 0.06940874035989718,
+        "test_risk_held": true
+      },
+      "g": -0.01100000000000001,
+      "ladder_nondominated": false,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        256,
+        1024
+      ],
+      "bacc_test": 0.8322234507714731
+    },
+    {
+      "seed": 14,
+      "alpha": 0.11040000000000001,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.1233,
+          "dshot": 0.01,
+          "cal_accepted": 1047,
+          "test_cov": 0.698,
+          "test_risk": 0.07449856733524356,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.2611,
+          "dshot": 0.01,
+          "cal_accepted": 1018,
+          "test_cov": 0.701,
+          "test_risk": 0.07703281027104136,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.3644,
+          "dshot": 0.1,
+          "cal_accepted": 1028,
+          "test_cov": 0.697,
+          "test_risk": 0.06886657101865136,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.3644,
+          "dshot": 0.05,
+          "cal_accepted": 1047,
+          "test_cov": 0.699,
+          "test_risk": 0.07296137339055794,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.3989,
+          "dshot": 0.1,
+          "cal_accepted": 1055,
+          "test_cov": 0.71,
+          "test_risk": 0.07042253521126761,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.3644,
+        "dshot": 0.01,
+        "cal_accepted": 1043,
+        "test_cov": 0.712,
+        "test_shots": 304.192,
+        "test_risk": 0.0702247191011236,
+        "test_risk_held": true
+      },
+      "g": 0.01100000000000001,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        512,
+        1024
+      ],
+      "bacc_test": 0.8413621819034696
+    },
+    {
+      "seed": 15,
+      "alpha": 0.1168,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.0889,
+          "dshot": 0.1,
+          "cal_accepted": 1306,
+          "test_cov": 0.864,
+          "test_risk": 0.11226851851851852,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.02,
+          "dshot": 0.01,
+          "cal_accepted": 1335,
+          "test_cov": 0.898,
+          "test_risk": 0.12026726057906459,
+          "test_risk_held": false
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.1233,
+          "dshot": 0.01,
+          "cal_accepted": 1320,
+          "test_cov": 0.869,
+          "test_risk": 0.11392405063291139,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.2267,
+          "dshot": 0.1,
+          "cal_accepted": 1309,
+          "test_cov": 0.87,
+          "test_risk": 0.11149425287356322,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.2267,
+          "dshot": 0.01,
+          "cal_accepted": 1307,
+          "test_cov": 0.869,
+          "test_risk": 0.11507479861910241,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.1922,
+        "dshot": 0.05,
+        "cal_accepted": 1328,
+        "test_cov": 0.886,
+        "test_shots": 187.968,
+        "test_risk": 0.11851015801354402,
+        "test_risk_held": false
+      },
+      "g": -0.01200000000000001,
+      "ladder_nondominated": false,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        256,
+        512,
+        1024
+      ],
+      "bacc_test": 0.8364074986178821
+    },
+    {
+      "seed": 16,
+      "alpha": 0.11200000000000002,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.02,
+          "dshot": 0.01,
+          "cal_accepted": 1192,
+          "test_cov": 0.808,
+          "test_risk": 0.07425742574257425,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.1578,
+          "dshot": 0.05,
+          "cal_accepted": 1225,
+          "test_cov": 0.831,
+          "test_risk": 0.08664259927797834,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.1578,
+          "dshot": 0.01,
+          "cal_accepted": 1229,
+          "test_cov": 0.834,
+          "test_risk": 0.08633093525179857,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.1922,
+          "dshot": 0.01,
+          "cal_accepted": 1253,
+          "test_cov": 0.84,
+          "test_risk": 0.08333333333333333,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.2611,
+          "dshot": 0.05,
+          "cal_accepted": 1237,
+          "test_cov": 0.829,
+          "test_risk": 0.08323281061519903,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.2267,
+        "dshot": 0.01,
+        "cal_accepted": 1234,
+        "test_cov": 0.832,
+        "test_shots": 247.04,
+        "test_risk": 0.0829326923076923,
+        "test_risk_held": true
+      },
+      "g": 0.0010000000000000009,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        1024
+      ],
+      "bacc_test": 0.8499271246921647
+    },
+    {
+      "seed": 17,
+      "alpha": 0.1216,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.02,
+          "dshot": 0.05,
+          "cal_accepted": 1288,
+          "test_cov": 0.876,
+          "test_risk": 0.10844748858447488,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.1233,
+          "dshot": 0.05,
+          "cal_accepted": 1252,
+          "test_cov": 0.846,
+          "test_risk": 0.10047281323877069,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.1233,
+          "dshot": 0.01,
+          "cal_accepted": 1268,
+          "test_cov": 0.867,
+          "test_risk": 0.10265282583621683,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.2267,
+          "dshot": 0.1,
+          "cal_accepted": 1259,
+          "test_cov": 0.857,
+          "test_risk": 0.10268378063010501,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.2267,
+          "dshot": 0.05,
+          "cal_accepted": 1271,
+          "test_cov": 0.863,
+          "test_risk": 0.10196987253765932,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.1922,
+        "dshot": 0.05,
+        "cal_accepted": 1277,
+        "test_cov": 0.88,
+        "test_shots": 201.984,
+        "test_risk": 0.10227272727272728,
+        "test_risk_held": true
+      },
+      "g": 0.0040000000000000036,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        256,
+        512,
+        1024
+      ],
+      "bacc_test": 0.8475775242498869
+    },
+    {
+      "seed": 18,
+      "alpha": 0.1168,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.02,
+          "dshot": 0.05,
+          "cal_accepted": 1297,
+          "test_cov": 0.85,
+          "test_risk": 0.11411764705882353,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.0544,
+          "dshot": 0.05,
+          "cal_accepted": 1297,
+          "test_cov": 0.845,
+          "test_risk": 0.10887573964497041,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.0544,
+          "dshot": 0.01,
+          "cal_accepted": 1316,
+          "test_cov": 0.88,
+          "test_risk": 0.1125,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.1233,
+          "dshot": 0.1,
+          "cal_accepted": 1329,
+          "test_cov": 0.888,
+          "test_risk": 0.11936936936936937,
+          "test_risk_held": false
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.1233,
+          "dshot": 0.01,
+          "cal_accepted": 1330,
+          "test_cov": 0.883,
+          "test_risk": 0.11551528878822197,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.0889,
+        "dshot": 0.01,
+        "cal_accepted": 1345,
+        "test_cov": 0.895,
+        "test_shots": 219.584,
+        "test_risk": 0.11843575418994413,
+        "test_risk_held": false
+      },
+      "g": 0.04500000000000004,
+      "ladder_nondominated": true,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        256,
+        512,
+        1024
+      ],
+      "bacc_test": 0.8261965790487678
+    },
+    {
+      "seed": 19,
+      "alpha": 0.09280000000000001,
+      "fixed": {
+        "64": {
+          "certified": true,
+          "lambda": 0.0544,
+          "dshot": 0.01,
+          "cal_accepted": 1173,
+          "test_cov": 0.763,
+          "test_risk": 0.08256880733944955,
+          "test_risk_held": true
+        },
+        "128": {
+          "certified": true,
+          "lambda": 0.2611,
+          "dshot": 0.05,
+          "cal_accepted": 1127,
+          "test_cov": 0.745,
+          "test_risk": 0.07516778523489932,
+          "test_risk_held": true
+        },
+        "256": {
+          "certified": true,
+          "lambda": 0.2956,
+          "dshot": 0.01,
+          "cal_accepted": 1105,
+          "test_cov": 0.727,
+          "test_risk": 0.07565337001375516,
+          "test_risk_held": true
+        },
+        "512": {
+          "certified": true,
+          "lambda": 0.2956,
+          "dshot": 0.01,
+          "cal_accepted": 1162,
+          "test_cov": 0.76,
+          "test_risk": 0.07236842105263158,
+          "test_risk_held": true
+        },
+        "1024": {
+          "certified": true,
+          "lambda": 0.3644,
+          "dshot": 0.05,
+          "cal_accepted": 1138,
+          "test_cov": 0.752,
+          "test_risk": 0.06914893617021277,
+          "test_risk_held": true
+        }
+      },
+      "ladder": {
+        "certified": true,
+        "lambda": 0.33,
+        "dshot": 0.01,
+        "cal_accepted": 1139,
+        "test_cov": 0.753,
+        "test_shots": 294.016,
+        "test_risk": 0.07304116865869854,
+        "test_risk_held": true
+      },
+      "g": -0.010000000000000009,
+      "ladder_nondominated": false,
+      "fixed_Ms_strictly_dominated_by_ladder": [
+        1024
+      ],
+      "bacc_test": 0.8640121626375836
+    }
+  ],
+  "P1": {
+    "mean_g": 0.0030999999999999943,
+    "n_g_positive": 12,
+    "n_seeds": 20,
+    "sign_test_p_one_sided": 0.2517223358154297,
+    "n_ladder_certified": 20,
+    "n_ladder_nondominated_E2": 12,
+    "n_seeds_ladder_strictly_dominates_some_certified_fixed": 20,
+    "n_nondominated_but_g_not_positive_or_reverse": 0,
+    "thresholds": {
+      "mean_g_min": 0.02,
+      "count_min": 15
+    },
+    "pass": false
+  },
+  "margin_shape_test_pooled": {
+    "n": 20000,
+    "mean": 0.6344292858809413,
+    "sd_ddof1": 0.27703963095721085,
+    "frac_gt_0.9": 0.1807,
+    "frac_lt_0.2": 0.1059,
+    "p95": 0.9568065444785786,
+    "max": 0.9990021797033837
+  },
+  "G1": {
+    "reference_tag": "sb",
+    "d_s": {
+      "0": 0.030837982275385034,
+      "1": 0.03039402925064083,
+      "2": 0.023919016267108906,
+      "3": 0.02810725234960043,
+      "4": 0.01637181484645922,
+      "5": 0.023098121994940546,
+      "6": 0.016053508904189884,
+      "7": 0.03172588832487311,
+      "8": 0.010977366772210173,
+      "9": 0.02512941649494893,
+      "10": 0.060721046723961725,
+      "11": 0.015546732338208469,
+      "12": 0.01142550803303688,
+      "13": 0.03115628821765426,
+      "14": -0.008372283928900437,
+      "15": 0.02493675763515435,
+      "16": 0.015228426395939132,
+      "17": 0.030770970498064987,
+      "18": 0.007425742574257432,
+      "19": 0.026524099110418753
+    },
+    "mean_d": 0.02259888425390763,
+    "threshold": -0.01,
+    "mean_bacc_this": 0.8459753145365297,
+    "mean_bacc_reference": 0.8233764302826222,
+    "pass": true
+  },
+  "G2": {
+    "by_budget": {
+      "64": {
+        "deployed_seeds": 20,
+        "violations": 0,
+        "violating_seeds": []
+      },
+      "128": {
+        "deployed_seeds": 20,
+        "violations": 1,
+        "violating_seeds": [
+          15
+        ]
+      },
+      "256": {
+        "deployed_seeds": 20,
+        "violations": 0,
+        "violating_seeds": []
+      },
+      "512": {
+        "deployed_seeds": 20,
+        "violations": 0,
+        "violating_seeds": []
+      },
+      "1024": {
+        "deployed_seeds": 20,
+        "violations": 0,
+        "violating_seeds": []
+      }
+    },
+    "max_violations_allowed": 4,
+    "pass": true,
+    "source": "cc_e1_joint_grid_sb_ts.json"
+  },
+  "gates_summary": {
+    "G1": true,
+    "G2": true,
+    "P1": false,
+    "all_pass": false
+  },
+  "secondary_selection_counts": {
+    "e1_joint_grid": {
+      "file": "cc_e1_joint_grid_sb_ts.json",
+      "selection_counts": {
+        "64": {
+          "M64": 20
+        },
+        "128": {
+          "M128": 15,
+          "M64": 5
+        },
+        "256": {
+          "M256": 5,
+          "M128": 2,
+          "ladder": 10,
+          "M64": 3
+        },
+        "512": {
+          "M256": 4,
+          "M128": 1,
+          "ladder": 8,
+          "M64": 2,
+          "M512": 5
+        },
+        "1024": {
+          "M1024": 8,
+          "M256": 3,
+          "M64": 2,
+          "M512": 3,
+          "ladder": 4
+        }
+      },
+      "L_joint": 360
+    },
+    "a1_primary": {
+      "file": "cc_a1_fixed_sequence_sb_ts.json",
+      "selection_counts": {
+        "64": {
+          "M64": 20
+        },
+        "128": {
+          "M128": 12,
+          "M64": 8
+        },
+        "256": {
+          "ladder": 7,
+          "M256": 6,
+          "M64": 4,
+          "M128": 3
+        },
+        "512": {
+          "ladder": 7,
+          "M512": 5,
+          "M64": 3,
+          "M256": 4,
+          "M128": 1
+        },
+        "1024": {
+          "ladder": 6,
+          "M1024": 4,
+          "M512": 3,
+          "M64": 3,
+          "M256": 3,
+          "M128": 1
+        }
+      },
+      "deployed_seeds": {
+        "64": 20,
+        "128": 20,
+        "256": 20,
+        "512": 20,
+        "1024": 20
+      }
+    }
+  }
+}

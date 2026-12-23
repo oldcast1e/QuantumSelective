@@ -1,0 +1,577 @@
+{
+  "provenance": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "torch": "2.13.0+cu126",
+    "pennylane": "0.45.1",
+    "sklearn": "1.9.0",
+    "data_csv": "D:\\AIMLAB\\projects\\SelectiveQuantum\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "tag": "nocw",
+      "n_layers": 3,
+      "class_weight": false,
+      "train_info": {
+        "selected_dev_bacc": 0.6061896270308261,
+        "selected_step": 40,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 72,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.47918858556839505,
+          "dev_bacc": 0.5838222224803815
+        },
+        {
+          "step": 40,
+          "loss": 0.4795146209487219,
+          "dev_bacc": 0.6061896270308261
+        },
+        {
+          "step": 60,
+          "loss": 0.4622354326555915,
+          "dev_bacc": 0.5716997078282285
+        },
+        {
+          "step": 80,
+          "loss": 0.47357655235088486,
+          "dev_bacc": 0.5806129798616395
+        },
+        {
+          "step": 100,
+          "loss": 0.44693091912017413,
+          "dev_bacc": 0.5827069743667191
+        },
+        {
+          "step": 120,
+          "loss": 0.461587286250547,
+          "dev_bacc": 0.5896627536172956
+        },
+        {
+          "step": 140,
+          "loss": 0.45925810228824343,
+          "dev_bacc": 0.5971238796693754
+        },
+        {
+          "step": 160,
+          "loss": 0.45049985634358725,
+          "dev_bacc": 0.5956717336880442
+        },
+        {
+          "step": 180,
+          "loss": 0.47092830089062193,
+          "dev_bacc": 0.5907939753367526
+        },
+        {
+          "step": 200,
+          "loss": 0.453915869889132,
+          "dev_bacc": 0.5907939753367526
+        },
+        {
+          "step": 220,
+          "loss": 0.4695812006037922,
+          "dev_bacc": 0.5971079060635808
+        }
+      ],
+      "split_meta": {
+        "seed": 0,
+        "n_components": 8,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.7608179095826081
+      },
+      "timing_sec": {
+        "train": 57.0,
+        "forward": 2.8
+      },
+      "vqc": {
+        "test_acc": 0.7985,
+        "test_bacc": 0.5973404432879418,
+        "cal_acc": 0.8006,
+        "cal_bacc": 0.6005794605880425
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.797,
+          "test_bacc": 0.5706123184204793,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.80175,
+          "test_bacc": 0.5905237579121413,
+          "n_params": 2599
+        }
+      },
+      "dump": "results\\instances\\cc_nocw_seed0.npz"
+    },
+    {
+      "seed": 1,
+      "tag": "nocw",
+      "n_layers": 3,
+      "class_weight": false,
+      "train_info": {
+        "selected_dev_bacc": 0.5802014060146342,
+        "selected_step": 120,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 72,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.46967246289842046,
+          "dev_bacc": 0.5634272367854486
+        },
+        {
+          "step": 40,
+          "loss": 0.47738397264080357,
+          "dev_bacc": 0.5747139185010243
+        },
+        {
+          "step": 60,
+          "loss": 0.4630771910319055,
+          "dev_bacc": 0.5685841702295467
+        },
+        {
+          "step": 80,
+          "loss": 0.43530318358899894,
+          "dev_bacc": 0.5727871362274213
+        },
+        {
+          "step": 100,
+          "loss": 0.46318982997709535,
+          "dev_bacc": 0.5677766324369229
+        },
+        {
+          "step": 120,
+          "loss": 0.4666635435928767,
+          "dev_bacc": 0.5802014060146342
+        },
+        {
+          "step": 140,
+          "loss": 0.4682501622056251,
+          "dev_bacc": 0.5723007288137313
+        },
+        {
+          "step": 160,
+          "loss": 0.47425821251584377,
+          "dev_bacc": 0.5713184902957734
+        },
+        {
+          "step": 180,
+          "loss": 0.4712159847738944,
+          "dev_bacc": 0.5664826872306093
+        },
+        {
+          "step": 200,
+          "loss": 0.44987919965033113,
+          "dev_bacc": 0.570033968780038
+        },
+        {
+          "step": 220,
+          "loss": 0.4638306130798201,
+          "dev_bacc": 0.5669690946442991
+        }
+      ],
+      "split_meta": {
+        "seed": 1,
+        "n_components": 8,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.7567311818963314
+      },
+      "timing_sec": {
+        "train": 47.0,
+        "forward": 2.5
+      },
+      "vqc": {
+        "test_acc": 0.8034166666666667,
+        "test_bacc": 0.6004968738464694,
+        "cal_acc": 0.7973,
+        "cal_bacc": 0.5918254401680705
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8005833333333333,
+          "test_bacc": 0.5735872480737602,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8074166666666667,
+          "test_bacc": 0.6015809607727439,
+          "n_params": 2650
+        }
+      },
+      "dump": "results\\instances\\cc_nocw_seed1.npz"
+    },
+    {
+      "seed": 2,
+      "tag": "nocw",
+      "n_layers": 3,
+      "class_weight": false,
+      "train_info": {
+        "selected_dev_bacc": 0.561823663009195,
+        "selected_step": 100,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 72,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.506158934586489,
+          "dev_bacc": 0.5260500467591006
+        },
+        {
+          "step": 40,
+          "loss": 0.4766511549030241,
+          "dev_bacc": 0.5166793487415703
+        },
+        {
+          "step": 60,
+          "loss": 0.500972470434279,
+          "dev_bacc": 0.5242769765158952
+        },
+        {
+          "step": 80,
+          "loss": 0.4888573590458525,
+          "dev_bacc": 0.5551728344146981
+        },
+        {
+          "step": 100,
+          "loss": 0.4966399781565968,
+          "dev_bacc": 0.561823663009195
+        },
+        {
+          "step": 120,
+          "loss": 0.48541257056877135,
+          "dev_bacc": 0.5466124338547506
+        },
+        {
+          "step": 140,
+          "loss": 0.47026134826998534,
+          "dev_bacc": 0.5508163964707044
+        },
+        {
+          "step": 160,
+          "loss": 0.4524714707883675,
+          "dev_bacc": 0.5399775788660482
+        },
+        {
+          "step": 180,
+          "loss": 0.46823163520643296,
+          "dev_bacc": 0.5385254328847171
+        },
+        {
+          "step": 200,
+          "loss": 0.4842904205329674,
+          "dev_bacc": 0.5533997641714926
+        },
+        {
+          "step": 220,
+          "loss": 0.483945102534677,
+          "dev_bacc": 0.5542100616290755
+        }
+      ],
+      "split_meta": {
+        "seed": 2,
+        "n_components": 8,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.7658704114211325
+      },
+      "timing_sec": {
+        "train": 47.4,
+        "forward": 2.4
+      },
+      "vqc": {
+        "test_acc": 0.7933333333333333,
+        "test_bacc": 0.5683932662599736,
+        "cal_acc": 0.7932,
+        "cal_bacc": 0.5668594796464352
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7954166666666667,
+          "test_bacc": 0.5574551960459734,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8009166666666667,
+          "test_bacc": 0.582704382839674,
+          "n_params": 2715
+        }
+      },
+      "dump": "results\\instances\\cc_nocw_seed2.npz"
+    },
+    {
+      "seed": 3,
+      "tag": "nocw",
+      "n_layers": 3,
+      "class_weight": false,
+      "train_info": {
+        "selected_dev_bacc": 0.5738256495448975,
+        "selected_step": 100,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 72,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.5135554533828376,
+          "dev_bacc": 0.54248833926777
+        },
+        {
+          "step": 40,
+          "loss": 0.5015080051516009,
+          "dev_bacc": 0.5537845828565454
+        },
+        {
+          "step": 60,
+          "loss": 0.5002056413116814,
+          "dev_bacc": 0.5618556102207843
+        },
+        {
+          "step": 80,
+          "loss": 0.49188928079666794,
+          "dev_bacc": 0.5641180536596984
+        },
+        {
+          "step": 100,
+          "loss": 0.505683585934993,
+          "dev_bacc": 0.5738256495448975
+        },
+        {
+          "step": 120,
+          "loss": 0.48976426639987314,
+          "dev_bacc": 0.5686269669317318
+        },
+        {
+          "step": 140,
+          "loss": 0.48325151327402843,
+          "dev_bacc": 0.5576197003932412
+        },
+        {
+          "step": 160,
+          "loss": 0.47780310409583976,
+          "dev_bacc": 0.5700791129130629
+        },
+        {
+          "step": 180,
+          "loss": 0.4892376087082389,
+          "dev_bacc": 0.5689478911936059
+        },
+        {
+          "step": 200,
+          "loss": 0.5031028900966855,
+          "dev_bacc": 0.5663645234928177
+        },
+        {
+          "step": 220,
+          "loss": 0.49936020611531096,
+          "dev_bacc": 0.5637811557920295
+        }
+      ],
+      "split_meta": {
+        "seed": 3,
+        "n_components": 8,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.7572481522075332
+      },
+      "timing_sec": {
+        "train": 47.9,
+        "forward": 2.4
+      },
+      "vqc": {
+        "test_acc": 0.7804166666666666,
+        "test_bacc": 0.5549748986908875,
+        "cal_acc": 0.7847,
+        "cal_bacc": 0.5633444275098426
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7958333333333333,
+          "test_bacc": 0.5656815572664786,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.8008333333333333,
+          "test_bacc": 0.5906097511220239,
+          "n_params": 2660
+        }
+      },
+      "dump": "results\\instances\\cc_nocw_seed3.npz"
+    },
+    {
+      "seed": 4,
+      "tag": "nocw",
+      "n_layers": 3,
+      "class_weight": false,
+      "train_info": {
+        "selected_dev_bacc": 0.5635967332524003,
+        "selected_step": 40,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 72,
+        "class_weight": null
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.506551482394111,
+          "dev_bacc": 0.5352842430543857
+        },
+        {
+          "step": 40,
+          "loss": 0.5260455729759498,
+          "dev_bacc": 0.5635967332524003
+        },
+        {
+          "step": 60,
+          "loss": 0.46778064100905725,
+          "dev_bacc": 0.5623130362049036
+        },
+        {
+          "step": 80,
+          "loss": 0.4566167878282087,
+          "dev_bacc": 0.5402985031279225
+        },
+        {
+          "step": 100,
+          "loss": 0.47718212893166945,
+          "dev_bacc": 0.5514742186002475
+        },
+        {
+          "step": 120,
+          "loss": 0.4509381221107264,
+          "dev_bacc": 0.5522845160578302
+        },
+        {
+          "step": 140,
+          "loss": 0.46992859683595883,
+          "dev_bacc": 0.5514742186002475
+        },
+        {
+          "step": 160,
+          "loss": 0.49539962898061285,
+          "dev_bacc": 0.5595612195702809
+        },
+        {
+          "step": 180,
+          "loss": 0.45985157657962145,
+          "dev_bacc": 0.5437081418920882
+        },
+        {
+          "step": 200,
+          "loss": 0.47838068365375824,
+          "dev_bacc": 0.5603715170278638
+        },
+        {
+          "step": 220,
+          "loss": 0.4619976351176042,
+          "dev_bacc": 0.5503429968807905
+        }
+      ],
+      "split_meta": {
+        "seed": 4,
+        "n_components": 8,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.7817356456260451
+      },
+      "timing_sec": {
+        "train": 47.2,
+        "forward": 2.4
+      },
+      "vqc": {
+        "test_acc": 0.7940833333333334,
+        "test_bacc": 0.5661768346145368,
+        "cal_acc": 0.7905,
+        "cal_bacc": 0.5576814750007199
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.7961666666666667,
+          "test_bacc": 0.5636023196638129,
+          "n_params": 9
+        },
+        "svm_rbf": {
+          "test_acc": 0.80125,
+          "test_bacc": 0.5869652597107822,
+          "n_params": 2672
+        }
+      },
+      "dump": "results\\instances\\cc_nocw_seed4.npz"
+    }
+  ]
+}

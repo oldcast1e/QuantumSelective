@@ -1,0 +1,4385 @@
+{
+  "provenance": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "torch": "2.13.0+cu126",
+    "pennylane": "0.45.1",
+    "sklearn": "1.9.0",
+    "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+  },
+  "n_qubits": 12,
+  "dataset": "credit_card_uci350",
+  "dataset_key": "cc",
+  "readout": "wire0",
+  "select": "wnll",
+  "schema_version": "tscale-v1",
+  "complete": true,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "n_layers": 3,
+  "steps": 220,
+  "train_scales": true,
+  "class_weight": true,
+  "class_weight_by_seed": {
+    "0": [
+      0.4426666666666667,
+      1.5573333333333335
+    ],
+    "1": [
+      0.44233333333333336,
+      1.5576666666666665
+    ],
+    "2": [
+      0.4426666666666667,
+      1.5573333333333335
+    ],
+    "3": [
+      0.4426666666666667,
+      1.5573333333333335
+    ],
+    "4": [
+      0.4426666666666667,
+      1.5573333333333335
+    ],
+    "5": [
+      0.44233333333333336,
+      1.5576666666666665
+    ],
+    "6": [
+      0.4426666666666667,
+      1.5573333333333335
+    ],
+    "7": [
+      0.44233333333333336,
+      1.5576666666666665
+    ],
+    "8": [
+      0.44233333333333336,
+      1.5576666666666665
+    ],
+    "9": [
+      0.4426666666666667,
+      1.5573333333333335
+    ],
+    "10": [
+      0.44233333333333336,
+      1.5576666666666665
+    ],
+    "11": [
+      0.44233333333333336,
+      1.5576666666666665
+    ],
+    "12": [
+      0.44233333333333336,
+      1.5576666666666665
+    ],
+    "13": [
+      0.4426666666666667,
+      1.5573333333333335
+    ],
+    "14": [
+      0.44233333333333336,
+      1.5576666666666665
+    ],
+    "15": [
+      0.4426666666666667,
+      1.5573333333333335
+    ],
+    "16": [
+      0.44233333333333336,
+      1.5576666666666665
+    ],
+    "17": [
+      0.44233333333333336,
+      1.5576666666666665
+    ],
+    "18": [
+      0.4426666666666667,
+      1.5573333333333335
+    ],
+    "19": [
+      0.44233333333333336,
+      1.5576666666666665
+    ]
+  },
+  "selected_step_by_seed": {
+    "0": 100,
+    "1": 180,
+    "2": 120,
+    "3": 200,
+    "4": 220,
+    "5": 180,
+    "6": 220,
+    "7": 180,
+    "8": 220,
+    "9": 160,
+    "10": 140,
+    "11": 220,
+    "12": 200,
+    "13": 180,
+    "14": 200,
+    "15": 220,
+    "16": 100,
+    "17": 200,
+    "18": 220,
+    "19": 220
+  },
+  "selected_step_by_dev_nll_by_seed": {
+    "0": 60,
+    "1": 200,
+    "2": 180,
+    "3": 140,
+    "4": 80,
+    "5": 160,
+    "6": 100,
+    "7": 120,
+    "8": 200,
+    "9": 100,
+    "10": 180,
+    "11": 160,
+    "12": 180,
+    "13": 160,
+    "14": 200,
+    "15": 180,
+    "16": 60,
+    "17": 160,
+    "18": 140,
+    "19": 140
+  },
+  "n_seeds_same_step_both_criteria": 1,
+  "config": {
+    "tag": "q12_tsw",
+    "dataset_key": "cc",
+    "ref_tag": "q12_ts",
+    "n_qubits": 12,
+    "n_components": 12,
+    "n_layers": 3,
+    "steps": 220,
+    "lr": 0.08,
+    "batch": 1024,
+    "readout": "wire0",
+    "threads": 4,
+    "select": "wnll",
+    "train_scales": true,
+    "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+  },
+  "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+  "ref_tag": "q12_ts",
+  "source_data": null,
+  "code_sha256": {
+    "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+    "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+    "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+  },
+  "alt_checkpoint_sha256": {
+    "0": "f1cee46b1367dcaf377a63f9f20fae32906e84ec69839e48c35ed748b9d8ac08",
+    "1": "65373831c22c78fcfd8d193ecc415fadf05febe0dff72876fbe2e31de9d43d25",
+    "2": "7332183418d0c7aef034574f75d6181ead922a3ee26b413923cd65aa26775e56",
+    "3": "6ab8079a1324244e8f42e747743f21713a6aa96b6d9802b2115e0639ac69ef78",
+    "4": "88d9a5f1933787a7688a277b9aed26ac1144c51508f005eb349afe5d395535b8",
+    "5": "dc56bbe966dfd26941d8918ce5384ceea7ad394b3a965bca9dabfb07a56ba9ca",
+    "6": "af4d3dabec214d4c146bb07b6c1533af565c891e76494eeee08bc6af7ae5a8c1",
+    "7": "5f75484884725df6357932aaa9c38a196bbaf21eea0b83678bbfcd3d4dc40667",
+    "8": "46e8cac2cd986fa183e6feed9d8bf94ce58644b0ac78bd091f94c333a2ffc0e6",
+    "9": "a9bd27a4577ea58df8b4f7f1f0f2793e3b3d909af664b77a34f3fee67c5f5365",
+    "10": "530bd99d16135d95ce63a87ed49aab922d6d6bb653c7ad6e44b91ac29b1bb811",
+    "11": "16a4e611ff210d7eecd7157feedc0b491437610fecc9fd07ef46e47d609f78d5",
+    "12": "11a6895564339d749281c7436cf7ee23c8c7b4a39bce861713f5c2d3368e3dde",
+    "13": "51b7d130fb193d01e266e7500b0f07332c09b4ed969d27142bf37348f9103755",
+    "14": "521a2cf76bcd3463fd10d77a873913e87b6fea38e79b21114f037e143627968e",
+    "15": "e1a40680b305bc74bfc61060a01b35e6c637e882f344c9a017ddc3290094b865",
+    "16": "18addcc99a8c89ab09a875b70f63b0ca0472ab38c8aa0d61c9df677b333f18bb",
+    "17": "9095e00849bbf178f776514c0d7d52df4284cdb679ec49f683a3a5874721f04f",
+    "18": "35827b34b48031cc27b3cb9c02ed307172d70c625a1f688f1776d56f25a45016",
+    "19": "a8f2844c95294ec741875880a87e9c4fc3d5bc7f96fe36e086f03d32eaa812bd"
+  },
+  "torch_threads": [
+    4
+  ],
+  "torch_threads_by_seed": {
+    "0": 4,
+    "1": 4,
+    "2": 4,
+    "3": 4,
+    "4": 4,
+    "5": 4,
+    "6": 4,
+    "7": 4,
+    "8": 4,
+    "9": 4,
+    "10": 4,
+    "11": 4,
+    "12": 4,
+    "13": 4,
+    "14": 4,
+    "15": 4,
+    "16": 4,
+    "17": 4,
+    "18": 4,
+    "19": 4
+  },
+  "sha256": {
+    "0": {
+      "piece": "e3f5b8b32f5e6dc025fbdf288be43b655bb1bbbe47e492b63bccd5aa08528006",
+      "dump": "25c6c852d36b14ad90a6d8bab8321338fb41d982368078cdb7bbf573cbc91160"
+    },
+    "1": {
+      "piece": "71026c5a1df22dc0d808f1605926842dd63f4b5343c12720f8b3b9180b673de3",
+      "dump": "729dd623ea19449cfc8ee947ed4e14418791da0b2fdd4c50fa6385f7aef8f30d"
+    },
+    "2": {
+      "piece": "8153b938cb949b20d8599e8bfd62a86d2f5b73dcec4dc1ba3af8df25d148e679",
+      "dump": "259a5ac7612deb500d0c4f14fcaebecb92fc681309362272683e86654c03c7eb"
+    },
+    "3": {
+      "piece": "430f476bbb90a72b95ac7b28908c52e51138233f4144ccf0ebb592002ca00e31",
+      "dump": "1c49a9f7aa7ecd2dbc816ac8db65cbfa4c5e090725a53cfb9ce29b8cc5c8dfc4"
+    },
+    "4": {
+      "piece": "d0b1d325338a7549556cd4488bd86f2fb3e195578f3a8b6ccadfd61373dd150c",
+      "dump": "00d7664ed77c26dc3b05372035e43a8ef68a40d583701d250b738a2f2e32d50d"
+    },
+    "5": {
+      "piece": "64bfc9c3aa157460fb22bf16c6470408cca373426d5ea38b425aa5a039c60701",
+      "dump": "516193c2dda99fecee1bc216e53d0142bb462bce846bc14084c7109c4700839b"
+    },
+    "6": {
+      "piece": "9366b52ae0e1641b97db74094555f26520de923c4c6913a7153abd180ff5d687",
+      "dump": "6730e68ddff562b584c08519f2025456a169338e9fd47ee98595e47af64c258e"
+    },
+    "7": {
+      "piece": "ead9a0f453d1ef56459eea451da8259a3619914786b8f419bd2417d64ba9c7bc",
+      "dump": "2e7c3f66852335241129935a3e8c9722577b0d814af6aefa630d686a0c377fc7"
+    },
+    "8": {
+      "piece": "37854eb6f71500ee1bda1347a32ec152a49dad268e06c347f4943c2c6386ea2b",
+      "dump": "49a4ab67bf9af1e2a92555cb25313c728209110de3db2655925cc91fe5608fa7"
+    },
+    "9": {
+      "piece": "31a9f6c1cb2e2e81e04570514988bd3d4d7acd2e06457a7d5095cd8424fb084c",
+      "dump": "68f83dacc8477b92f9e74179aaea275d58009013071473617d326c50b6aa9cc5"
+    },
+    "10": {
+      "piece": "0610f89656e9abaac24ba044efc2ba57ca42a4ffb8ed1f17bd58b0e29ff29b2e",
+      "dump": "d41916f9399873a7804844ab9476bda464229124417e9a2bce25f7f095c797d6"
+    },
+    "11": {
+      "piece": "90108f7ebd5103bce22d16ad097ceb5c69026bedd77f03513dba1fbdb7135aad",
+      "dump": "8af875dfb71d96f27f13c065e98532844fa686e99bde9f6e5726ff603b2f0ee4"
+    },
+    "12": {
+      "piece": "f5c10f76b73dfa5a9db6ee0b9a0fcd708573bf30a78ebd2f7ac864a8001e980f",
+      "dump": "5b91c417f689979ef2be96305d3e936c3703e3aaa34cdec0b7691a0039d22fed"
+    },
+    "13": {
+      "piece": "7cb2fe6aea88fbe1c16484ae07d9811a734eb439d6271020f5257da77e4f3300",
+      "dump": "4ed7edee73bfd3df730e8048bf10f16675f203d0350e38428d5fd72a0366b02f"
+    },
+    "14": {
+      "piece": "fac680de78630472053556048518ea9d7421e0ec86e2e7c8a1db342a89acdd96",
+      "dump": "7739aafe6b077c5b1e8d82603df5639bf0283d583e600e0b26ed5830ffd5dde8"
+    },
+    "15": {
+      "piece": "20a43705b4ac83415b12284d58cf17053b2c2a5eaf0577b833d6535a5055cecc",
+      "dump": "6aff1d4d28dbbbbbaa5b10eff50d77cbd86d3fdb8376433d6a721763e9aa91ee"
+    },
+    "16": {
+      "piece": "e226a6676844d6ac7c67a67ee5951e1c2373d358336acfb566376de1d3590a43",
+      "dump": "9eb116dabb8215e5046805960aa24050617d24b74a1246ef0eacb4b6e0ba0d22"
+    },
+    "17": {
+      "piece": "76d965f64acfab3c3ba74992aea89c3677a59dfd1c580456e9d534e9a656b4fc",
+      "dump": "e0e641052f3f8ba2a1f0bdeeacc9c2c2d77cf433fe939f6d7530b33d8a5c1efb"
+    },
+    "18": {
+      "piece": "12ffb2e224d37a80d5413568ea415c58bead3d7ee13eed2e3acd9cfb5bc76cf5",
+      "dump": "6a7b33c65ec38ab76e2b13a9c1c5872ae9d9a573d59316b764e30b51c17309ba"
+    },
+    "19": {
+      "piece": "bdde5cdb93469ef22694d1a183a4f802c4a5a315cc9a1f4b92f6f1542a092a59",
+      "dump": "f4b2dad04668dc22c8d3c9076f9edc17bbb10f689585311bbb3a87ac6739f361"
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 0,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8927961525363314
+      },
+      "elapsed": 6989.1,
+      "timing_sec": {
+        "train": 6776.5,
+        "forward": 196.9
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 100,
+        "selected_dev_wnll": 0.5984195264448684,
+        "selected_dev_nll": 0.5718457138546598,
+        "selected_dev_bacc": 0.6635827926509796,
+        "selected_step_by_dev_nll": 60,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.4426666666666667,
+          1.5573333333333335
+        ],
+        "class_weight_pos_rate": 0.22133333333333333,
+        "scale_summary": {
+          "mean": 0.6285654603903418,
+          "min": -1.1513064294707755,
+          "max": 3.453877827427733,
+          "abs_max": 3.453877827427733,
+          "max_abs_change_from_1": 2.453877827427733,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6668604634077835,
+          "dev_wnll": 0.667832747501348,
+          "dev_nll": 0.6515767792004791,
+          "dev_bacc": 0.6634303173229399
+        },
+        {
+          "step": 40,
+          "loss": 0.6213099672069186,
+          "dev_wnll": 0.6272024700662662,
+          "dev_nll": 0.6008174358804577,
+          "dev_bacc": 0.6501039736522634
+        },
+        {
+          "step": 60,
+          "loss": 0.6017751140002965,
+          "dev_wnll": 0.6027038878695715,
+          "dev_nll": 0.5615414423536454,
+          "dev_bacc": 0.6680118378940398
+        },
+        {
+          "step": 80,
+          "loss": 0.6040210153618036,
+          "dev_wnll": 0.5997654833913519,
+          "dev_nll": 0.5939007420128068,
+          "dev_bacc": 0.6654270180472703
+        },
+        {
+          "step": 100,
+          "loss": 0.6071581479204717,
+          "dev_wnll": 0.5984195264448684,
+          "dev_nll": 0.5718457138546598,
+          "dev_bacc": 0.6635827926509796
+        },
+        {
+          "step": 120,
+          "loss": 0.6002316344399373,
+          "dev_wnll": 0.6000442312623152,
+          "dev_nll": 0.5910591787329034,
+          "dev_bacc": 0.6688293960815292
+        },
+        {
+          "step": 140,
+          "loss": 0.5931406923313365,
+          "dev_wnll": 0.59925692758118,
+          "dev_nll": 0.6071307189483393,
+          "dev_bacc": 0.6721664275466284
+        },
+        {
+          "step": 160,
+          "loss": 0.5851391317624014,
+          "dev_wnll": 0.6010160408203428,
+          "dev_nll": 0.606007718145222,
+          "dev_bacc": 0.6709872850097874
+        },
+        {
+          "step": 180,
+          "loss": 0.5889103674959362,
+          "dev_wnll": 0.602108955684178,
+          "dev_nll": 0.6156439728521027,
+          "dev_bacc": 0.669678901480608
+        },
+        {
+          "step": 200,
+          "loss": 0.5716009226577576,
+          "dev_wnll": 0.5999180570779824,
+          "dev_nll": 0.6085577295602665,
+          "dev_bacc": 0.6671521674730917
+        },
+        {
+          "step": 220,
+          "loss": 0.596348721072797,
+          "dev_wnll": 0.6010032743423268,
+          "dev_nll": 0.595936012279274,
+          "dev_bacc": 0.6701290667348208
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7456666666666667,
+        "test_bacc": 0.6651338131751757,
+        "cal_acc": 0.7485,
+        "cal_bacc": 0.6673085639240971
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8036666666666666,
+          "test_bacc": 0.5952615282102075,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.804,
+          "test_bacc": 0.5989828208707818,
+          "n_params": 2656
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed0.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed0_altckpt.npz",
+        "sha256": "f1cee46b1367dcaf377a63f9f20fae32906e84ec69839e48c35ed748b9d8ac08",
+        "select": "nll",
+        "step": 60
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 1,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 1,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8927343653477187
+      },
+      "elapsed": 5869.3,
+      "timing_sec": {
+        "train": 5665.6,
+        "forward": 192.4
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 180,
+        "selected_dev_wnll": 0.6010083569407255,
+        "selected_dev_nll": 0.5745562598938638,
+        "selected_dev_bacc": 0.6759062328289485,
+        "selected_step_by_dev_nll": 200,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.44233333333333336,
+          1.5576666666666665
+        ],
+        "class_weight_pos_rate": 0.22116666666666668,
+        "scale_summary": {
+          "mean": 0.4806397099048028,
+          "min": -1.6284404515950333,
+          "max": 2.943682926786368,
+          "abs_max": 2.943682926786368,
+          "max_abs_change_from_1": 2.6284404515950333,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.663315271798258,
+          "dev_wnll": 0.6627680904512694,
+          "dev_nll": 0.6404477486434437,
+          "dev_bacc": 0.6623904858419922
+        },
+        {
+          "step": 40,
+          "loss": 0.6241747381739428,
+          "dev_wnll": 0.6266447989176707,
+          "dev_nll": 0.6064097592503936,
+          "dev_bacc": 0.6386833799443568
+        },
+        {
+          "step": 60,
+          "loss": 0.6060822708439817,
+          "dev_wnll": 0.6123837604779714,
+          "dev_nll": 0.600407914513678,
+          "dev_bacc": 0.6473821712473051
+        },
+        {
+          "step": 80,
+          "loss": 0.5710615351322851,
+          "dev_wnll": 0.6080774986221215,
+          "dev_nll": 0.5684437674503263,
+          "dev_bacc": 0.6730443304902783
+        },
+        {
+          "step": 100,
+          "loss": 0.6117018946060552,
+          "dev_wnll": 0.6042392534684696,
+          "dev_nll": 0.5943584344573047,
+          "dev_bacc": 0.6700548458791651
+        },
+        {
+          "step": 120,
+          "loss": 0.5793406727504121,
+          "dev_wnll": 0.6043603214199219,
+          "dev_nll": 0.5813457756016981,
+          "dev_bacc": 0.6672545599788909
+        },
+        {
+          "step": 140,
+          "loss": 0.582490361489832,
+          "dev_wnll": 0.6036525537110157,
+          "dev_nll": 0.6175417482525223,
+          "dev_bacc": 0.6669754737579214
+        },
+        {
+          "step": 160,
+          "loss": 0.588584443204743,
+          "dev_wnll": 0.6038477906321603,
+          "dev_nll": 0.5893218222315666,
+          "dev_bacc": 0.6703665525675208
+        },
+        {
+          "step": 180,
+          "loss": 0.6021282173283383,
+          "dev_wnll": 0.6010083569407255,
+          "dev_nll": 0.5745562598938638,
+          "dev_bacc": 0.6759062328289485
+        },
+        {
+          "step": 200,
+          "loss": 0.5789879810186948,
+          "dev_wnll": 0.6026157512091123,
+          "dev_nll": 0.5545542643215345,
+          "dev_bacc": 0.666995046038353
+        },
+        {
+          "step": 220,
+          "loss": 0.577352035752361,
+          "dev_wnll": 0.6061585313374345,
+          "dev_nll": 0.5635136050539492,
+          "dev_bacc": 0.6813560255802456
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7638333333333334,
+        "test_bacc": 0.6778757250158884,
+        "cal_acc": 0.7642,
+        "cal_bacc": 0.6743132430753114
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8045833333333333,
+          "test_bacc": 0.5962547034213929,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.808,
+          "test_bacc": 0.6201664196394462,
+          "n_params": 2673
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed1.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed1_altckpt.npz",
+        "sha256": "65373831c22c78fcfd8d193ecc415fadf05febe0dff72876fbe2e31de9d43d25",
+        "select": "nll",
+        "step": 200
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 2,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 2,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8959066553457022
+      },
+      "elapsed": 6009.5,
+      "timing_sec": {
+        "train": 5686.4,
+        "forward": 306.3
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 120,
+        "selected_dev_wnll": 0.5942670674885766,
+        "selected_dev_nll": 0.5773537084088058,
+        "selected_dev_bacc": 0.6784411503319606,
+        "selected_step_by_dev_nll": 180,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.4426666666666667,
+          1.5573333333333335
+        ],
+        "class_weight_pos_rate": 0.22133333333333333,
+        "scale_summary": {
+          "mean": 0.3509024615514689,
+          "min": -0.6750662372392978,
+          "max": 2.3048069708731718,
+          "abs_max": 2.3048069708731718,
+          "max_abs_change_from_1": 1.6750662372392977,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6612091684107073,
+          "dev_wnll": 0.6406420058916131,
+          "dev_nll": 0.6095809600528033,
+          "dev_bacc": 0.6520295192235086
+        },
+        {
+          "step": 40,
+          "loss": 0.6272650018476547,
+          "dev_wnll": 0.6079525217826671,
+          "dev_nll": 0.5638405892325347,
+          "dev_bacc": 0.6647866216695032
+        },
+        {
+          "step": 60,
+          "loss": 0.5869320408116272,
+          "dev_wnll": 0.6058658257928923,
+          "dev_nll": 0.5616501803663421,
+          "dev_bacc": 0.6682441812510529
+        },
+        {
+          "step": 80,
+          "loss": 0.6088829465100394,
+          "dev_wnll": 0.6007181982131486,
+          "dev_nll": 0.5992106919345551,
+          "dev_bacc": 0.6745334254961983
+        },
+        {
+          "step": 100,
+          "loss": 0.6042428260547372,
+          "dev_wnll": 0.5957401443998652,
+          "dev_nll": 0.6023085066385652,
+          "dev_bacc": 0.6786894672947682
+        },
+        {
+          "step": 120,
+          "loss": 0.5883299903977757,
+          "dev_wnll": 0.5942670674885766,
+          "dev_nll": 0.5773537084088058,
+          "dev_bacc": 0.6784411503319606
+        },
+        {
+          "step": 140,
+          "loss": 0.591372230088294,
+          "dev_wnll": 0.5969352438357063,
+          "dev_nll": 0.5781521518860839,
+          "dev_bacc": 0.6743896630440465
+        },
+        {
+          "step": 160,
+          "loss": 0.5684654310560473,
+          "dev_wnll": 0.5952966158672593,
+          "dev_nll": 0.5807735494442163,
+          "dev_bacc": 0.6734428638642185
+        },
+        {
+          "step": 180,
+          "loss": 0.5820370209403101,
+          "dev_wnll": 0.5973342764980355,
+          "dev_nll": 0.5606270519926339,
+          "dev_bacc": 0.6709640506740862
+        },
+        {
+          "step": 200,
+          "loss": 0.588713616737193,
+          "dev_wnll": 0.5950682363866644,
+          "dev_nll": 0.6007199961410511,
+          "dev_bacc": 0.6782320413106488
+        },
+        {
+          "step": 220,
+          "loss": 0.589576587956508,
+          "dev_wnll": 0.599008253283488,
+          "dev_nll": 0.6009484059937226,
+          "dev_bacc": 0.6736752072212315
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7564166666666666,
+        "test_bacc": 0.6973956192406119,
+        "cal_acc": 0.76,
+        "cal_bacc": 0.7009095460071646
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8025833333333333,
+          "test_bacc": 0.5855280079844272,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.8081666666666667,
+          "test_bacc": 0.6101562133379863,
+          "n_params": 2714
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed2.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed2_altckpt.npz",
+        "sha256": "7332183418d0c7aef034574f75d6181ead922a3ee26b413923cd65aa26775e56",
+        "select": "nll",
+        "step": 180
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 3,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 3,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8914666201984198
+      },
+      "elapsed": 7941.8,
+      "timing_sec": {
+        "train": 7742.9,
+        "forward": 179.3
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 200,
+        "selected_dev_wnll": 0.5803059074982417,
+        "selected_dev_nll": 0.5546129472856527,
+        "selected_dev_bacc": 0.6964927770258889,
+        "selected_step_by_dev_nll": 140,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.4426666666666667,
+          1.5573333333333335
+        ],
+        "class_weight_pos_rate": 0.22133333333333333,
+        "scale_summary": {
+          "mean": 0.39280557110332626,
+          "min": -1.9554581250854948,
+          "max": 3.02307680233925,
+          "abs_max": 3.02307680233925,
+          "max_abs_change_from_1": 2.955458125085495,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.585245217556117,
+          "dev_wnll": 0.6002814003890066,
+          "dev_nll": 0.5796349188613914,
+          "dev_bacc": 0.6896008921984909
+        },
+        {
+          "step": 40,
+          "loss": 0.5889472514229186,
+          "dev_wnll": 0.6030408509673704,
+          "dev_nll": 0.6180750473789247,
+          "dev_bacc": 0.6877145545687418
+        },
+        {
+          "step": 60,
+          "loss": 0.5902724601286307,
+          "dev_wnll": 0.5949370568919474,
+          "dev_nll": 0.5905819872420919,
+          "dev_bacc": 0.6898492091612985
+        },
+        {
+          "step": 80,
+          "loss": 0.5688305182220877,
+          "dev_wnll": 0.5905144028013181,
+          "dev_nll": 0.5678087009478199,
+          "dev_bacc": 0.6897780540082133
+        },
+        {
+          "step": 100,
+          "loss": 0.6083110345782307,
+          "dev_wnll": 0.5853254718391944,
+          "dev_nll": 0.5926357952691883,
+          "dev_bacc": 0.6951045254677362
+        },
+        {
+          "step": 120,
+          "loss": 0.5696134643203985,
+          "dev_wnll": 0.5854506790507139,
+          "dev_nll": 0.5637986697375239,
+          "dev_bacc": 0.688189406304637
+        },
+        {
+          "step": 140,
+          "loss": 0.5913720965823849,
+          "dev_wnll": 0.5883597018290722,
+          "dev_nll": 0.5348205419704073,
+          "dev_bacc": 0.6869942901620014
+        },
+        {
+          "step": 160,
+          "loss": 0.5508405289116741,
+          "dev_wnll": 0.5879462326368232,
+          "dev_nll": 0.5746618661130499,
+          "dev_bacc": 0.6927941612114383
+        },
+        {
+          "step": 180,
+          "loss": 0.5844963843463338,
+          "dev_wnll": 0.5887003856805152,
+          "dev_nll": 0.5713839239783557,
+          "dev_bacc": 0.6808081482815305
+        },
+        {
+          "step": 200,
+          "loss": 0.5694376834897239,
+          "dev_wnll": 0.5803059074982417,
+          "dev_nll": 0.5546129472856527,
+          "dev_bacc": 0.6964927770258889
+        },
+        {
+          "step": 220,
+          "loss": 0.5889456003693778,
+          "dev_wnll": 0.5852274986079388,
+          "dev_nll": 0.5784039382275376,
+          "dev_bacc": 0.6918793092431996
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.75525,
+        "test_bacc": 0.6870690159812716,
+        "cal_acc": 0.7574,
+        "cal_bacc": 0.687426104611258
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8015833333333333,
+          "test_bacc": 0.5956777063187956,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.8034166666666667,
+          "test_bacc": 0.6081859488465783,
+          "n_params": 2666
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed3.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed3_altckpt.npz",
+        "sha256": "6ab8079a1324244e8f42e747743f21713a6aa96b6d9802b2115e0639ac69ef78",
+        "select": "nll",
+        "step": 140
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 4,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 4,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8950342773675658
+      },
+      "elapsed": 5723.7,
+      "timing_sec": {
+        "train": 5552.8,
+        "forward": 153.4
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 220,
+        "selected_dev_wnll": 0.6016712382436602,
+        "selected_dev_nll": 0.5936319657937327,
+        "selected_dev_bacc": 0.6861186461352586,
+        "selected_step_by_dev_nll": 80,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.4426666666666667,
+          1.5573333333333335
+        ],
+        "class_weight_pos_rate": 0.22133333333333333,
+        "scale_summary": {
+          "mean": 0.86557237136589,
+          "min": -1.0422290783429116,
+          "max": 7.121367745835854,
+          "abs_max": 7.121367745835854,
+          "max_abs_change_from_1": 6.121367745835854,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6604412408674883,
+          "dev_wnll": 0.6589546534950869,
+          "dev_nll": 0.6293846739524952,
+          "dev_bacc": 0.6735067582873971
+        },
+        {
+          "step": 40,
+          "loss": 0.6152651198017284,
+          "dev_wnll": 0.6284335792991166,
+          "dev_nll": 0.5997278269033904,
+          "dev_bacc": 0.6719820050069993
+        },
+        {
+          "step": 60,
+          "loss": 0.5844665712305839,
+          "dev_wnll": 0.6123315944538454,
+          "dev_nll": 0.5970871778640626,
+          "dev_bacc": 0.6685723662428337
+        },
+        {
+          "step": 80,
+          "loss": 0.5818357229544526,
+          "dev_wnll": 0.6095717077301321,
+          "dev_nll": 0.5723527704953554,
+          "dev_bacc": 0.6717017408326025
+        },
+        {
+          "step": 100,
+          "loss": 0.5814135037471868,
+          "dev_wnll": 0.6033925671451409,
+          "dev_nll": 0.6132600985835841,
+          "dev_bacc": 0.6831896676909137
+        },
+        {
+          "step": 120,
+          "loss": 0.5788090363033449,
+          "dev_wnll": 0.6043725428292618,
+          "dev_nll": 0.612849946421574,
+          "dev_bacc": 0.67925870851945
+        },
+        {
+          "step": 140,
+          "loss": 0.5703706524534626,
+          "dev_wnll": 0.6027097270745257,
+          "dev_nll": 0.618928568556712,
+          "dev_bacc": 0.6898245226796159
+        },
+        {
+          "step": 160,
+          "loss": 0.581897679267881,
+          "dev_wnll": 0.6026289534452426,
+          "dev_nll": 0.6081557109491446,
+          "dev_bacc": 0.684120493264947
+        },
+        {
+          "step": 180,
+          "loss": 0.5746406814786391,
+          "dev_wnll": 0.6033622542561,
+          "dev_nll": 0.5863210001517402,
+          "dev_bacc": 0.6891754134259609
+        },
+        {
+          "step": 200,
+          "loss": 0.5744799800804344,
+          "dev_wnll": 0.6040960304995681,
+          "dev_nll": 0.6032120720275741,
+          "dev_bacc": 0.6776381136042844
+        },
+        {
+          "step": 220,
+          "loss": 0.5795864447112952,
+          "dev_wnll": 0.6016712382436602,
+          "dev_nll": 0.5936319657937327,
+          "dev_bacc": 0.6861186461352586
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7444166666666666,
+        "test_bacc": 0.6857798031985121,
+        "cal_acc": 0.7468,
+        "cal_bacc": 0.6930823235264343
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8058333333333333,
+          "test_bacc": 0.6006993791878854,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.8049166666666666,
+          "test_bacc": 0.6110374723979133,
+          "n_params": 2701
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed4.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed4_altckpt.npz",
+        "sha256": "88d9a5f1933787a7688a277b9aed26ac1144c51508f005eb349afe5d395535b8",
+        "select": "nll",
+        "step": 80
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 5,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 5,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8945951765268118
+      },
+      "elapsed": 4773.7,
+      "timing_sec": {
+        "train": 4618.6,
+        "forward": 141.3
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 180,
+        "selected_dev_wnll": 0.5848081492792908,
+        "selected_dev_nll": 0.5825093219964098,
+        "selected_dev_bacc": 0.7095582318836797,
+        "selected_step_by_dev_nll": 160,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.44233333333333336,
+          1.5576666666666665
+        ],
+        "class_weight_pos_rate": 0.22116666666666668,
+        "scale_summary": {
+          "mean": 0.21684266788060771,
+          "min": -1.281359004992854,
+          "max": 2.2458355971966864,
+          "abs_max": 2.2458355971966864,
+          "max_abs_change_from_1": 2.2813590049928543,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6367476378161749,
+          "dev_wnll": 0.6333941708184042,
+          "dev_nll": 0.5945611551298212,
+          "dev_bacc": 0.6710276607065448
+        },
+        {
+          "step": 40,
+          "loss": 0.5971116903028061,
+          "dev_wnll": 0.5975752831512455,
+          "dev_nll": 0.6007883944607293,
+          "dev_bacc": 0.6956597380793939
+        },
+        {
+          "step": 60,
+          "loss": 0.5884620142828656,
+          "dev_wnll": 0.5928450676191375,
+          "dev_nll": 0.5953450168476382,
+          "dev_bacc": 0.6914096536286283
+        },
+        {
+          "step": 80,
+          "loss": 0.5880155079006522,
+          "dev_wnll": 0.5885662136523446,
+          "dev_nll": 0.5928518501604096,
+          "dev_bacc": 0.7084389874027004
+        },
+        {
+          "step": 100,
+          "loss": 0.5832520416758192,
+          "dev_wnll": 0.5895992126901699,
+          "dev_nll": 0.5864576519796613,
+          "dev_bacc": 0.6984368272028602
+        },
+        {
+          "step": 120,
+          "loss": 0.6038675923628471,
+          "dev_wnll": 0.5890969238293834,
+          "dev_nll": 0.5799410113651736,
+          "dev_bacc": 0.6937380301007174
+        },
+        {
+          "step": 140,
+          "loss": 0.5889120398287903,
+          "dev_wnll": 0.5888960451354746,
+          "dev_nll": 0.6145399826263711,
+          "dev_bacc": 0.7045332301076765
+        },
+        {
+          "step": 160,
+          "loss": 0.581692228663642,
+          "dev_wnll": 0.5898010241596562,
+          "dev_nll": 0.5511528617500326,
+          "dev_bacc": 0.6914147279235551
+        },
+        {
+          "step": 180,
+          "loss": 0.5810514125265406,
+          "dev_wnll": 0.5848081492792908,
+          "dev_nll": 0.5825093219964098,
+          "dev_bacc": 0.7095582318836797
+        },
+        {
+          "step": 200,
+          "loss": 0.5930564271461695,
+          "dev_wnll": 0.5863637172282107,
+          "dev_nll": 0.6003305063306027,
+          "dev_bacc": 0.7075132910282116
+        },
+        {
+          "step": 220,
+          "loss": 0.6047404440634397,
+          "dev_wnll": 0.5875866333768467,
+          "dev_nll": 0.5753727175520682,
+          "dev_bacc": 0.7003164910235723
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7538333333333334,
+        "test_bacc": 0.6914204820425375,
+        "cal_acc": 0.7528,
+        "cal_bacc": 0.6894898350594553
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8016666666666666,
+          "test_bacc": 0.5864233775101108,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.80675,
+          "test_bacc": 0.611135278083415,
+          "n_params": 2709
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed5.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed5_altckpt.npz",
+        "sha256": "dc56bbe966dfd26941d8918ce5384ceea7ad394b3a965bca9dabfb07a56ba9ca",
+        "select": "nll",
+        "step": 160
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 6,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 6,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8937662248433489
+      },
+      "elapsed": 4712.5,
+      "timing_sec": {
+        "train": 4517.9,
+        "forward": 167.2
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 220,
+        "selected_dev_wnll": 0.6040880334107844,
+        "selected_dev_nll": 0.571310276685987,
+        "selected_dev_bacc": 0.6840014172944777,
+        "selected_step_by_dev_nll": 100,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.4426666666666667,
+          1.5573333333333335
+        ],
+        "class_weight_pos_rate": 0.22133333333333333,
+        "scale_summary": {
+          "mean": 0.44080316255994734,
+          "min": -2.5227738489998623,
+          "max": 2.6761051525371915,
+          "abs_max": 2.6761051525371915,
+          "max_abs_change_from_1": 3.5227738489998623,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6542112505619936,
+          "dev_wnll": 0.6561276044657925,
+          "dev_nll": 0.6049080835347854,
+          "dev_bacc": 0.6388890502384423
+        },
+        {
+          "step": 40,
+          "loss": 0.5999811495511764,
+          "dev_wnll": 0.6284708505438639,
+          "dev_nll": 0.5893095954607497,
+          "dev_bacc": 0.6707636545286624
+        },
+        {
+          "step": 60,
+          "loss": 0.5760550778731186,
+          "dev_wnll": 0.6093346733882897,
+          "dev_nll": 0.5882505927881133,
+          "dev_bacc": 0.6798700619775905
+        },
+        {
+          "step": 80,
+          "loss": 0.5888172082141209,
+          "dev_wnll": 0.6068910095024196,
+          "dev_nll": 0.5834105687830657,
+          "dev_bacc": 0.6736040520681463
+        },
+        {
+          "step": 100,
+          "loss": 0.6064198210674874,
+          "dev_wnll": 0.6075796497806867,
+          "dev_nll": 0.5566951900783941,
+          "dev_bacc": 0.6791962662422528
+        },
+        {
+          "step": 120,
+          "loss": 0.58450650677958,
+          "dev_wnll": 0.6060907225586954,
+          "dev_nll": 0.6039837300354918,
+          "dev_bacc": 0.672239034845695
+        },
+        {
+          "step": 140,
+          "loss": 0.5737596918572913,
+          "dev_wnll": 0.6075980748318577,
+          "dev_nll": 0.5619716485676771,
+          "dev_bacc": 0.6787228666523388
+        },
+        {
+          "step": 160,
+          "loss": 0.5695995774401422,
+          "dev_wnll": 0.6063892869924112,
+          "dev_nll": 0.5893590559122759,
+          "dev_bacc": 0.6703134892744498
+        },
+        {
+          "step": 180,
+          "loss": 0.5811829577558043,
+          "dev_wnll": 0.6056681150209392,
+          "dev_nll": 0.596138123377725,
+          "dev_bacc": 0.6770369251680133
+        },
+        {
+          "step": 200,
+          "loss": 0.583063609203934,
+          "dev_wnll": 0.6048735342640021,
+          "dev_nll": 0.5984421806163323,
+          "dev_bacc": 0.6794678175407618
+        },
+        {
+          "step": 220,
+          "loss": 0.5677399003847683,
+          "dev_wnll": 0.6040880334107844,
+          "dev_nll": 0.571310276685987,
+          "dev_bacc": 0.6840014172944777
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7751666666666667,
+        "test_bacc": 0.683263020210541,
+        "cal_acc": 0.7708,
+        "cal_bacc": 0.6866424535916061
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8036666666666666,
+          "test_bacc": 0.5897307900522345,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.8055833333333333,
+          "test_bacc": 0.6164566169295594,
+          "n_params": 2630
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed6.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed6_altckpt.npz",
+        "sha256": "af4d3dabec214d4c146bb07b6c1533af565c891e76494eeee08bc6af7ae5a8c1",
+        "select": "nll",
+        "step": 100
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 7,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 7,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8931005872403248
+      },
+      "elapsed": 5135.5,
+      "timing_sec": {
+        "train": 4949.2,
+        "forward": 168.0
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 180,
+        "selected_dev_wnll": 0.5937203223978428,
+        "selected_dev_nll": 0.5618499880046799,
+        "selected_dev_bacc": 0.6743288520060138,
+        "selected_step_by_dev_nll": 120,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.44233333333333336,
+          1.5576666666666665
+        ],
+        "class_weight_pos_rate": 0.22116666666666668,
+        "scale_summary": {
+          "mean": 0.35906998666287815,
+          "min": -1.6433263395979905,
+          "max": 3.390845673063316,
+          "abs_max": 3.390845673063316,
+          "max_abs_change_from_1": 2.6433263395979907,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6229277881496758,
+          "dev_wnll": 0.6246555035152851,
+          "dev_nll": 0.5720772085096331,
+          "dev_bacc": 0.6601143021177207
+        },
+        {
+          "step": 40,
+          "loss": 0.605796464653234,
+          "dev_wnll": 0.6008207832683272,
+          "dev_nll": 0.5804146455585997,
+          "dev_bacc": 0.6720287466056591
+        },
+        {
+          "step": 60,
+          "loss": 0.6042628993068435,
+          "dev_wnll": 0.6105067564032682,
+          "dev_nll": 0.5670575638308114,
+          "dev_bacc": 0.6612523939798565
+        },
+        {
+          "step": 80,
+          "loss": 0.5715517782976027,
+          "dev_wnll": 0.6027562705668399,
+          "dev_nll": 0.5513015838771482,
+          "dev_bacc": 0.6679490134845764
+        },
+        {
+          "step": 100,
+          "loss": 0.5873204290927996,
+          "dev_wnll": 0.5941560551331841,
+          "dev_nll": 0.5585056325266915,
+          "dev_bacc": 0.6669051585282225
+        },
+        {
+          "step": 120,
+          "loss": 0.5983680197883905,
+          "dev_wnll": 0.5967793623286229,
+          "dev_nll": 0.5472814225661721,
+          "dev_bacc": 0.6686478163859132
+        },
+        {
+          "step": 140,
+          "loss": 0.6070414767324457,
+          "dev_wnll": 0.5969918940511193,
+          "dev_nll": 0.5617863666596734,
+          "dev_bacc": 0.6772284491069966
+        },
+        {
+          "step": 160,
+          "loss": 0.5738631435818242,
+          "dev_wnll": 0.5949152999234505,
+          "dev_nll": 0.574152830089992,
+          "dev_bacc": 0.6742106934241487
+        },
+        {
+          "step": 180,
+          "loss": 0.5880289313004899,
+          "dev_wnll": 0.5937203223978428,
+          "dev_nll": 0.5618499880046799,
+          "dev_bacc": 0.6743288520060138
+        },
+        {
+          "step": 200,
+          "loss": 0.5893326777657589,
+          "dev_wnll": 0.5965526833155199,
+          "dev_nll": 0.5701349318141928,
+          "dev_bacc": 0.6738612919734803
+        },
+        {
+          "step": 220,
+          "loss": 0.5631125590308464,
+          "dev_wnll": 0.5955814582146092,
+          "dev_nll": 0.5605938460521226,
+          "dev_bacc": 0.6775307321047741
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7711666666666667,
+        "test_bacc": 0.6959383306528824,
+        "cal_acc": 0.7688,
+        "cal_bacc": 0.6905372572074997
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8071666666666667,
+          "test_bacc": 0.6064116182511053,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.80925,
+          "test_bacc": 0.6208340059322011,
+          "n_params": 2649
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed7.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed7_altckpt.npz",
+        "sha256": "5f75484884725df6357932aaa9c38a196bbaf21eea0b83678bbfcd3d4dc40667",
+        "select": "nll",
+        "step": 120
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 8,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 8,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8925657872335676
+      },
+      "elapsed": 5049.9,
+      "timing_sec": {
+        "train": 4872.9,
+        "forward": 162.3
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 220,
+        "selected_dev_wnll": 0.5957905213355146,
+        "selected_dev_nll": 0.5879287778552589,
+        "selected_dev_bacc": 0.6926376330008945,
+        "selected_step_by_dev_nll": 200,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.44233333333333336,
+          1.5576666666666665
+        ],
+        "class_weight_pos_rate": 0.22116666666666668,
+        "scale_summary": {
+          "mean": 0.3098304792176149,
+          "min": -0.763696542707714,
+          "max": 2.0128556623758738,
+          "abs_max": 2.0128556623758738,
+          "max_abs_change_from_1": 1.763696542707714,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6351512860070176,
+          "dev_wnll": 0.6243582507358314,
+          "dev_nll": 0.5640358454603378,
+          "dev_bacc": 0.6816249632113618
+        },
+        {
+          "step": 40,
+          "loss": 0.6022417838926227,
+          "dev_wnll": 0.6019564766613159,
+          "dev_nll": 0.588061403819547,
+          "dev_bacc": 0.6786354786002485
+        },
+        {
+          "step": 60,
+          "loss": 0.5775517555007114,
+          "dev_wnll": 0.6023298577144282,
+          "dev_nll": 0.5816786087097421,
+          "dev_bacc": 0.6878018299357305
+        },
+        {
+          "step": 80,
+          "loss": 0.5988290240361267,
+          "dev_wnll": 0.6024907949799312,
+          "dev_nll": 0.577129102732159,
+          "dev_bacc": 0.6939033071354735
+        },
+        {
+          "step": 100,
+          "loss": 0.6051899774764298,
+          "dev_wnll": 0.6010516778398407,
+          "dev_nll": 0.5667035706849936,
+          "dev_bacc": 0.6871407217967063
+        },
+        {
+          "step": 120,
+          "loss": 0.5919762529377126,
+          "dev_wnll": 0.5968575861803936,
+          "dev_nll": 0.5726347340475706,
+          "dev_bacc": 0.6931334641051625
+        },
+        {
+          "step": 140,
+          "loss": 0.5772500037321304,
+          "dev_wnll": 0.5977386044107132,
+          "dev_nll": 0.6016772399272919,
+          "dev_bacc": 0.6856575778795536
+        },
+        {
+          "step": 160,
+          "loss": 0.5804878977363158,
+          "dev_wnll": 0.5958473960069975,
+          "dev_nll": 0.5772871693455837,
+          "dev_bacc": 0.6940874315513859
+        },
+        {
+          "step": 180,
+          "loss": 0.5704851607070003,
+          "dev_wnll": 0.5978107676919984,
+          "dev_nll": 0.590426701387772,
+          "dev_bacc": 0.6857851601519969
+        },
+        {
+          "step": 200,
+          "loss": 0.5690149138581462,
+          "dev_wnll": 0.5968875558631808,
+          "dev_nll": 0.5598387656861031,
+          "dev_bacc": 0.6946919975469409
+        },
+        {
+          "step": 220,
+          "loss": 0.5937433931315534,
+          "dev_wnll": 0.5957905213355146,
+          "dev_nll": 0.5879287778552589,
+          "dev_bacc": 0.6926376330008945
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.74725,
+        "test_bacc": 0.6873289710761255,
+        "cal_acc": 0.7567,
+        "cal_bacc": 0.7007329633107363
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.80375,
+          "test_bacc": 0.5919426257173963,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.805,
+          "test_bacc": 0.6086628422735363,
+          "n_params": 2688
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed8.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed8_altckpt.npz",
+        "sha256": "46e8cac2cd986fa183e6feed9d8bf94ce58644b0ac78bd091f94c333a2ffc0e6",
+        "select": "nll",
+        "step": 200
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 9,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 9,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8982598581247905
+      },
+      "elapsed": 4362.8,
+      "timing_sec": {
+        "train": 4221.7,
+        "forward": 130.2
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 160,
+        "selected_dev_wnll": 0.6011853674251374,
+        "selected_dev_nll": 0.6048555745805135,
+        "selected_dev_bacc": 0.6903385823570072,
+        "selected_step_by_dev_nll": 100,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.4426666666666667,
+          1.5573333333333335
+        ],
+        "class_weight_pos_rate": 0.22133333333333333,
+        "scale_summary": {
+          "mean": 1.0733026577806621,
+          "min": -2.1433151963572574,
+          "max": 9.562927227621635,
+          "abs_max": 9.562927227621635,
+          "max_abs_change_from_1": 8.562927227621635,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6073800782429201,
+          "dev_wnll": 0.6074083684121062,
+          "dev_nll": 0.597514605553478,
+          "dev_bacc": 0.6848828699051458
+        },
+        {
+          "step": 40,
+          "loss": 0.5772195789874811,
+          "dev_wnll": 0.6024926447326122,
+          "dev_nll": 0.6039610450024993,
+          "dev_bacc": 0.6844254439210264
+        },
+        {
+          "step": 60,
+          "loss": 0.5916698286880573,
+          "dev_wnll": 0.6037666945990421,
+          "dev_nll": 0.6015984715509571,
+          "dev_bacc": 0.6927694747297556
+        },
+        {
+          "step": 80,
+          "loss": 0.5936376884307482,
+          "dev_wnll": 0.6051550382039098,
+          "dev_nll": 0.6223329099593993,
+          "dev_bacc": 0.6841364668707416
+        },
+        {
+          "step": 100,
+          "loss": 0.5655110086947819,
+          "dev_wnll": 0.6027653317483874,
+          "dev_nll": 0.5846515646143773,
+          "dev_bacc": 0.6894803640820404
+        },
+        {
+          "step": 120,
+          "loss": 0.5796081998716508,
+          "dev_wnll": 0.6076522300114715,
+          "dev_nll": 0.6358353542378881,
+          "dev_bacc": 0.6754468253184556
+        },
+        {
+          "step": 140,
+          "loss": 0.5646615084963481,
+          "dev_wnll": 0.603052587259616,
+          "dev_nll": 0.6116613177063427,
+          "dev_bacc": 0.6894077567829738
+        },
+        {
+          "step": 160,
+          "loss": 0.5913904123039976,
+          "dev_wnll": 0.6011853674251374,
+          "dev_nll": 0.6048555745805135,
+          "dev_bacc": 0.6903385823570072
+        },
+        {
+          "step": 180,
+          "loss": 0.58544810273291,
+          "dev_wnll": 0.6048782052251374,
+          "dev_nll": 0.6158491824108421,
+          "dev_bacc": 0.6817055744979932
+        },
+        {
+          "step": 200,
+          "loss": 0.5972401333201863,
+          "dev_wnll": 0.601825004652832,
+          "dev_nll": 0.5910258230118249,
+          "dev_bacc": 0.6822515813869736
+        },
+        {
+          "step": 220,
+          "loss": 0.5674655718311463,
+          "dev_wnll": 0.605370329679569,
+          "dev_nll": 0.6333914898547685,
+          "dev_bacc": 0.67246266532682
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7441666666666666,
+        "test_bacc": 0.6875078514663031,
+        "cal_acc": 0.7472,
+        "cal_bacc": 0.6889694907824064
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8035,
+          "test_bacc": 0.5936706739851874,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.80375,
+          "test_bacc": 0.6108280730860847,
+          "n_params": 2681
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed9.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed9_altckpt.npz",
+        "sha256": "a9bd27a4577ea58df8b4f7f1f0f2793e3b3d909af664b77a34f3fee67c5f5365",
+        "select": "nll",
+        "step": 100
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 10,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 10,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8903091681219168
+      },
+      "elapsed": 6883.0,
+      "timing_sec": {
+        "train": 6677.7,
+        "forward": 193.8
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 140,
+        "selected_dev_wnll": 0.5904974376059148,
+        "selected_dev_nll": 0.5894163980770045,
+        "selected_dev_bacc": 0.6821584890779426,
+        "selected_step_by_dev_nll": 180,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.44233333333333336,
+          1.5576666666666665
+        ],
+        "class_weight_pos_rate": 0.22116666666666668,
+        "scale_summary": {
+          "mean": 0.5711346656015291,
+          "min": -0.4495718221320972,
+          "max": 2.4065985650587067,
+          "abs_max": 2.4065985650587067,
+          "max_abs_change_from_1": 1.4495718221320972,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6280318496153307,
+          "dev_wnll": 0.6184535938180253,
+          "dev_nll": 0.584444935541963,
+          "dev_bacc": 0.6709805422536539
+        },
+        {
+          "step": 40,
+          "loss": 0.604098748880391,
+          "dev_wnll": 0.6009748303183243,
+          "dev_nll": 0.626326305513271,
+          "dev_bacc": 0.6744085909262908
+        },
+        {
+          "step": 60,
+          "loss": 0.6031633005135676,
+          "dev_wnll": 0.5930957919752969,
+          "dev_nll": 0.582856777059533,
+          "dev_bacc": 0.6831030328335878
+        },
+        {
+          "step": 80,
+          "loss": 0.6010220415940906,
+          "dev_wnll": 0.5973773940811328,
+          "dev_nll": 0.6200571577486537,
+          "dev_bacc": 0.6713154457188173
+        },
+        {
+          "step": 100,
+          "loss": 0.5779585843312399,
+          "dev_wnll": 0.5922914058418466,
+          "dev_nll": 0.5867359741372548,
+          "dev_bacc": 0.6858467765903928
+        },
+        {
+          "step": 120,
+          "loss": 0.6235255856816885,
+          "dev_wnll": 0.5917025069979498,
+          "dev_nll": 0.6024640332360724,
+          "dev_bacc": 0.6768928207425577
+        },
+        {
+          "step": 140,
+          "loss": 0.586496794049201,
+          "dev_wnll": 0.5904974376059148,
+          "dev_nll": 0.5894163980770045,
+          "dev_bacc": 0.6821584890779426
+        },
+        {
+          "step": 160,
+          "loss": 0.5913902118464118,
+          "dev_wnll": 0.5935211945890134,
+          "dev_nll": 0.6117641876946603,
+          "dev_bacc": 0.6853458711911979
+        },
+        {
+          "step": 180,
+          "loss": 0.587336532018874,
+          "dev_wnll": 0.5929778213430803,
+          "dev_nll": 0.5823099553758098,
+          "dev_bacc": 0.6873154225220406
+        },
+        {
+          "step": 200,
+          "loss": 0.5935166038054019,
+          "dev_wnll": 0.5933096840627186,
+          "dev_nll": 0.5987552354034082,
+          "dev_bacc": 0.6893364417014256
+        },
+        {
+          "step": 220,
+          "loss": 0.5712061355528569,
+          "dev_wnll": 0.5935878296560179,
+          "dev_nll": 0.5873281633422368,
+          "dev_bacc": 0.6853792165578594
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.74725,
+        "test_bacc": 0.6898919960761617,
+        "cal_acc": 0.7502,
+        "cal_bacc": 0.6918665615297239
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8029166666666666,
+          "test_bacc": 0.5962638953819429,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.8033333333333333,
+          "test_bacc": 0.6104256829183217,
+          "n_params": 2677
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed10.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed10_altckpt.npz",
+        "sha256": "530bd99d16135d95ce63a87ed49aab922d6d6bb653c7ad6e44b91ac29b1bb811",
+        "select": "nll",
+        "step": 180
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 11,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 11,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8916712499751924
+      },
+      "elapsed": 5813.5,
+      "timing_sec": {
+        "train": 5610.1,
+        "forward": 192.2
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 220,
+        "selected_dev_wnll": 0.5906827145943064,
+        "selected_dev_nll": 0.5838242193942479,
+        "selected_dev_bacc": 0.6862338728033739,
+        "selected_step_by_dev_nll": 160,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.44233333333333336,
+          1.5576666666666665
+        ],
+        "class_weight_pos_rate": 0.22116666666666668,
+        "scale_summary": {
+          "mean": 0.47666597478332295,
+          "min": -2.7350841311804763,
+          "max": 3.222827819200769,
+          "abs_max": 3.222827819200769,
+          "max_abs_change_from_1": 3.7350841311804763,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6590229971553045,
+          "dev_wnll": 0.6551440440698642,
+          "dev_nll": 0.6446859762905721,
+          "dev_bacc": 0.6550936497373689
+        },
+        {
+          "step": 40,
+          "loss": 0.6241747249411358,
+          "dev_wnll": 0.6148804414768313,
+          "dev_nll": 0.6031601271047666,
+          "dev_bacc": 0.6527986186319411
+        },
+        {
+          "step": 60,
+          "loss": 0.6074613425300966,
+          "dev_wnll": 0.5970043386449189,
+          "dev_nll": 0.5986811406628658,
+          "dev_bacc": 0.6697097938241481
+        },
+        {
+          "step": 80,
+          "loss": 0.5784111817735853,
+          "dev_wnll": 0.5961348679074984,
+          "dev_nll": 0.5873485728696692,
+          "dev_bacc": 0.677672087463447
+        },
+        {
+          "step": 100,
+          "loss": 0.6204260641993896,
+          "dev_wnll": 0.5950238335397464,
+          "dev_nll": 0.6020168490788789,
+          "dev_bacc": 0.6697192175147264
+        },
+        {
+          "step": 120,
+          "loss": 0.5905609004770502,
+          "dev_wnll": 0.5923990164051292,
+          "dev_nll": 0.5784889028373532,
+          "dev_bacc": 0.682781902454654
+        },
+        {
+          "step": 140,
+          "loss": 0.581000050997731,
+          "dev_wnll": 0.592913882984522,
+          "dev_nll": 0.5922703248147931,
+          "dev_bacc": 0.6783520429836274
+        },
+        {
+          "step": 160,
+          "loss": 0.6190082630524756,
+          "dev_wnll": 0.5927522122080964,
+          "dev_nll": 0.5531301894349391,
+          "dev_bacc": 0.688340430097238
+        },
+        {
+          "step": 180,
+          "loss": 0.5917453866714004,
+          "dev_wnll": 0.5913835913248647,
+          "dev_nll": 0.5896108505390516,
+          "dev_bacc": 0.6872443823930665
+        },
+        {
+          "step": 200,
+          "loss": 0.5694205177252182,
+          "dev_wnll": 0.5933689252520166,
+          "dev_nll": 0.5864991950643323,
+          "dev_bacc": 0.6812233690128757
+        },
+        {
+          "step": 220,
+          "loss": 0.6016866499909864,
+          "dev_wnll": 0.5906827145943064,
+          "dev_nll": 0.5838242193942479,
+          "dev_bacc": 0.6862338728033739
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7239166666666667,
+        "test_bacc": 0.6714050282604408,
+        "cal_acc": 0.7309,
+        "cal_bacc": 0.6778573193237428
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8036666666666666,
+          "test_bacc": 0.6044344597892848,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.80575,
+          "test_bacc": 0.6184521593124801,
+          "n_params": 2690
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed11.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed11_altckpt.npz",
+        "sha256": "16a4e611ff210d7eecd7157feedc0b491437610fecc9fd07ef46e47d609f78d5",
+        "select": "nll",
+        "step": 160
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 12,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 12,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8927361347737709
+      },
+      "elapsed": 8082.8,
+      "timing_sec": {
+        "train": 7855.6,
+        "forward": 201.4
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 200,
+        "selected_dev_wnll": 0.5926364699776088,
+        "selected_dev_nll": 0.5678476989184874,
+        "selected_dev_bacc": 0.6946260317128935,
+        "selected_step_by_dev_nll": 180,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.44233333333333336,
+          1.5576666666666665
+        ],
+        "class_weight_pos_rate": 0.22116666666666668,
+        "scale_summary": {
+          "mean": 0.4640548817813666,
+          "min": -0.060920477123328376,
+          "max": 3.183246754032613,
+          "abs_max": 3.183246754032613,
+          "max_abs_change_from_1": 2.183246754032613,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6480446861863028,
+          "dev_wnll": 0.6509749486401344,
+          "dev_nll": 0.610856779203955,
+          "dev_bacc": 0.6380838882437285
+        },
+        {
+          "step": 40,
+          "loss": 0.6234494999926746,
+          "dev_wnll": 0.6110864167989057,
+          "dev_nll": 0.5997890579214572,
+          "dev_bacc": 0.675258897776154
+        },
+        {
+          "step": 60,
+          "loss": 0.5926081606944382,
+          "dev_wnll": 0.5973189437677435,
+          "dev_nll": 0.5671568421003654,
+          "dev_bacc": 0.68998377675422
+        },
+        {
+          "step": 80,
+          "loss": 0.5772564211296706,
+          "dev_wnll": 0.5962835227296065,
+          "dev_nll": 0.5834983252900283,
+          "dev_bacc": 0.685974358862836
+        },
+        {
+          "step": 100,
+          "loss": 0.603150378603727,
+          "dev_wnll": 0.5967696066470787,
+          "dev_nll": 0.5776920203747827,
+          "dev_bacc": 0.6898656181723549
+        },
+        {
+          "step": 120,
+          "loss": 0.5669746283792999,
+          "dev_wnll": 0.5938812263645036,
+          "dev_nll": 0.5776625926944751,
+          "dev_bacc": 0.690975438962756
+        },
+        {
+          "step": 140,
+          "loss": 0.5937128868047621,
+          "dev_wnll": 0.5934480036590863,
+          "dev_nll": 0.5800036665069297,
+          "dev_bacc": 0.6919388300995577
+        },
+        {
+          "step": 160,
+          "loss": 0.6062092342784885,
+          "dev_wnll": 0.5964201095478175,
+          "dev_nll": 0.6030085495535377,
+          "dev_bacc": 0.6925100507284513
+        },
+        {
+          "step": 180,
+          "loss": 0.6033663510027437,
+          "dev_wnll": 0.6005535785190907,
+          "dev_nll": 0.5471814129064759,
+          "dev_bacc": 0.6769783588570368
+        },
+        {
+          "step": 200,
+          "loss": 0.5813098944492575,
+          "dev_wnll": 0.5926364699776088,
+          "dev_nll": 0.5678476989184874,
+          "dev_bacc": 0.6946260317128935
+        },
+        {
+          "step": 220,
+          "loss": 0.5716594870261423,
+          "dev_wnll": 0.595889135428588,
+          "dev_nll": 0.5596358050166209,
+          "dev_bacc": 0.6888079901297715
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.76775,
+        "test_bacc": 0.6886188289087483,
+        "cal_acc": 0.7651,
+        "cal_bacc": 0.6912367383028186
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8021666666666667,
+          "test_bacc": 0.5879584349219675,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.8059166666666666,
+          "test_bacc": 0.610060705642622,
+          "n_params": 2683
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed12.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed12_altckpt.npz",
+        "sha256": "11a6895564339d749281c7436cf7ee23c8c7b4a39bce861713f5c2d3368e3dde",
+        "select": "nll",
+        "step": 180
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 13,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 13,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8909567127883615
+      },
+      "elapsed": 6105.7,
+      "timing_sec": {
+        "train": 5929.3,
+        "forward": 162.1
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 180,
+        "selected_dev_wnll": 0.5869756954481007,
+        "selected_dev_nll": 0.5653405694563177,
+        "selected_dev_bacc": 0.704178985705075,
+        "selected_step_by_dev_nll": 160,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.4426666666666667,
+          1.5573333333333335
+        ],
+        "class_weight_pos_rate": 0.22133333333333333,
+        "scale_summary": {
+          "mean": 0.3957123511314304,
+          "min": -1.7890120013606488,
+          "max": 2.5447458385806234,
+          "abs_max": 2.5447458385806234,
+          "max_abs_change_from_1": 2.789012001360649,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6749912313129189,
+          "dev_wnll": 0.6611071796359619,
+          "dev_nll": 0.6499877657932598,
+          "dev_bacc": 0.6705705191131454
+        },
+        {
+          "step": 40,
+          "loss": 0.6180168536582986,
+          "dev_wnll": 0.6102204203088812,
+          "dev_nll": 0.6297062650531654,
+          "dev_bacc": 0.6627870166532102
+        },
+        {
+          "step": 60,
+          "loss": 0.6213781158235138,
+          "dev_wnll": 0.5965551653617794,
+          "dev_nll": 0.6267008781740466,
+          "dev_bacc": 0.6865266991560128
+        },
+        {
+          "step": 80,
+          "loss": 0.6073288753269385,
+          "dev_wnll": 0.5912143502032553,
+          "dev_nll": 0.5897526719975685,
+          "dev_bacc": 0.6828934299107221
+        },
+        {
+          "step": 100,
+          "loss": 0.6128040465675585,
+          "dev_wnll": 0.5883284862170441,
+          "dev_nll": 0.584837279688353,
+          "dev_bacc": 0.7006081587369815
+        },
+        {
+          "step": 120,
+          "loss": 0.6040484405419236,
+          "dev_wnll": 0.5875383136008203,
+          "dev_nll": 0.5787770987347668,
+          "dev_bacc": 0.6983297416922729
+        },
+        {
+          "step": 140,
+          "loss": 0.6055146680706158,
+          "dev_wnll": 0.5873005696031126,
+          "dev_nll": 0.5690135222706426,
+          "dev_bacc": 0.70031192095679
+        },
+        {
+          "step": 160,
+          "loss": 0.6027786230324577,
+          "dev_wnll": 0.5881532876015296,
+          "dev_nll": 0.558220917538431,
+          "dev_bacc": 0.7002959473509953
+        },
+        {
+          "step": 180,
+          "loss": 0.5871261224160348,
+          "dev_wnll": 0.5869756954481007,
+          "dev_nll": 0.5653405694563177,
+          "dev_bacc": 0.704178985705075
+        },
+        {
+          "step": 200,
+          "loss": 0.5816422398727573,
+          "dev_wnll": 0.589675057483185,
+          "dev_nll": 0.5986535813968555,
+          "dev_bacc": 0.6923033358697483
+        },
+        {
+          "step": 220,
+          "loss": 0.6104703287330642,
+          "dev_wnll": 0.5941337311179629,
+          "dev_nll": 0.5837989011182242,
+          "dev_bacc": 0.6986100058666698
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.768,
+        "test_bacc": 0.6836532753777533,
+        "cal_acc": 0.7694,
+        "cal_bacc": 0.6883330500580018
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8041666666666667,
+          "test_bacc": 0.593693976411494,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.80625,
+          "test_bacc": 0.6069022996188884,
+          "n_params": 2712
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed13.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed13_altckpt.npz",
+        "sha256": "51b7d130fb193d01e266e7500b0f07332c09b4ed969d27142bf37348f9103755",
+        "select": "nll",
+        "step": 160
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 14,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 14,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8902034891152605
+      },
+      "elapsed": 5419.9,
+      "timing_sec": {
+        "train": 5239.8,
+        "forward": 165.7
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 200,
+        "selected_dev_wnll": 0.5872471274588436,
+        "selected_dev_nll": 0.5654223486482111,
+        "selected_dev_bacc": 0.6952777161613394,
+        "selected_step_by_dev_nll": 200,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.44233333333333336,
+          1.5576666666666665
+        ],
+        "class_weight_pos_rate": 0.22116666666666668,
+        "scale_summary": {
+          "mean": 0.4592527599017731,
+          "min": -0.6935897201724617,
+          "max": 3.74801948931554,
+          "abs_max": 3.74801948931554,
+          "max_abs_change_from_1": 2.74801948931554,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6320267169240157,
+          "dev_wnll": 0.6135403845924348,
+          "dev_nll": 0.5724068309668006,
+          "dev_bacc": 0.6829283321082535
+        },
+        {
+          "step": 40,
+          "loss": 0.5953402479289451,
+          "dev_wnll": 0.5897642273091236,
+          "dev_nll": 0.6090478413321536,
+          "dev_bacc": 0.6824274267090588
+        },
+        {
+          "step": 60,
+          "loss": 0.5828517447239558,
+          "dev_wnll": 0.5906858819870644,
+          "dev_nll": 0.6046174766571892,
+          "dev_bacc": 0.6810392445969633
+        },
+        {
+          "step": 80,
+          "loss": 0.572039410700927,
+          "dev_wnll": 0.5895600743272794,
+          "dev_nll": 0.580684405856825,
+          "dev_bacc": 0.6831929203437181
+        },
+        {
+          "step": 100,
+          "loss": 0.5974903004022736,
+          "dev_wnll": 0.5916111602667801,
+          "dev_nll": 0.6065753756050684,
+          "dev_bacc": 0.6864085735287082
+        },
+        {
+          "step": 120,
+          "loss": 0.5771078193763848,
+          "dev_wnll": 0.5894398800811123,
+          "dev_nll": 0.5886846202789769,
+          "dev_bacc": 0.678937761598026
+        },
+        {
+          "step": 140,
+          "loss": 0.5893576158020972,
+          "dev_wnll": 0.5879771871081582,
+          "dev_nll": 0.5715300715699182,
+          "dev_bacc": 0.6859366641005232
+        },
+        {
+          "step": 160,
+          "loss": 0.5882854135622035,
+          "dev_wnll": 0.590344961136789,
+          "dev_nll": 0.5846477405338806,
+          "dev_bacc": 0.6725767704577449
+        },
+        {
+          "step": 180,
+          "loss": 0.6063692714716614,
+          "dev_wnll": 0.5873140527957752,
+          "dev_nll": 0.5759674713275561,
+          "dev_bacc": 0.6960946776445414
+        },
+        {
+          "step": 200,
+          "loss": 0.5880134188857484,
+          "dev_wnll": 0.5872471274588436,
+          "dev_nll": 0.5654223486482111,
+          "dev_bacc": 0.6952777161613394
+        },
+        {
+          "step": 220,
+          "loss": 0.5918912351291161,
+          "dev_wnll": 0.5910441403188579,
+          "dev_nll": 0.6145844556831024,
+          "dev_bacc": 0.6911356417025855
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7725,
+        "test_bacc": 0.6939614947159934,
+        "cal_acc": 0.7725,
+        "cal_bacc": 0.6840115919980756
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8065,
+          "test_bacc": 0.6022065381931605,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.8073333333333333,
+          "test_bacc": 0.619468636949972,
+          "n_params": 2674
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed14.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed14_altckpt.npz",
+        "sha256": "521a2cf76bcd3463fd10d77a873913e87b6fea38e79b21114f037e143627968e",
+        "select": "nll",
+        "step": 200
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 15,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 15,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.897787258026779
+      },
+      "elapsed": 4717.1,
+      "timing_sec": {
+        "train": 4563.5,
+        "forward": 140.5
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 220,
+        "selected_dev_wnll": 0.5981264587018603,
+        "selected_dev_nll": 0.5997743848852928,
+        "selected_dev_bacc": 0.6880514524364105,
+        "selected_step_by_dev_nll": 180,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.4426666666666667,
+          1.5573333333333335
+        ],
+        "class_weight_pos_rate": 0.22133333333333333,
+        "scale_summary": {
+          "mean": 0.9255653232445076,
+          "min": -0.7611657012485915,
+          "max": 8.893068000103144,
+          "abs_max": 8.893068000103144,
+          "max_abs_change_from_1": 7.893068000103144,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6651469044332878,
+          "dev_wnll": 0.6621238874258346,
+          "dev_nll": 0.6432987181956729,
+          "dev_bacc": 0.6632212083016282
+        },
+        {
+          "step": 40,
+          "loss": 0.5915580898517943,
+          "dev_wnll": 0.6246439633156631,
+          "dev_nll": 0.6144664751048156,
+          "dev_bacc": 0.6620653001004886
+        },
+        {
+          "step": 60,
+          "loss": 0.5998455213041013,
+          "dev_wnll": 0.6085245943426862,
+          "dev_nll": 0.5978188860569049,
+          "dev_bacc": 0.6726558007423371
+        },
+        {
+          "step": 80,
+          "loss": 0.6041016322413488,
+          "dev_wnll": 0.60671189544531,
+          "dev_nll": 0.5788000600193239,
+          "dev_bacc": 0.6860707253178747
+        },
+        {
+          "step": 100,
+          "loss": 0.5974246290270971,
+          "dev_wnll": 0.6048773311140453,
+          "dev_nll": 0.5642940272836854,
+          "dev_bacc": 0.6816184457391132
+        },
+        {
+          "step": 120,
+          "loss": 0.5938926050699777,
+          "dev_wnll": 0.6019012658208525,
+          "dev_nll": 0.5846267244329538,
+          "dev_bacc": 0.6927215539123717
+        },
+        {
+          "step": 140,
+          "loss": 0.5869403627426028,
+          "dev_wnll": 0.6010884808543209,
+          "dev_nll": 0.5886618956763187,
+          "dev_bacc": 0.6906435330130867
+        },
+        {
+          "step": 160,
+          "loss": 0.5829296826247932,
+          "dev_wnll": 0.6008977194918221,
+          "dev_nll": 0.6072875056927615,
+          "dev_bacc": 0.6846737608838341
+        },
+        {
+          "step": 180,
+          "loss": 0.5806328994231434,
+          "dev_wnll": 0.6026175905240874,
+          "dev_nll": 0.5551220525452548,
+          "dev_bacc": 0.6909571965450543
+        },
+        {
+          "step": 200,
+          "loss": 0.5991984443665537,
+          "dev_wnll": 0.6019417638492234,
+          "dev_nll": 0.6202013873949788,
+          "dev_bacc": 0.6873369966135956
+        },
+        {
+          "step": 220,
+          "loss": 0.5781886256334711,
+          "dev_wnll": 0.5981264587018603,
+          "dev_nll": 0.5997743848852928,
+          "dev_bacc": 0.6880514524364105
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.71475,
+        "test_bacc": 0.683326436675213,
+        "cal_acc": 0.7197,
+        "cal_bacc": 0.6910584141596801
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.804,
+          "test_bacc": 0.5906192656075056,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.80325,
+          "test_bacc": 0.6037622775162549,
+          "n_params": 2748
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed15.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed15_altckpt.npz",
+        "sha256": "e1a40680b305bc74bfc61060a01b35e6c637e882f344c9a017ddc3290094b865",
+        "select": "nll",
+        "step": 180
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 16,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 16,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8942392300594443
+      },
+      "elapsed": 4860.8,
+      "timing_sec": {
+        "train": 4701.3,
+        "forward": 146.8
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 100,
+        "selected_dev_wnll": 0.5628980804672326,
+        "selected_dev_nll": 0.5723678695899203,
+        "selected_dev_bacc": 0.7098887859531917,
+        "selected_step_by_dev_nll": 60,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.44233333333333336,
+          1.5576666666666665
+        ],
+        "class_weight_pos_rate": 0.22116666666666668,
+        "scale_summary": {
+          "mean": 0.30194628440888843,
+          "min": -0.5626478057186086,
+          "max": 2.1701384769346386,
+          "abs_max": 2.1701384769346386,
+          "max_abs_change_from_1": 1.5626478057186086,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6047931459262246,
+          "dev_wnll": 0.5802584923804568,
+          "dev_nll": 0.5653229575127078,
+          "dev_bacc": 0.7125665638759494
+        },
+        {
+          "step": 40,
+          "loss": 0.5787705464046151,
+          "dev_wnll": 0.5711456814896351,
+          "dev_nll": 0.55546532229963,
+          "dev_bacc": 0.7056481251930045
+        },
+        {
+          "step": 60,
+          "loss": 0.5935815823000133,
+          "dev_wnll": 0.5732332536842679,
+          "dev_nll": 0.5302937013072945,
+          "dev_bacc": 0.7133081358345258
+        },
+        {
+          "step": 80,
+          "loss": 0.6023798719395737,
+          "dev_wnll": 0.5714941630119814,
+          "dev_nll": 0.613423072789692,
+          "dev_bacc": 0.6987811543586019
+        },
+        {
+          "step": 100,
+          "loss": 0.5812925714976389,
+          "dev_wnll": 0.5628980804672326,
+          "dev_nll": 0.5723678695899203,
+          "dev_bacc": 0.7098887859531917
+        },
+        {
+          "step": 120,
+          "loss": 0.5818986162806948,
+          "dev_wnll": 0.5705146433510989,
+          "dev_nll": 0.5882509230705935,
+          "dev_bacc": 0.7046042702366506
+        },
+        {
+          "step": 140,
+          "loss": 0.582151679194317,
+          "dev_wnll": 0.5633972230233231,
+          "dev_nll": 0.5749268452980251,
+          "dev_bacc": 0.7034756020650931
+        },
+        {
+          "step": 160,
+          "loss": 0.599551559480054,
+          "dev_wnll": 0.568508675413105,
+          "dev_nll": 0.5572028176659785,
+          "dev_bacc": 0.7064368156044718
+        },
+        {
+          "step": 180,
+          "loss": 0.5662718279653808,
+          "dev_wnll": 0.5640119978857965,
+          "dev_nll": 0.5306085660569909,
+          "dev_bacc": 0.7204106989333832
+        },
+        {
+          "step": 200,
+          "loss": 0.5537057924208239,
+          "dev_wnll": 0.5644675553681404,
+          "dev_nll": 0.560426510742221,
+          "dev_bacc": 0.7117590260833258
+        },
+        {
+          "step": 220,
+          "loss": 0.5722104529667843,
+          "dev_wnll": 0.5651956093765298,
+          "dev_nll": 0.5649399411800345,
+          "dev_bacc": 0.7090529770888334
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7243333333333334,
+        "test_bacc": 0.6769334684282763,
+        "cal_acc": 0.7314,
+        "cal_bacc": 0.6807677411625062
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8043333333333333,
+          "test_bacc": 0.604322866162958,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.8048333333333333,
+          "test_bacc": 0.6185381525223627,
+          "n_params": 2661
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed16.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed16_altckpt.npz",
+        "sha256": "18addcc99a8c89ab09a875b70f63b0ca0472ab38c8aa0d61c9df677b333f18bb",
+        "select": "nll",
+        "step": 60
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 17,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 17,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.89203474992585
+      },
+      "elapsed": 5225.4,
+      "timing_sec": {
+        "train": 5025.0,
+        "forward": 183.0
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 200,
+        "selected_dev_wnll": 0.5762248050561993,
+        "selected_dev_nll": 0.5790216391045218,
+        "selected_dev_bacc": 0.7059881029530947,
+        "selected_step_by_dev_nll": 160,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.44233333333333336,
+          1.5576666666666665
+        ],
+        "class_weight_pos_rate": 0.22116666666666668,
+        "scale_summary": {
+          "mean": 0.5171219844819333,
+          "min": -0.7488866601788189,
+          "max": 2.6260409960352575,
+          "abs_max": 2.6260409960352575,
+          "max_abs_change_from_1": 1.7488866601788189,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6121118799487121,
+          "dev_wnll": 0.6054986423373778,
+          "dev_nll": 0.593643948998696,
+          "dev_bacc": 0.6809493570868328
+        },
+        {
+          "step": 40,
+          "loss": 0.6020328031121501,
+          "dev_wnll": 0.5916858217129563,
+          "dev_nll": 0.6066881580340342,
+          "dev_bacc": 0.6843824800543965
+        },
+        {
+          "step": 60,
+          "loss": 0.6179642283991653,
+          "dev_wnll": 0.5914058886806606,
+          "dev_nll": 0.6195897136711226,
+          "dev_bacc": 0.6896053793325417
+        },
+        {
+          "step": 80,
+          "loss": 0.605390110407792,
+          "dev_wnll": 0.585731248403763,
+          "dev_nll": 0.5920840997959176,
+          "dev_bacc": 0.7040990154418043
+        },
+        {
+          "step": 100,
+          "loss": 0.6102398206208902,
+          "dev_wnll": 0.5820780692674635,
+          "dev_nll": 0.593933993189352,
+          "dev_bacc": 0.7039525857882047
+        },
+        {
+          "step": 120,
+          "loss": 0.6160307793990295,
+          "dev_wnll": 0.5823108903433677,
+          "dev_nll": 0.5817255200649902,
+          "dev_bacc": 0.6989138109259718
+        },
+        {
+          "step": 140,
+          "loss": 0.5862288371021909,
+          "dev_wnll": 0.5809779083197592,
+          "dev_nll": 0.5770880935467562,
+          "dev_bacc": 0.7098228201191444
+        },
+        {
+          "step": 160,
+          "loss": 0.5970705194170284,
+          "dev_wnll": 0.5807749489531104,
+          "dev_nll": 0.5663282881826549,
+          "dev_bacc": 0.7043259089149563
+        },
+        {
+          "step": 180,
+          "loss": 0.602022731039573,
+          "dev_wnll": 0.5793108936349182,
+          "dev_nll": 0.591220643596285,
+          "dev_bacc": 0.7027767991637561
+        },
+        {
+          "step": 200,
+          "loss": 0.6041159148716392,
+          "dev_wnll": 0.5762248050561993,
+          "dev_nll": 0.5790216391045218,
+          "dev_bacc": 0.7059881029530947
+        },
+        {
+          "step": 220,
+          "loss": 0.5942587475095562,
+          "dev_wnll": 0.5777243116362273,
+          "dev_nll": 0.5683167902811072,
+          "dev_bacc": 0.7086753045664305
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7508333333333334,
+        "test_bacc": 0.6912481730978406,
+        "cal_acc": 0.7569,
+        "cal_bacc": 0.6976245970292312
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8038333333333333,
+          "test_bacc": 0.5959081100667933,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.805,
+          "test_bacc": 0.6110909712209391,
+          "n_params": 2689
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed17.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed17_altckpt.npz",
+        "sha256": "9095e00849bbf178f776514c0d7d52df4284cdb679ec49f683a3a5874721f04f",
+        "select": "nll",
+        "step": 160
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 18,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 18,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22133333333333333,
+          "dev": 0.221,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8944850251708625
+      },
+      "elapsed": 4815.2,
+      "timing_sec": {
+        "train": 4669.5,
+        "forward": 133.4
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 220,
+        "selected_dev_wnll": 0.5837102485822625,
+        "selected_dev_nll": 0.5958435931036068,
+        "selected_dev_bacc": 0.6914291439889869,
+        "selected_step_by_dev_nll": 140,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.4426666666666667,
+          1.5573333333333335
+        ],
+        "class_weight_pos_rate": 0.22133333333333333,
+        "scale_summary": {
+          "mean": 0.4219929734798948,
+          "min": -1.709362809123648,
+          "max": 3.8614289268330193,
+          "abs_max": 3.8614289268330193,
+          "max_abs_change_from_1": 2.8614289268330193,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6188931325563048,
+          "dev_wnll": 0.6240327892037115,
+          "dev_nll": 0.5948617495141476,
+          "dev_bacc": 0.6734907846816025
+        },
+        {
+          "step": 40,
+          "loss": 0.6113672542550815,
+          "dev_wnll": 0.6004506799066918,
+          "dev_nll": 0.5849619363426959,
+          "dev_bacc": 0.684313628680464
+        },
+        {
+          "step": 60,
+          "loss": 0.5987368094050983,
+          "dev_wnll": 0.5990833774675743,
+          "dev_nll": 0.5603923134236904,
+          "dev_bacc": 0.69063627228318
+        },
+        {
+          "step": 80,
+          "loss": 0.6143772153512759,
+          "dev_wnll": 0.598714606645946,
+          "dev_nll": 0.5843140841555095,
+          "dev_bacc": 0.6896488130158749
+        },
+        {
+          "step": 100,
+          "loss": 0.5872982743216254,
+          "dev_wnll": 0.5954615060608547,
+          "dev_nll": 0.5724954862044163,
+          "dev_bacc": 0.696388222515233
+        },
+        {
+          "step": 120,
+          "loss": 0.5857030872664074,
+          "dev_wnll": 0.5922561357607269,
+          "dev_nll": 0.5717094592315427,
+          "dev_bacc": 0.6908686156401931
+        },
+        {
+          "step": 140,
+          "loss": 0.581594677975522,
+          "dev_wnll": 0.5973420285701604,
+          "dev_nll": 0.544943365953957,
+          "dev_bacc": 0.6871946863074252
+        },
+        {
+          "step": 160,
+          "loss": 0.5915364488594319,
+          "dev_wnll": 0.5975681550201739,
+          "dev_nll": 0.5519112302694772,
+          "dev_bacc": 0.6902195063865381
+        },
+        {
+          "step": 180,
+          "loss": 0.5948070923048021,
+          "dev_wnll": 0.5898682489304194,
+          "dev_nll": 0.5835918477017508,
+          "dev_bacc": 0.6924892105553586
+        },
+        {
+          "step": 200,
+          "loss": 0.5824220723391039,
+          "dev_wnll": 0.5892087081603703,
+          "dev_nll": 0.5983756996910063,
+          "dev_bacc": 0.6922641279282524
+        },
+        {
+          "step": 220,
+          "loss": 0.60324970979618,
+          "dev_wnll": 0.5837102485822625,
+          "dev_nll": 0.5958435931036068,
+          "dev_bacc": 0.6914291439889869
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.71975,
+        "test_bacc": 0.6864014700041332,
+        "cal_acc": 0.7155,
+        "cal_bacc": 0.6817265817212181
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.8034166666666667,
+          "test_bacc": 0.5973942646358992,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.80525,
+          "test_bacc": 0.609093130847881,
+          "n_params": 2692
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed18.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed18_altckpt.npz",
+        "sha256": "35827b34b48031cc27b3cb9c02ed307172d70c625a1f688f1776d56f25a45016",
+        "select": "nll",
+        "step": 140
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    },
+    {
+      "seed": 19,
+      "tag": "q12_tsw",
+      "readout": "wire0",
+      "select": "wnll",
+      "n_layers": 3,
+      "class_weight": true,
+      "split_meta": {
+        "seed": 19,
+        "n_components": 12,
+        "sizes": {
+          "train": 6000,
+          "dev": 2000,
+          "cal": 10000,
+          "test": 12000
+        },
+        "pos_rate": {
+          "train": 0.22116666666666668,
+          "dev": 0.2215,
+          "cal": 0.2212,
+          "test": 0.22116666666666668
+        },
+        "evr": 0.8918566877471472
+      },
+      "elapsed": 3329.2,
+      "timing_sec": {
+        "train": 3248.3,
+        "forward": 72.6
+      },
+      "train_info": {
+        "select": "wnll",
+        "selected_step": 220,
+        "selected_dev_wnll": 0.6033233764036965,
+        "selected_dev_nll": 0.5835416211975262,
+        "selected_dev_bacc": 0.6747253719095732,
+        "selected_step_by_dev_nll": 140,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "n_layers": 3,
+        "n_params": 144,
+        "n_params_weights": 108,
+        "n_params_scales": 36,
+        "train_scales": true,
+        "readout": "wire0",
+        "class_weight": [
+          0.44233333333333336,
+          1.5576666666666665
+        ],
+        "class_weight_pos_rate": 0.22116666666666668,
+        "scale_summary": {
+          "mean": 0.5284784609351276,
+          "min": -0.4912718246729327,
+          "max": 3.780777322969633,
+          "abs_max": 3.780777322969633,
+          "max_abs_change_from_1": 2.780777322969633,
+          "all_equal_1": false
+        },
+        "torch_threads": 4
+      },
+      "history": [
+        {
+          "step": 20,
+          "loss": 0.6224329516610901,
+          "dev_wnll": 0.6593100536054899,
+          "dev_nll": 0.5944997464285143,
+          "dev_bacc": 0.6371110734163488
+        },
+        {
+          "step": 40,
+          "loss": 0.6131863839527972,
+          "dev_wnll": 0.6195402112821178,
+          "dev_nll": 0.5995605199907257,
+          "dev_bacc": 0.6597409789909692
+        },
+        {
+          "step": 60,
+          "loss": 0.6005598587331314,
+          "dev_wnll": 0.6086275770179632,
+          "dev_nll": 0.6270851037136951,
+          "dev_bacc": 0.6654263640067213
+        },
+        {
+          "step": 80,
+          "loss": 0.5746865044715119,
+          "dev_wnll": 0.6049987830719535,
+          "dev_nll": 0.5818178234945098,
+          "dev_bacc": 0.673568432666281
+        },
+        {
+          "step": 100,
+          "loss": 0.5931541579795471,
+          "dev_wnll": 0.6066768267489661,
+          "dev_nll": 0.5828706496678001,
+          "dev_bacc": 0.6587398930918549
+        },
+        {
+          "step": 120,
+          "loss": 0.579203541717328,
+          "dev_wnll": 0.6036186537022186,
+          "dev_nll": 0.5896936367427409,
+          "dev_bacc": 0.6750747733602416
+        },
+        {
+          "step": 140,
+          "loss": 0.5827632925686165,
+          "dev_wnll": 0.6110551361549976,
+          "dev_nll": 0.5577587060637939,
+          "dev_bacc": 0.6660976207355987
+        },
+        {
+          "step": 160,
+          "loss": 0.6049476817637237,
+          "dev_wnll": 0.6055314376263281,
+          "dev_nll": 0.5732943912830396,
+          "dev_bacc": 0.6654836310494656
+        },
+        {
+          "step": 180,
+          "loss": 0.5949902388148329,
+          "dev_wnll": 0.6044215077057249,
+          "dev_nll": 0.6158804089205009,
+          "dev_bacc": 0.6696909464429918
+        },
+        {
+          "step": 200,
+          "loss": 0.6026727118590084,
+          "dev_wnll": 0.6088948074886772,
+          "dev_nll": 0.5606464126538226,
+          "dev_bacc": 0.6604825509495456
+        },
+        {
+          "step": 220,
+          "loss": 0.5937751186722988,
+          "dev_wnll": 0.6033233764036965,
+          "dev_nll": 0.5835416211975262,
+          "dev_bacc": 0.6747253719095732
+        }
+      ],
+      "vqc": {
+        "test_acc": 0.7485833333333334,
+        "test_bacc": 0.6904781851393089,
+        "cal_acc": 0.7498,
+        "cal_bacc": 0.6893440179215764
+      },
+      "classical": {
+        "logreg": {
+          "test_acc": 0.80125,
+          "test_bacc": 0.5827834820791441,
+          "n_params": 13
+        },
+        "svm_rbf": {
+          "test_acc": 0.8043333333333333,
+          "test_bacc": 0.6064812030050938,
+          "n_params": 2726
+        }
+      },
+      "dump": "results\\instances\\cc_q12_tsw_seed19.npz",
+      "dataset": "credit_card_uci350",
+      "dataset_key": "cc",
+      "steps": 220,
+      "n_qubits": 12,
+      "train_scales": true,
+      "schema_version": "tscale-v1",
+      "plan": "docs/03_protocols/06_audit_response_plan_v18b.md section 1 (S39 class-weighted retraining)",
+      "ref_tag": "q12_ts",
+      "config": {
+        "tag": "q12_tsw",
+        "dataset_key": "cc",
+        "ref_tag": "q12_ts",
+        "n_qubits": 12,
+        "n_components": 12,
+        "n_layers": 3,
+        "steps": 220,
+        "lr": 0.08,
+        "batch": 1024,
+        "readout": "wire0",
+        "threads": 4,
+        "select": "wnll",
+        "train_scales": true,
+        "class_weight": "train class-1 share pi: [1/(1-pi), 1/pi] normalised to sum 2"
+      },
+      "code_sha256": {
+        "run_cw_train": "3c7841e56d1337520b024bcdb0e1a1b4e40c5505c67deb67d9a445454a412f6a",
+        "cc_tscale_cw": "83e5afb65369ea30cae8896da98ad262dbb8793264ed120a88e433f0e3257d94",
+        "cc_tscale": "9c729f5f1b0b88adffd8a545adda0cf44788660d0daf0f7476cc197570ad02d5"
+      },
+      "source_data": null,
+      "alt_checkpoint": {
+        "path": "results\\_pieces\\cc_q12_tsw_seed19_altckpt.npz",
+        "sha256": "a8f2844c95294ec741875880a87e9c4fc3d5bc7f96fe36e086f03d32eaa812bd",
+        "select": "nll",
+        "step": 140
+      },
+      "provenance": {
+        "python": "3.12.13",
+        "numpy": "2.5.2",
+        "torch": "2.13.0+cu126",
+        "pennylane": "0.45.1",
+        "sklearn": "1.9.0",
+        "data_csv": "D:\\AIMLAB\\projects\\QuantumSelective\\data\\external\\uci_350\\default_of_credit_card_clients.csv"
+      }
+    }
+  ]
+}

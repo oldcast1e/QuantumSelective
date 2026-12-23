@@ -1,0 +1,775 @@
+{
+ "runner": "scripts/20_analysis/run_s40_chain.py",
+ "runner_sha256": "73b1434b7ba2fd99d1d5e8ef063a6370775e797b520778e48b337f2666473de2",
+ "plan": "docs/03_protocols/06_audit_response_plan_v18c.md section 2 (S40 analysis)",
+ "plan_sha256": "8244c70a33f938eae0642c513a27ba9766dc91f7dc75998de3590236a1e8fefb",
+ "started": "2026-12-11T22:48:08+09:00",
+ "python": "3.12.13",
+ "executable": "python.exe",
+ "omp_num_threads": "1",
+ "development_mode": false,
+ "results_dir": "C:\\AIMLAB\\projects\\QuantumSelective\\results",
+ "base_results_dir": "C:\\AIMLAB\\projects\\QuantumSelective\\results",
+ "aux_root": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\s40_aux",
+ "workers": 2,
+ "low_margin_threshold": 0.2,
+ "module_sha256_before": {
+  "20_analysis/cc_a1_fixed_sequence.py": "98614a513f85d544853ec1aa417f3e65951e2c72bd90020643407a936ff36a82",
+  "20_analysis/cc_a2_real_task_gain.py": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+  "20_analysis/cc_e1_joint_grid.py": "8f3ac2344b3f0d72d99e1f50faeae50125bad23446bdaa017bc9be517696d435",
+  "20_analysis/cc_e2_heterogeneity.py": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+  "20_analysis/cc_e2r_perseed.py": "d60448b0df43f423948831031044bb6bd0aef899318ff75191a364bfca3f69aa",
+  "20_analysis/cc_ladder_dp.py": "ce9fb7c3d94ca5d464848e225f045d0dc08a41e8953c9c2ac821959349cc8f47",
+  "20_analysis/cc_risk_control.py": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+  "20_analysis/cc_s11_fine_fixed.py": "1f849ef7925fd9e3a05a60fc7cfee1b463f9eadfcdac0294e989bcf0f1ba68c8",
+  "20_analysis/cc_s13_common_target.py": "fcfde9b8e330cb4fc3e0424f48195d2a897bb2e84a27e56bb3239804d48717ef",
+  "20_analysis/cc_s14_classwise.py": "0f554d3ed5ed3ef5baea867e20e11aad020e4821cd9138e35cf8bcfa7577a886",
+  "20_analysis/cc_s17_frontier_gap.py": "4080ff2379b67fd7db22ec64610bebbfeb9a43f7868c2131ad0fe2481098a715",
+  "20_analysis/cc_s18_equal_coverage_shots.py": "6b83e480734c65f3e250b13a30efd2f3eb3180c170fdc5a9e9f82f4a1a79144a",
+  "20_analysis/cc_s3_confirm_summary.py": "5d0ee99e6a618a4c27f91ae6f898d9af9699717fcaa3ec650b71a7a27f64cdc9",
+  "20_analysis/cc_s6_early_deferral.py": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+  "20_analysis/cc_s7_cost_diagnostics.py": "32a852af29ebf9ec5b7c677e61bda9cbf150f19bfb2367dc5ec588c077ab2290",
+  "20_analysis/cc_s8_fs_levels.py": "fda9908b603326fc85ad789fcda96152f23c933019fcdd35713779a689f18f0f",
+  "10_experiments/cc_core.py": "c5e7cbac9747044d3aac431b901efb0e6ab3e22487eb7d51aa03999fce39c522",
+  "20_analysis/cc_s20_cal_selected_comparator.py": "2e192673ef58c0d94fbc48b6b929de2d270650abb319b40d51bd14d9bf6a628d",
+  "20_analysis/cc_s21_fixed_only_grid.py": "1a6869d157979a7a849ea1749aed8a1548ea0859b28077b6cf8c970275ce5068",
+  "20_analysis/cc_s32_budget_certificate.py": "c146e8d9e41cc46a791ed4eb960932c33831768f05071aef2e89a2fcce68d21b"
+ },
+ "commit_headroom_gb_at_start": 26.49,
+ "stage": "chain",
+ "tag": "mg_ts_dn3",
+ "base_tag": "mg_ts",
+ "noise_scale_k": 3,
+ "aux_folder": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\s40_aux\\mg_ts_dn3",
+ "regression_record": {
+  "file": "cc_s40_regression_sb_ts.json",
+  "path": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\cc_s40_regression_sb_ts.json",
+  "sha256": "92d6525606de6e8a20a6038db00a87c9e38857c2c15d0521de078597327f1a2a",
+  "status": "ok",
+  "finished": "2026-12-11T21:42:17+09:00"
+ },
+ "from_step": null,
+ "steps": [
+  {
+   "step": "A1",
+   "argv": [
+    "--mode",
+    "main",
+    "--tag",
+    "mg_ts_dn3",
+    "--log",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results\\log_s40_a1_mg_ts_dn3.txt"
+   ],
+   "started": "2026-12-11T22:48:10+09:00",
+   "finished": "2026-12-11T22:49:54+09:00",
+   "elapsed_sec": 103.8,
+   "status": "ok",
+   "outputs": [
+    {
+     "file": "cc_a1_fixed_sequence_mg_ts_dn3.json",
+     "sha256": "0576e72a9bb51db517a3aa968f3f84177d7f34875863df6f3b607a18a313cdb3",
+     "bytes": 1219619,
+     "mtime": "2026-12-11T22:49:54+09:00"
+    }
+   ]
+  },
+  {
+   "step": "S8",
+   "argv": [
+    "--tag",
+    "mg_ts_dn3",
+    "--results-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results",
+    "--out-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results"
+   ],
+   "started": "2026-12-11T22:49:54+09:00",
+   "finished": "2026-12-11T22:51:36+09:00",
+   "elapsed_sec": 102.1,
+   "status": "ok",
+   "outputs": [
+    {
+     "file": "cc_s8_fs_levels_mg_ts_dn3.json",
+     "sha256": "65e9e036ed32b90fd649411d81029bedb12e759c28c052036175667469773915",
+     "bytes": 239387,
+     "mtime": "2026-12-11T22:51:36+09:00"
+    }
+   ]
+  },
+  {
+   "step": "A2",
+   "argv": [
+    "--tag",
+    "mg_ts_dn3"
+   ],
+   "started": "2026-12-11T22:51:36+09:00",
+   "finished": "2026-12-11T22:53:30+09:00",
+   "elapsed_sec": 113.9,
+   "status": "ok",
+   "outputs": [
+    {
+     "file": "cc_a2_real_task_gain_mg_ts_dn3.json",
+     "sha256": "10a7c95081b2d19f5ed9b0eedd9810396e0d3b5c7058613ed172c30fb9c17d42",
+     "bytes": 40527,
+     "mtime": "2026-12-11T22:53:30+09:00"
+    }
+   ]
+  },
+  {
+   "step": "S11",
+   "argv": [
+    "--tag",
+    "mg_ts_dn3",
+    "--results-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results",
+    "--out-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results"
+   ],
+   "started": "2026-12-11T22:53:30+09:00",
+   "finished": "2026-12-11T22:58:09+09:00",
+   "elapsed_sec": 279.7,
+   "status": "ok",
+   "outputs": [
+    {
+     "file": "cc_s11_fine_fixed_mg_ts_dn3.json",
+     "sha256": "a74ca5f0deda4b541d6d474b38549f003f43cd85f8e2eff17c4e8bb7b8b3a216",
+     "bytes": 106480,
+     "mtime": "2026-12-11T22:58:09+09:00"
+    }
+   ]
+  },
+  {
+   "step": "S7",
+   "argv": [
+    "--tag",
+    "mg_ts_dn3",
+    "--results-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results",
+    "--out-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results"
+   ],
+   "started": "2026-12-11T22:58:09+09:00",
+   "finished": "2026-12-11T23:00:06+09:00",
+   "elapsed_sec": 116.9,
+   "status": "ok",
+   "outputs": [
+    {
+     "file": "cc_s7_cost_diagnostics_mg_ts_dn3.json",
+     "sha256": "ccc773019e2b38e615ff6b55e4156f9c86d92f2e6c0a24305864487b55f5d446",
+     "bytes": 55661,
+     "mtime": "2026-12-11T23:00:06+09:00"
+    }
+   ]
+  },
+  {
+   "step": "S18",
+   "argv": [
+    "--tag",
+    "mg_ts_dn3",
+    "--results-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results",
+    "--out-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results",
+    "--workers",
+    "2"
+   ],
+   "started": "2026-12-11T23:00:06+09:00",
+   "s11_uncertified_seeds": [],
+   "finished": "2026-12-11T23:29:27+09:00",
+   "elapsed_sec": 1760.6,
+   "status": "ok",
+   "outputs": [
+    {
+     "file": "cc_s18_equal_coverage_shots_mg_ts_dn3.json",
+     "sha256": "b7e2cc14c77ece85da6c8938c78cd13d63ddfa8aa662b2959c018e5b98e93679",
+     "bytes": 21347,
+     "mtime": "2026-12-11T23:29:27+09:00"
+    }
+   ]
+  },
+  {
+   "step": "S20",
+   "argv": [
+    "--tag",
+    "mg_ts_dn3",
+    "--results-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results",
+    "--out-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results"
+   ],
+   "started": "2026-12-11T23:29:27+09:00",
+   "finished": "2026-12-11T23:29:28+09:00",
+   "elapsed_sec": 0.8,
+   "status": "ok",
+   "outputs": [
+    {
+     "file": "cc_s20_cal_selected_mg_ts_dn3.json",
+     "sha256": "cae9fa9b1458cae7b8355932feca9c2170bdba8d550b47fa79bb4f17df0bd05b",
+     "bytes": 45046,
+     "mtime": "2026-12-11T23:29:27+09:00"
+    }
+   ]
+  },
+  {
+   "step": "S32",
+   "argv": [
+    "--tag",
+    "mg_ts_dn3",
+    "--results-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results",
+    "--out-dir",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results",
+    "--workers",
+    "2"
+   ],
+   "started": "2026-12-11T23:29:28+09:00",
+   "finished": "2026-12-11T23:30:27+09:00",
+   "elapsed_sec": 59.9,
+   "status": "ok",
+   "outputs": [
+    {
+     "file": "cc_s32_budget_certificate_mg_ts_dn3.json",
+     "sha256": "c80c103e981fddfaca54b3eba180e29c31d6fa7553ce62d8874242d9044b062e",
+     "bytes": 639981,
+     "mtime": "2026-12-11T23:30:27+09:00"
+    }
+   ]
+  }
+ ],
+ "registry_changes": [
+  {
+   "module": "cc_s8_fs_levels.py",
+   "name": "TAG_SEEDS",
+   "op": "dict_set",
+   "key": "mg_ts_dn3",
+   "old": "<absent>",
+   "new": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "module": "cc_a2_real_task_gain.py",
+   "name": "TAG_INFO",
+   "op": "dict_set",
+   "key": "mg_ts_dn3",
+   "old": "<absent>",
+   "new": {
+    "ref": null,
+    "dataset": "mg",
+    "n_qubits": 8
+   }
+  },
+  {
+   "module": "cc_s11_fine_fixed.py",
+   "name": "TAG_SEEDS",
+   "op": "dict_set",
+   "key": "mg_ts_dn3",
+   "old": "<absent>",
+   "new": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "module": "cc_s11_fine_fixed.py",
+   "name": "DATASET",
+   "op": "dict_set",
+   "key": "mg_ts_dn3",
+   "old": "<absent>",
+   "new": "mg"
+  },
+  {
+   "module": "cc_s7_cost_diagnostics.py",
+   "name": "TAGS",
+   "op": "seq_add",
+   "item": "mg_ts_dn3",
+   "old": [
+    "sb_ts",
+    "q12_ts"
+   ],
+   "new": [
+    "sb_ts",
+    "q12_ts",
+    "mg_ts_dn3"
+   ]
+  },
+  {
+   "module": "cc_s18_equal_coverage_shots.py",
+   "name": "TAG_SEEDS",
+   "op": "dict_set",
+   "key": "mg_ts_dn3",
+   "old": "<absent>",
+   "new": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "module": "cc_s18_equal_coverage_shots.py",
+   "name": "MAIN_TAGS",
+   "op": "seq_add",
+   "item": "mg_ts_dn3",
+   "old": [
+    "q12_ts",
+    "sb_ts"
+   ],
+   "new": [
+    "q12_ts",
+    "sb_ts",
+    "mg_ts_dn3"
+   ]
+  },
+  {
+   "module": "cc_s20_cal_selected_comparator.py",
+   "name": "TAG_SEEDS",
+   "op": "dict_set",
+   "key": "mg_ts_dn3",
+   "old": "<absent>",
+   "new": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "module": "cc_s32_budget_certificate.py",
+   "name": "TAG_SEEDS",
+   "op": "dict_set",
+   "key": "mg_ts_dn3",
+   "old": "<absent>",
+   "new": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "module": "cc_s32_budget_certificate.py",
+   "name": "DATASET",
+   "op": "dict_set",
+   "key": "mg_ts_dn3",
+   "old": "<absent>",
+   "new": "mg"
+  }
+ ],
+ "redirects": [],
+ "headroom_checks": [
+  {
+   "before": "A2",
+   "commit_headroom_gb": 24.99,
+   "min_gb": 6.0,
+   "time": "2026-12-11T22:51:36+09:00"
+  },
+  {
+   "before": "S18",
+   "commit_headroom_gb": 25.17,
+   "min_gb": 6.0,
+   "time": "2026-12-11T23:00:06+09:00"
+  },
+  {
+   "before": "S32",
+   "commit_headroom_gb": 26.73,
+   "min_gb": 6.0,
+   "time": "2026-12-11T23:29:28+09:00"
+  }
+ ],
+ "imported_at": "2026-12-11T22:48:10+09:00",
+ "dumps_sha256": {
+  "cc_mg_ts_dn3_seed0.npz": "f86c29a6e50b2df4facfa7993c58431b026e6e8d07dd18b1848ef24a89ef70b4",
+  "cc_mg_ts_dn3_seed1.npz": "5985ef6506e630d220a62e9d749490c7eb173e3ebb79d04cf384f6694ddffe5f",
+  "cc_mg_ts_dn3_seed2.npz": "1a586aa65917519e4e80754d69de2e84a751ceee503e60647bf19b5c419fa65f",
+  "cc_mg_ts_dn3_seed3.npz": "0a67c29e126193b27a133cbb62a2df195bfff7f7bbadf975b187585491e47441",
+  "cc_mg_ts_dn3_seed4.npz": "153d46868ad691d25d72f3383dbff7d473c2e01cdc8c8bf3245ee69dcb72f45d",
+  "cc_mg_ts_dn3_seed5.npz": "d5a781a06c03ada2bc2b0890fd149dd731a336bb448bd517259e1e294c22e0f2",
+  "cc_mg_ts_dn3_seed6.npz": "bbdcc0f8a78de36e1685342496917bc41fa5d3374dcbb1be091affaea5a5eb34",
+  "cc_mg_ts_dn3_seed7.npz": "606c988ccae09e6073b9521b0cdbd13ca35ae1ee5461d8ec1ac48ed63def40fc",
+  "cc_mg_ts_dn3_seed8.npz": "bd298d088a834ad67f28bdcef27f0cc82bff7553286176ebf28bf8f547e971c3",
+  "cc_mg_ts_dn3_seed9.npz": "e01da73740dd2e44ea0a175b1a14366e4e43367b0227df81446740fee754ea78",
+  "cc_mg_ts_dn3_seed10.npz": "2e882235b3d0526e6dbcb786725cda2a9406b6bed35197a8c522a1095da8444f",
+  "cc_mg_ts_dn3_seed11.npz": "f0ba41efb6d1a45849696488e899a0b9c777968c02d8a8b52687e467f0a8bdea",
+  "cc_mg_ts_dn3_seed12.npz": "0101a1c987274197ff86f828f4246783e2a4c43e42d3047d33dbf24fdddfdd5b",
+  "cc_mg_ts_dn3_seed13.npz": "db6ab5d7c2ce1e1d73aac8d85141ee8241b4d916d682af1072e59dd06c376a56",
+  "cc_mg_ts_dn3_seed14.npz": "c9f2c5c329d25252eeb6f7587c2568eeae2a0937d023366ed4615439ea676cc7",
+  "cc_mg_ts_dn3_seed15.npz": "e25558e1f356db2b3cfdbc36aec54532a07ccb33a8bdb6a930781bff96446b64",
+  "cc_mg_ts_dn3_seed16.npz": "7764c3a75b5753508d0f8e5ab52f4025bfe04e5908d3fb14348b63b622ed839b",
+  "cc_mg_ts_dn3_seed17.npz": "481eb6bd61083220a19b3a63be0ec35034ac4061e6fd0cfc7158304d7f9e0da2",
+  "cc_mg_ts_dn3_seed18.npz": "cd0610fdb03d2c50fbab452e6e5e7c03e8f1b0ba4d4518ecea7681311a27dc82",
+  "cc_mg_ts_dn3_seed19.npz": "997f64ccb87c0be9ee929ace23f5493ce4ba6159972004708ad4d5eec58d2765"
+ },
+ "main_redirects_restored": true,
+ "aux": {
+  "name": "aux",
+  "tag": "mg_ts_dn3",
+  "folder": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\s40_aux\\mg_ts_dn3",
+  "started": "2026-12-11T23:30:27+09:00",
+  "steps": [
+   {
+    "step": "A1",
+    "argv": [
+     "--mode",
+     "main",
+     "--tag",
+     "mg_ts_dn3",
+     "--log",
+     "C:\\AIMLAB\\projects\\QuantumSelective\\results\\s40_aux\\mg_ts_dn3\\log_a1_fixed_sequence.txt"
+    ],
+    "started": "2026-12-11T23:30:28+09:00",
+    "finished": "2026-12-11T23:32:07+09:00",
+    "elapsed_sec": 98.9,
+    "injected_alpha_calls": 20,
+    "status": "ok",
+    "output": {
+     "file": "cc_a1_fixed_sequence_mg_ts_dn3.json",
+     "sha256": "434f1028f1a7a5814868cd780d368441b1b4c1e08d9465a496ae358657844480",
+     "bytes": 1212053,
+     "mtime": "2026-12-11T23:32:07+09:00"
+    }
+   },
+   {
+    "step": "S8",
+    "argv": [
+     "--tag",
+     "mg_ts_dn3",
+     "--results-dir",
+     "C:\\AIMLAB\\projects\\QuantumSelective\\results\\s40_aux\\mg_ts_dn3",
+     "--out-dir",
+     "C:\\AIMLAB\\projects\\QuantumSelective\\results\\s40_aux\\mg_ts_dn3"
+    ],
+    "started": "2026-12-11T23:32:07+09:00",
+    "finished": "2026-12-11T23:33:53+09:00",
+    "elapsed_sec": 105.4,
+    "injected_alpha_calls": 20,
+    "status": "ok",
+    "output": {
+     "file": "cc_s8_fs_levels_mg_ts_dn3.json",
+     "sha256": "70491b31e810d2a339c6d58a4cea34337165c3324912367b09cf45349035335c",
+     "bytes": 239392,
+     "mtime": "2026-12-11T23:33:53+09:00"
+    }
+   },
+   {
+    "step": "S32",
+    "argv": [
+     "--tag",
+     "mg_ts_dn3",
+     "--results-dir",
+     "C:\\AIMLAB\\projects\\QuantumSelective\\results\\s40_aux\\mg_ts_dn3",
+     "--out-dir",
+     "C:\\AIMLAB\\projects\\QuantumSelective\\results\\s40_aux\\mg_ts_dn3",
+     "--workers",
+     "1"
+    ],
+    "started": "2026-12-11T23:33:53+09:00",
+    "finished": "2026-12-11T23:35:54+09:00",
+    "elapsed_sec": 121.2,
+    "injected_alpha_calls": 20,
+    "status": "ok",
+    "output": {
+     "file": "cc_s32_budget_certificate_mg_ts_dn3.json",
+     "sha256": "c90f15684f2a4c190db4a8d3b9a37bb8bf40767bc7942b4a61515932de2fa2de",
+     "bytes": 639970,
+     "mtime": "2026-12-11T23:35:54+09:00"
+    }
+   }
+  ],
+  "copied_dumps": [
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed0.npz",
+    "copy": "cc_mg_ts_dn3_seed0.npz",
+    "sha256": "f86c29a6e50b2df4facfa7993c58431b026e6e8d07dd18b1848ef24a89ef70b4",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed1.npz",
+    "copy": "cc_mg_ts_dn3_seed1.npz",
+    "sha256": "5985ef6506e630d220a62e9d749490c7eb173e3ebb79d04cf384f6694ddffe5f",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed2.npz",
+    "copy": "cc_mg_ts_dn3_seed2.npz",
+    "sha256": "1a586aa65917519e4e80754d69de2e84a751ceee503e60647bf19b5c419fa65f",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed3.npz",
+    "copy": "cc_mg_ts_dn3_seed3.npz",
+    "sha256": "0a67c29e126193b27a133cbb62a2df195bfff7f7bbadf975b187585491e47441",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed4.npz",
+    "copy": "cc_mg_ts_dn3_seed4.npz",
+    "sha256": "153d46868ad691d25d72f3383dbff7d473c2e01cdc8c8bf3245ee69dcb72f45d",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed5.npz",
+    "copy": "cc_mg_ts_dn3_seed5.npz",
+    "sha256": "d5a781a06c03ada2bc2b0890fd149dd731a336bb448bd517259e1e294c22e0f2",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed6.npz",
+    "copy": "cc_mg_ts_dn3_seed6.npz",
+    "sha256": "bbdcc0f8a78de36e1685342496917bc41fa5d3374dcbb1be091affaea5a5eb34",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed7.npz",
+    "copy": "cc_mg_ts_dn3_seed7.npz",
+    "sha256": "606c988ccae09e6073b9521b0cdbd13ca35ae1ee5461d8ec1ac48ed63def40fc",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed8.npz",
+    "copy": "cc_mg_ts_dn3_seed8.npz",
+    "sha256": "bd298d088a834ad67f28bdcef27f0cc82bff7553286176ebf28bf8f547e971c3",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed9.npz",
+    "copy": "cc_mg_ts_dn3_seed9.npz",
+    "sha256": "e01da73740dd2e44ea0a175b1a14366e4e43367b0227df81446740fee754ea78",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed10.npz",
+    "copy": "cc_mg_ts_dn3_seed10.npz",
+    "sha256": "2e882235b3d0526e6dbcb786725cda2a9406b6bed35197a8c522a1095da8444f",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed11.npz",
+    "copy": "cc_mg_ts_dn3_seed11.npz",
+    "sha256": "f0ba41efb6d1a45849696488e899a0b9c777968c02d8a8b52687e467f0a8bdea",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed12.npz",
+    "copy": "cc_mg_ts_dn3_seed12.npz",
+    "sha256": "0101a1c987274197ff86f828f4246783e2a4c43e42d3047d33dbf24fdddfdd5b",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed13.npz",
+    "copy": "cc_mg_ts_dn3_seed13.npz",
+    "sha256": "db6ab5d7c2ce1e1d73aac8d85141ee8241b4d916d682af1072e59dd06c376a56",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed14.npz",
+    "copy": "cc_mg_ts_dn3_seed14.npz",
+    "sha256": "c9f2c5c329d25252eeb6f7587c2568eeae2a0937d023366ed4615439ea676cc7",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed15.npz",
+    "copy": "cc_mg_ts_dn3_seed15.npz",
+    "sha256": "e25558e1f356db2b3cfdbc36aec54532a07ccb33a8bdb6a930781bff96446b64",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed16.npz",
+    "copy": "cc_mg_ts_dn3_seed16.npz",
+    "sha256": "7764c3a75b5753508d0f8e5ab52f4025bfe04e5908d3fb14348b63b622ed839b",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed17.npz",
+    "copy": "cc_mg_ts_dn3_seed17.npz",
+    "sha256": "481eb6bd61083220a19b3a63be0ec35034ac4061e6fd0cfc7158304d7f9e0da2",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed18.npz",
+    "copy": "cc_mg_ts_dn3_seed18.npz",
+    "sha256": "cd0610fdb03d2c50fbab452e6e5e7c03e8f1b0ba4d4518ecea7681311a27dc82",
+    "equal": true
+   },
+   {
+    "source": "C:\\AIMLAB\\projects\\QuantumSelective\\results\\instances\\cc_mg_ts_dn3_seed19.npz",
+    "copy": "cc_mg_ts_dn3_seed19.npz",
+    "sha256": "997f64ccb87c0be9ee929ace23f5493ce4ba6159972004708ad4d5eec58d2765",
+    "equal": true
+   }
+  ],
+  "direct_importers_patched": [],
+  "redirects": {
+   "A1.RESULTS": [
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results\\s40_aux\\mg_ts_dn3"
+   ],
+   "A1.LOG_PATH": [
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results\\log_a1_fixed_sequence.txt",
+    "C:\\AIMLAB\\projects\\QuantumSelective\\results\\s40_aux\\mg_ts_dn3\\log_a1_fixed_sequence.txt"
+   ]
+  },
+  "restored": true,
+  "alpha_checks": {
+   "A1": {
+    "n_seeds": 20,
+    "equal_injected": true,
+    "calls_expected": 20,
+    "calls": 20
+   },
+   "S8": {
+    "n_seeds": 20,
+    "equal_injected": true,
+    "calls_expected": 20,
+    "calls": 20
+   },
+   "S32": {
+    "n_seeds": 20,
+    "equal_injected": true,
+    "calls_expected": 20,
+    "calls": 20
+   }
+  },
+  "status": "ok",
+  "finished": "2026-12-11T23:35:54+09:00"
+ },
+ "summary_output": {
+  "file": "cc_s40_device_noise_mg_ts_dn3.json",
+  "sha256": "3103a0f44ebcce2e3ca6be40c3cc6cd31b7db31ac450f7950bcc36283534f79b",
+  "bytes": 876486,
+  "mtime": "2026-12-11T23:38:31+09:00"
+ },
+ "status": "ok",
+ "finished": "2026-12-11T23:38:31+09:00",
+ "module_sha256_after": {
+  "20_analysis/cc_a1_fixed_sequence.py": "98614a513f85d544853ec1aa417f3e65951e2c72bd90020643407a936ff36a82",
+  "20_analysis/cc_a2_real_task_gain.py": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+  "20_analysis/cc_e1_joint_grid.py": "8f3ac2344b3f0d72d99e1f50faeae50125bad23446bdaa017bc9be517696d435",
+  "20_analysis/cc_e2_heterogeneity.py": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+  "20_analysis/cc_e2r_perseed.py": "d60448b0df43f423948831031044bb6bd0aef899318ff75191a364bfca3f69aa",
+  "20_analysis/cc_ladder_dp.py": "ce9fb7c3d94ca5d464848e225f045d0dc08a41e8953c9c2ac821959349cc8f47",
+  "20_analysis/cc_risk_control.py": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+  "20_analysis/cc_s11_fine_fixed.py": "1f849ef7925fd9e3a05a60fc7cfee1b463f9eadfcdac0294e989bcf0f1ba68c8",
+  "20_analysis/cc_s13_common_target.py": "fcfde9b8e330cb4fc3e0424f48195d2a897bb2e84a27e56bb3239804d48717ef",
+  "20_analysis/cc_s14_classwise.py": "0f554d3ed5ed3ef5baea867e20e11aad020e4821cd9138e35cf8bcfa7577a886",
+  "20_analysis/cc_s17_frontier_gap.py": "4080ff2379b67fd7db22ec64610bebbfeb9a43f7868c2131ad0fe2481098a715",
+  "20_analysis/cc_s18_equal_coverage_shots.py": "6b83e480734c65f3e250b13a30efd2f3eb3180c170fdc5a9e9f82f4a1a79144a",
+  "20_analysis/cc_s3_confirm_summary.py": "5d0ee99e6a618a4c27f91ae6f898d9af9699717fcaa3ec650b71a7a27f64cdc9",
+  "20_analysis/cc_s6_early_deferral.py": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+  "20_analysis/cc_s7_cost_diagnostics.py": "32a852af29ebf9ec5b7c677e61bda9cbf150f19bfb2367dc5ec588c077ab2290",
+  "20_analysis/cc_s8_fs_levels.py": "fda9908b603326fc85ad789fcda96152f23c933019fcdd35713779a689f18f0f",
+  "10_experiments/cc_core.py": "c5e7cbac9747044d3aac431b901efb0e6ab3e22487eb7d51aa03999fce39c522",
+  "20_analysis/cc_s20_cal_selected_comparator.py": "2e192673ef58c0d94fbc48b6b929de2d270650abb319b40d51bd14d9bf6a628d",
+  "20_analysis/cc_s21_fixed_only_grid.py": "1a6869d157979a7a849ea1749aed8a1548ea0859b28077b6cf8c970275ce5068",
+  "20_analysis/cc_s32_budget_certificate.py": "c146e8d9e41cc46a791ed4eb960932c33831768f05071aef2e89a2fcce68d21b"
+ },
+ "module_hashes_unchanged": true,
+ "plan_sha256_after": "8244c70a33f938eae0642c513a27ba9766dc91f7dc75998de3590236a1e8fefb",
+ "imported_project_modules": {
+  "10_experiments/cc_core.py": "c5e7cbac9747044d3aac431b901efb0e6ab3e22487eb7d51aa03999fce39c522",
+  "20_analysis/cc_a1_fixed_sequence.py": "98614a513f85d544853ec1aa417f3e65951e2c72bd90020643407a936ff36a82",
+  "20_analysis/cc_a2_real_task_gain.py": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+  "20_analysis/cc_e1_joint_grid.py": "8f3ac2344b3f0d72d99e1f50faeae50125bad23446bdaa017bc9be517696d435",
+  "20_analysis/cc_e2_heterogeneity.py": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+  "20_analysis/cc_e2r_perseed.py": "d60448b0df43f423948831031044bb6bd0aef899318ff75191a364bfca3f69aa",
+  "20_analysis/cc_ladder_dp.py": "ce9fb7c3d94ca5d464848e225f045d0dc08a41e8953c9c2ac821959349cc8f47",
+  "20_analysis/cc_risk_control.py": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+  "20_analysis/cc_s11_fine_fixed.py": "1f849ef7925fd9e3a05a60fc7cfee1b463f9eadfcdac0294e989bcf0f1ba68c8",
+  "20_analysis/cc_s17_frontier_gap.py": "4080ff2379b67fd7db22ec64610bebbfeb9a43f7868c2131ad0fe2481098a715",
+  "20_analysis/cc_s18_equal_coverage_shots.py": "6b83e480734c65f3e250b13a30efd2f3eb3180c170fdc5a9e9f82f4a1a79144a",
+  "20_analysis/cc_s20_cal_selected_comparator.py": "2e192673ef58c0d94fbc48b6b929de2d270650abb319b40d51bd14d9bf6a628d",
+  "20_analysis/cc_s21_fixed_only_grid.py": "1a6869d157979a7a849ea1749aed8a1548ea0859b28077b6cf8c970275ce5068",
+  "20_analysis/cc_s32_budget_certificate.py": "c146e8d9e41cc46a791ed4eb960932c33831768f05071aef2e89a2fcce68d21b",
+  "20_analysis/cc_s3_confirm_summary.py": "5d0ee99e6a618a4c27f91ae6f898d9af9699717fcaa3ec650b71a7a27f64cdc9",
+  "20_analysis/cc_s6_early_deferral.py": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+  "20_analysis/cc_s7_cost_diagnostics.py": "32a852af29ebf9ec5b7c677e61bda9cbf150f19bfb2367dc5ec588c077ab2290",
+  "20_analysis/cc_s8_fs_levels.py": "fda9908b603326fc85ad789fcda96152f23c933019fcdd35713779a689f18f0f",
+  "20_analysis/run_s40_chain.py": "73b1434b7ba2fd99d1d5e8ef063a6370775e797b520778e48b337f2666473de2"
+ },
+ "imported_outside_table": []
+}

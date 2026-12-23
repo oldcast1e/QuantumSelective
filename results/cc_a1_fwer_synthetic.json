@@ -1,0 +1,115 @@
+{
+  "config": {
+    "R": 20000,
+    "rng": 8000,
+    "draw_order": "Z1 then Z2 from one generator",
+    "n_chains": 18,
+    "n_hyp": 20,
+    "delta": 0.1,
+    "level_fixed_sequence": 0.005555555555555556,
+    "level_bonferroni": 0.0002777777777777778,
+    "false_nulls_per_chain_Z2": 5
+  },
+  "provenance": {
+    "script": "scripts/20_analysis/cc_a1_fixed_sequence.py",
+    "plan": "docs/03_protocols/06_audit_response_plan_v03.md section 4.1",
+    "created": "2026-11-12T13:55:36",
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0"
+  },
+  "exact": {
+    "Z1": {
+      "primary": 0.09541482532431422,
+      "bonferroni": 0.09517515139085386,
+      "NC1_no_correction": 1.0,
+      "NC2_calibration_order": 0.8654172756132255,
+      "NC3_no_between_chain": 0.8499053647030008
+    },
+    "Z2": {
+      "primary": 0.09541482532431422,
+      "bonferroni": 0.07226617940575708
+    }
+  },
+  "results": {
+    "Z1": {
+      "primary": {
+        "fwer_hat": 0.0958,
+        "se": 0.002081133825586428,
+        "exact": 0.09541482532431422,
+        "abs_dev": 0.00038517467568577324
+      },
+      "bonferroni": {
+        "fwer_hat": 0.09715,
+        "se": 0.0020941809556482937,
+        "exact": 0.09517515139085386,
+        "abs_dev": 0.0019748486091461376
+      },
+      "NC1_no_correction": {
+        "fwer_hat": 1.0,
+        "se": 7.071067811865475e-09,
+        "exact": 1.0,
+        "abs_dev": 0.0
+      },
+      "NC2_calibration_order": {
+        "fwer_hat": 0.86955,
+        "se": 0.0023815204964475947,
+        "exact": 0.8654172756132255,
+        "abs_dev": 0.004132724386774589
+      },
+      "NC3_no_between_chain": {
+        "fwer_hat": 0.85165,
+        "se": 0.002513386933004944,
+        "exact": 0.8499053647030008,
+        "abs_dev": 0.0017446352969991974
+      }
+    },
+    "Z2": {
+      "primary": {
+        "fwer_hat": 0.09575,
+        "se": 0.0020806481862631174,
+        "all_false_rejected_every_rep": true,
+        "min_false_rejected": 90,
+        "exact": 0.09541482532431422,
+        "abs_dev": 0.00033517467568577874
+      },
+      "bonferroni": {
+        "fwer_hat": 0.0715,
+        "se": 0.001821918631553012,
+        "all_false_rejected_every_rep": true,
+        "min_false_rejected": 90,
+        "exact": 0.07226617940575708,
+        "abs_dev": 0.0007661794057570864
+      },
+      "NC1_no_correction": {
+        "fwer_hat": 1.0,
+        "se": 7.071067811865475e-09,
+        "all_false_rejected_every_rep": true,
+        "min_false_rejected": 90
+      },
+      "NC2_calibration_order": {
+        "fwer_hat": 0.7764,
+        "se": 0.0029462097684991814,
+        "all_false_rejected_every_rep": true,
+        "min_false_rejected": 90
+      },
+      "NC3_no_between_chain": {
+        "fwer_hat": 0.8502,
+        "se": 0.002523489251017329,
+        "all_false_rejected_every_rep": true,
+        "min_false_rejected": 90
+      }
+    }
+  },
+  "checks": {
+    "Z1_primary_within_0.01": true,
+    "Z1_bonferroni_within_0.01": true,
+    "Z2_primary_within_0.01": true,
+    "Z2_bonferroni_within_0.01": true,
+    "Z2_primary_rejects_all_90_false_every_rep": true,
+    "Z1_NC1_above_0.5": true,
+    "Z1_NC2_above_0.5": true,
+    "Z1_NC3_above_0.5": true
+  },
+  "pass": true
+}

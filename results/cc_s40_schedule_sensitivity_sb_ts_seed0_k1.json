@@ -1,0 +1,176 @@
+{
+ "schema": "s40-schedule-sensitivity-v1",
+ "config": {
+  "plan": "docs/03_protocols/06_audit_response_plan_v18c.md section 2 (reading rules: schedule sensitivity)",
+  "base_tag": "sb_ts",
+  "tag": "sb_ts_dn1",
+  "seed": 0,
+  "k": 1,
+  "schedules": [
+   "asap",
+   "alap"
+  ],
+  "placement_reading": "reference",
+  "margin": "2 p1 - 1",
+  "margin_slope": "least squares through the origin of the noisy margin on the noise-free margin (noise-free = p_exact of the sb_ts dump), per split and pooled over the three splits",
+  "error_rate": "mean over inputs of [argmax p != y] (every input accepted)",
+  "difference": "ALAP - ASAP",
+  "values_are": "descriptive (plan reading rules)"
+ },
+ "noise_free": {
+  "error_rate": {
+   "dev": 0.128,
+   "cal": 0.13266666666666665,
+   "test": 0.133
+  }
+ },
+ "asap": {
+  "error_rate": {
+   "dev": 0.13,
+   "cal": 0.13466666666666666,
+   "test": 0.131
+  },
+  "margin_slope": {
+   "dev": 0.8188899194620194,
+   "cal": 0.8189934415075558,
+   "test": 0.8183456944807993,
+   "pooled": 0.8187577128977868
+  },
+  "dev_error_rate": 0.13
+ },
+ "alap": {
+  "error_rate": {
+   "dev": 0.13,
+   "cal": 0.13466666666666666,
+   "test": 0.131
+  },
+  "margin_slope": {
+   "dev": 0.8354988265426078,
+   "cal": 0.8356403121186039,
+   "test": 0.8349495784608884,
+   "pooled": 0.835383681477326
+  },
+  "dev_error_rate": 0.13
+ },
+ "difference_alap_minus_asap": {
+  "dev_error_rate": 0.0,
+  "error_rate": {
+   "dev": 0.0,
+   "cal": 0.0,
+   "test": 0.0
+  },
+  "margin_slope": {
+   "dev": 0.016608907080588375,
+   "cal": 0.01664687061104808,
+   "test": 0.01660388398008905,
+   "pooled": 0.01662596857953924
+  },
+  "max_abs_p1_difference": {
+   "dev": 0.008347986908345012,
+   "cal": 0.008385044771972092,
+   "test": 0.008379510366706741
+  }
+ },
+ "noise_program": {
+  "asap": {
+   "t_end_s": 6.572e-06,
+   "n_idle_intervals": 33,
+   "idle_total_s": 1.6932e-05,
+   "tr": 33,
+   "tr_t2_clipped": 0,
+   "dep1": 163,
+   "dep2": 61,
+   "clip_dep1": 0,
+   "clip_dep2": 0,
+   "clip_readout": 0,
+   "n_events": 645,
+   "measured_physical": 93
+  },
+  "alap": {
+   "t_end_s": 6.572e-06,
+   "n_idle_intervals": 26,
+   "idle_total_s": 1.4132e-05,
+   "tr": 26,
+   "tr_t2_clipped": 0,
+   "dep1": 163,
+   "dep2": 61,
+   "clip_dep1": 0,
+   "clip_dep2": 0,
+   "clip_readout": 0,
+   "n_events": 638,
+   "measured_physical": 93
+  }
+ },
+ "checks": {
+  "asap_equals_dump": {
+   "dump": "cc_sb_ts_dn1_seed0.npz",
+   "max_abs_diff_by_split": {
+    "dev": 0.0,
+    "cal": 0.0,
+    "test": 0.0
+   },
+   "tolerance": 1e-12,
+   "pass": true
+  },
+  "online_check": {
+   "n_per_split": 4,
+   "max_abs_logical_vs_dump": 1.5543122344752192e-15,
+   "max_abs_zero_noise_sim_vs_transpiled_statevector": 6.8833827526759706e-15,
+   "max_abs_transpiled_statevector_vs_dump": 6.8833827526759706e-15,
+   "tol_inputs": 1e-09,
+   "tol_sim": 1e-10,
+   "tol_transpile": 1e-09,
+   "tol_transpile_is_plan_value": true
+  },
+  "instances_unchanged": true,
+  "n_inputs": {
+   "dev": 500,
+   "cal": 1500,
+   "test": 1000
+  }
+ },
+ "provenance": {
+  "script": "scripts/20_analysis/cc_s40_schedule_sensitivity.py",
+  "script_sha256": "ffa45a5137b943b5eb6d4b2fceab0a873f2e5ad27c5ccf6c61fb0bad72d7418c",
+  "created": "2026-12-11T23:39:23+09:00",
+  "python": "3.12.13",
+  "executable": "python.exe",
+  "snapshot": {
+   "file": "snapshot_20261209T015823Z.json",
+   "sha256": "9b2d11031e73b89e891e1c3cff5a037f60b62ffd804f65d0e2341d19b6517469"
+  },
+  "placement": {
+   "file": "s40_placement_20261209T015823Z.json",
+   "sha256": "c59f7f4ebd0cc95d267c2eb2dac70e35216c524143fa772be530eb96a10da3f7"
+  },
+  "source_dump": {
+   "file": "cc_sb_ts_seed0.npz",
+   "sha256": "c390a7ea01ddd8b70a6c360b4f446e80c04bcc5ef94ea122248d64a32cba50f2"
+  },
+  "asap_dump": {
+   "file": "cc_sb_ts_dn1_seed0.npz",
+   "sha256": "08eade6199d0b5ca413296b91aa88e48d4a9412414f0070876cb58beca08210f"
+  },
+  "code_sha256": {
+   "device_noise_sim.py": "de8facb1c6da64c7b79afee956289a864b5678219a8cde73c86c4147e28e1b1a",
+   "qpu_circuit.py": "af16f6a2d76c92a1c7360068d430201d43805a2cbe9716375b1e1e6ecace867f",
+   "run_device_noise_dump.py": "f04a5dd36a33052c62e79515ec8848b441e4bcfa4c4fb9b0d9542812762def89"
+  },
+  "transpiled": {
+   "q8": [
+    71,
+    72,
+    73,
+    74,
+    79,
+    92,
+    93,
+    94
+   ],
+   "transpile_seed": 41,
+   "structure_sha256": "a65e0e3eec62f58eca84af1c282d2751667a9a6d422f6040bebef329b6f0d34b"
+  },
+  "elapsed_sec": 49.2,
+  "workers": 2
+ }
+}

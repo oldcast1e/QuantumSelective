@@ -1,0 +1,31 @@
+scales shape (3, 8)
+scales: mean over seeds of mean 0.520 (range 0.189..0.878), within-seed std 1.247, max|s-1| mean 3.960 (range 1.535..6.111), share with |s-1|>0.5: 0.821
+mean |s| per layer: [1.098 0.712 0.319]
+selected step distribution: [(100, 4), (160, 2), (180, 1), (200, 1), (220, 2), (260, 2), (360, 1), (380, 1), (400, 3), (420, 1), (440, 2)]  median 240.0  at last step: 2 / 20
+
+E1 (Bonferroni, joint grid) by budget: tag vs ref, paired over seeds deployed in both
+  B=  64: deployed 20/18  cov 0.745 vs 0.612  diff +0.1331 [+0.0975, +0.1687]  higher in 18/18
+  B= 128: deployed 20/19  cov 0.760 vs 0.642  diff +0.1185 [+0.0486, +0.1884]  higher in 18/19
+  B= 256: deployed 20/19  cov 0.772 vs 0.651  diff +0.1208 [+0.0496, +0.1921]  higher in 18/19
+  B= 512: deployed 20/19  cov 0.773 vs 0.671  diff +0.1027 [+0.0345, +0.1708]  higher in 18/19
+  B=1024: deployed 20/19  cov 0.776 vs 0.677  diff +0.0993 [+0.0288, +0.1697]  higher in 17/19
+  selection counts tag: {'64': {'M64': 20}, '128': {'M128': 15, 'M64': 5}, '256': {'M256': 5, 'M128': 2, 'ladder': 10, 'M64': 3}, '512': {'M256': 4, 'M128': 1, 'ladder': 8, 'M64': 2, 'M512': 5}, '1024': {'M1024': 8, 'M256': 3, 'M64': 2, 'M512': 3, 'ladder': 4}}
+  selection counts ref: {'64': {'M64': 18}, '128': {'M128': 17, 'M64': 2}, '256': {'M128': 8, 'M64': 2, 'M256': 9}, '512': {'M128': 4, 'M512': 7, 'ladder': 3, 'M64': 1, 'M256': 4}, '1024': {'M128': 2, 'M512': 4, 'M1024': 8, 'M64': 1, 'M256': 4}}
+
+A1 per_seed keys: ['seed', 'alpha', 'n_cal', 'procedures', 'min_cal_p']
+A1 procedure keys: ['primary', 'bonferroni', 'dev_order']
+A1 by_budget entry: {'policy': 'ladder', 'lambda': 0.2947, 'dshot': 0.1, 'cal_cov': 0.7786666666666666, 'cal_cost': 226.21866666666668, 'test_cov': 0.782, 'test_risk': 0.058823529411764705, 'test_cost': 233.344, 'held': True}
+
+A1 [primary] by budget: tag vs ref, paired over seeds deployed in both
+  B=  64: deployed 20/15  cov 0.802 vs 0.669  diff +0.1329 [+0.0845, +0.1813]  higher in 15/15
+  B= 128: deployed 20/19  cov 0.801 vs 0.685  diff +0.1162 [+0.0560, +0.1764]  higher in 18/19
+  B= 256: deployed 20/19  cov 0.817 vs 0.719  diff +0.0974 [+0.0525, +0.1423]  higher in 18/19
+  B= 512: deployed 20/20  cov 0.816 vs 0.718  diff +0.0976 [+0.0420, +0.1532]  higher in 18/20
+  B=1024: deployed 20/20  cov 0.818 vs 0.726  diff +0.0915 [+0.0342, +0.1487]  higher in 18/20
+
+A1 [bonferroni] by budget: tag vs ref, paired over seeds deployed in both
+  B=  64: deployed 20/18  cov 0.745 vs 0.612  diff +0.1331 [+0.0975, +0.1687]  higher in 18/18
+  B= 128: deployed 20/19  cov 0.760 vs 0.642  diff +0.1185 [+0.0486, +0.1884]  higher in 18/19
+  B= 256: deployed 20/19  cov 0.772 vs 0.651  diff +0.1208 [+0.0496, +0.1921]  higher in 18/19
+  B= 512: deployed 20/19  cov 0.773 vs 0.671  diff +0.1027 [+0.0345, +0.1708]  higher in 18/19
+  B=1024: deployed 20/19  cov 0.776 vs 0.677  diff +0.0993 [+0.0288, +0.1697]  higher in 17/19

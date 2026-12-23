@@ -1,0 +1,884 @@
+{
+ "config": {
+  "tag": "sb_ts",
+  "plan": "docs/03_protocols/06_audit_response_plan_v14.md section 2.3 (S22, R12)",
+  "audit": "docs/05_review/24_fable_audit_plan_v14.md section 4",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "budgets": [
+   64,
+   128,
+   256,
+   512,
+   1024
+  ],
+  "main_procedure": "delta_over_3",
+  "mmax": 1024,
+  "calibration_budget": 256,
+  "no_new_draws": true,
+  "definitions": {
+   "max_excess_ratio": "max over seeds with test shots > B of (test shots / B - 1); null when no seed exceeds B",
+   "max_request_shots": "1024 for the ladder, M for the fixed policy of the deployed configuration",
+   "calibration_record_shots": "n_cal x 1024 (one 1024-shot record per calibration input shared by all configurations); a 'would suffice' count",
+   "deployment_request_equivalent": "per seed: calibration_record_shots / test shots of the B = 256 deployed configuration; summary = mean of the per-seed values",
+   "table_note": "the experiment drew a fresh shot stream per policy (default_rng(1000 + seed) for each policy), not one shared record; the budget constrains the calibration mean shots of the deployed configuration, not each request"
+  }
+ },
+ "provenance": {
+  "script": "scripts/20_analysis/cc_s22_cost_table.py",
+  "created": "2026-11-20T20:19:57",
+  "command_line": [
+   "python.exe",
+   "scripts/20_analysis/cc_s22_cost_table.py",
+   "--tag",
+   "sb_ts"
+  ],
+  "python": "3.12.13",
+  "numpy": "2.5.2",
+  "scipy": "1.18.0",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "modules": {
+   "sha256": {
+    "cc_a1_fixed_sequence.py": "98614a513f85d544853ec1aa417f3e65951e2c72bd90020643407a936ff36a82",
+    "cc_a2_real_task_gain.py": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+    "cc_e1_joint_grid.py": "8f3ac2344b3f0d72d99e1f50faeae50125bad23446bdaa017bc9be517696d435",
+    "cc_e2_heterogeneity.py": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+    "cc_e2r_perseed.py": "d60448b0df43f423948831031044bb6bd0aef899318ff75191a364bfca3f69aa",
+    "cc_ladder_dp.py": "ce9fb7c3d94ca5d464848e225f045d0dc08a41e8953c9c2ac821959349cc8f47",
+    "cc_risk_control.py": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+    "cc_s17_frontier_gap.py": "4080ff2379b67fd7db22ec64610bebbfeb9a43f7868c2131ad0fe2481098a715",
+    "cc_s22_cost_table.py": "fcee4450b720c6bc7db8ddacc3ec63aae7c5102d3fb73bb08f7548cae26bfe76",
+    "cc_s6_early_deferral.py": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+    "cc_s7_cost_diagnostics.py": "32a852af29ebf9ec5b7c677e61bda9cbf150f19bfb2367dc5ec588c077ab2290"
+   },
+   "imported_project_modules": [
+    "cc_a1_fixed_sequence.py",
+    "cc_a2_real_task_gain.py",
+    "cc_e1_joint_grid.py",
+    "cc_e2_heterogeneity.py",
+    "cc_e2r_perseed.py",
+    "cc_ladder_dp.py",
+    "cc_risk_control.py",
+    "cc_s17_frontier_gap.py",
+    "cc_s22_cost_table.py",
+    "cc_s6_early_deferral.py",
+    "cc_s7_cost_diagnostics.py"
+   ]
+  },
+  "plan_file_sha256": {
+   "file": "06_audit_response_plan_v14.md",
+   "sha256": "bf9086b340f24971d1a17ad3c22854952034e120c660aeb65af67ca68aa87eaf",
+   "expected_final": "bf9086b340f24971d1a17ad3c22854952034e120c660aeb65af67ca68aa87eaf",
+   "match": true
+  },
+  "stored_file_sha256": {
+   "cc_s8_fs_levels_sb_ts.json": "f032da1f907560644078052f024eb3102da064f11302ea8e3a0345d271ecba2f",
+   "cc_a1_fixed_sequence_sb_ts.json": "71d5990b282badd4900b1bcf12d34d6236476151aaa8785a3f585a4fba398a8f"
+  },
+  "elapsed_sec": 0.37
+ },
+ "regression": {
+  "stored_values_sane": {
+   "checks": [
+    "stored level of fs_d54 = delta/54 and of primary = delta/18",
+    "S8 and A1 agree on n_cal and alpha for every seed",
+    "deployed calibration shots <= B (selection rule)",
+    "fixed policy: calibration and test shots both equal M; ladder: shots <= 1024"
+   ],
+   "n_deployments_checked": 200,
+   "tolerance": 1e-12,
+   "pass": true
+  },
+  "frozen_files_sha256": {
+   "before": {
+    "cc_s6_early_deferral.py": {
+     "sha256": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+     "expected_D21": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+     "match": true
+    },
+    "cc_e2_heterogeneity.py": {
+     "sha256": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+     "expected_D21": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+     "match": true
+    },
+    "cc_risk_control.py": {
+     "sha256": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+     "expected_D21": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+     "match": true
+    },
+    "cc_a2_real_task_gain.py": {
+     "sha256": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+     "expected_D21": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+     "match": true
+    }
+   },
+   "after": {
+    "cc_s6_early_deferral.py": {
+     "sha256": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+     "expected_D21": "d958406464197615c8f77141f71e658b19873613a9bfab9ea0263ac7e3c31cf9",
+     "match": true
+    },
+    "cc_e2_heterogeneity.py": {
+     "sha256": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+     "expected_D21": "c40f9c43e749b36525f32aa593e4385b62bb9aad13acdcd969248015eff8e165",
+     "match": true
+    },
+    "cc_risk_control.py": {
+     "sha256": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+     "expected_D21": "dd60b3edf6f87504b3742ff070f50647907bee3f153b1c33c3b603058d40789a",
+     "match": true
+    },
+    "cc_a2_real_task_gain.py": {
+     "sha256": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+     "expected_D21": "9fc65e300aba5c749bbf4e4b743135e6d990a11573b72126365eea93f8b3dd06",
+     "match": true
+    }
+   },
+   "all_equal_D21_before_and_after": true
+  }
+ },
+ "summary": {
+  "delta_over_3": {
+   "label": "delta/3 (main), per-chain delta/54",
+   "stored_source": "cc_s8_fs_levels_sb_ts.json per_seed[].procedures.fs_d54",
+   "by_budget": {
+    "64": {
+     "budget": 64,
+     "n_deployed": 20,
+     "undeployed_seeds": [],
+     "policy_counts": {
+      "M64": 20
+     },
+     "mean_cal_shots": 64.0,
+     "cal_shots": {
+      "median": 64.0,
+      "min": 64.0,
+      "max": 64.0
+     },
+     "mean_test_shots": 64.0,
+     "test_shots": {
+      "median": 64.0,
+      "min": 64.0,
+      "max": 64.0
+     },
+     "n_test_shots_above_B": 0,
+     "seeds_test_shots_above_B": [],
+     "max_excess_ratio": null,
+     "max_test_shots_over_B": 1.0,
+     "max_request_shots": {
+      "mean": 64.0,
+      "median": 64.0,
+      "min": 64.0,
+      "max": 64.0,
+      "counts": {
+       "64": 20
+      }
+     },
+     "n_ladder_deployed": 0
+    },
+    "128": {
+     "budget": 128,
+     "n_deployed": 20,
+     "undeployed_seeds": [],
+     "policy_counts": {
+      "M128": 14,
+      "M64": 6
+     },
+     "mean_cal_shots": 108.8,
+     "cal_shots": {
+      "median": 128.0,
+      "min": 64.0,
+      "max": 128.0
+     },
+     "mean_test_shots": 108.8,
+     "test_shots": {
+      "median": 128.0,
+      "min": 64.0,
+      "max": 128.0
+     },
+     "n_test_shots_above_B": 0,
+     "seeds_test_shots_above_B": [],
+     "max_excess_ratio": null,
+     "max_test_shots_over_B": 1.0,
+     "max_request_shots": {
+      "mean": 108.8,
+      "median": 128.0,
+      "min": 64.0,
+      "max": 128.0,
+      "counts": {
+       "128": 14,
+       "64": 6
+      }
+     },
+     "n_ladder_deployed": 0
+    },
+    "256": {
+     "budget": 256,
+     "n_deployed": 20,
+     "undeployed_seeds": [],
+     "policy_counts": {
+      "M256": 4,
+      "ladder": 9,
+      "M128": 2,
+      "M64": 5
+     },
+     "mean_cal_shots": 177.04746666666668,
+     "cal_shots": {
+      "median": 215.97866666666667,
+      "min": 64.0,
+      "max": 256.0
+     },
+     "mean_test_shots": 178.9664,
+     "test_shots": {
+      "median": 219.552,
+      "min": 64.0,
+      "max": 256.0
+     },
+     "n_test_shots_above_B": 0,
+     "seeds_test_shots_above_B": [],
+     "max_excess_ratio": null,
+     "max_test_shots_over_B": 1.0,
+     "max_request_shots": {
+      "mean": 540.8,
+      "median": 256.0,
+      "min": 64.0,
+      "max": 1024.0,
+      "counts": {
+       "256": 4,
+       "1024": 9,
+       "128": 2,
+       "64": 5
+      }
+     },
+     "n_ladder_deployed": 9
+    },
+    "512": {
+     "budget": 512,
+     "n_deployed": 20,
+     "undeployed_seeds": [],
+     "policy_counts": {
+      "M256": 4,
+      "ladder": 7,
+      "M128": 2,
+      "M512": 5,
+      "M64": 2
+     },
+     "mean_cal_shots": 284.9216,
+     "cal_shots": {
+      "median": 256.0,
+      "min": 64.0,
+      "max": 512.0
+     },
+     "mean_test_shots": 287.5904,
+     "test_shots": {
+      "median": 256.0,
+      "min": 64.0,
+      "max": 512.0
+     },
+     "n_test_shots_above_B": 0,
+     "seeds_test_shots_above_B": [],
+     "max_excess_ratio": null,
+     "max_test_shots_over_B": 1.0,
+     "max_request_shots": {
+      "mean": 556.8,
+      "median": 512.0,
+      "min": 64.0,
+      "max": 1024.0,
+      "counts": {
+       "256": 4,
+       "1024": 7,
+       "128": 2,
+       "512": 5,
+       "64": 2
+      }
+     },
+     "n_ladder_deployed": 7
+    },
+    "1024": {
+     "budget": 1024,
+     "n_deployed": 20,
+     "undeployed_seeds": [],
+     "policy_counts": {
+      "M1024": 5,
+      "M256": 2,
+      "ladder": 5,
+      "M128": 2,
+      "M512": 4,
+      "M64": 2
+     },
+     "mean_cal_shots": 459.6672,
+     "cal_shots": {
+      "median": 258.41066666666666,
+      "min": 64.0,
+      "max": 1024.0
+     },
+     "mean_test_shots": 463.2224,
+     "test_shots": {
+      "median": 268.0,
+      "min": 64.0,
+      "max": 1024.0
+     },
+     "n_test_shots_above_B": 0,
+     "seeds_test_shots_above_B": [],
+     "max_excess_ratio": null,
+     "max_test_shots_over_B": 1.0,
+     "max_request_shots": {
+      "mean": 659.2,
+      "median": 768.0,
+      "min": 64.0,
+      "max": 1024.0,
+      "counts": {
+       "1024": 10,
+       "256": 2,
+       "128": 2,
+       "512": 4,
+       "64": 2
+      }
+     },
+     "n_ladder_deployed": 5
+    }
+   },
+   "calibration_cost": {
+    "definition": "n_cal x 1024 shots (one 1024-shot record per calibration input shared by all configurations; a 'would suffice' count, the experiment drew a fresh stream per policy); per seed divided by the mean test shots of that seed's B = 256 deployed configuration; mean of the per-seed values",
+    "per_seed_unit": "deployment requests",
+    "n_cal_values": [
+     1500
+    ],
+    "calibration_record_shots_values": [
+     1536000
+    ],
+    "n_seeds_converted": 20,
+    "seeds_without_B256_deployment": [],
+    "request_equivalent": {
+     "mean": 11636.813573439093,
+     "median": 7000.9370636744125,
+     "min": 6000.0,
+     "max": 24000.0
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 256.0,
+      "deployment_request_equivalent": 6000.0
+     },
+     {
+      "seed": 1,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 256.0,
+      "deployment_request_equivalent": 6000.0
+     },
+     {
+      "seed": 2,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 256.0,
+      "deployment_request_equivalent": 6000.0
+     },
+     {
+      "seed": 3,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 250.24,
+      "deployment_request_equivalent": 6138.107416879795
+     },
+     {
+      "seed": 4,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 232.256,
+      "deployment_request_equivalent": 6613.392119041058
+     },
+     {
+      "seed": 5,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 128.0,
+      "deployment_request_equivalent": 12000.0
+     },
+     {
+      "seed": 6,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 252.352,
+      "deployment_request_equivalent": 6086.735987826528
+     },
+     {
+      "seed": 7,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 256.0,
+      "deployment_request_equivalent": 6000.0
+     },
+     {
+      "seed": 8,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 234.624,
+      "deployment_request_equivalent": 6546.644844517185
+     },
+     {
+      "seed": 9,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 230.592,
+      "deployment_request_equivalent": 6661.115736885928
+     },
+     {
+      "seed": 10,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 138.944,
+      "deployment_request_equivalent": 11054.813450023032
+     },
+     {
+      "seed": 11,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 64.0,
+      "deployment_request_equivalent": 24000.0
+     },
+     {
+      "seed": 12,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 225.344,
+      "deployment_request_equivalent": 6816.245384833855
+     },
+     {
+      "seed": 13,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 64.0,
+      "deployment_request_equivalent": 24000.0
+     },
+     {
+      "seed": 14,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 64.0,
+      "deployment_request_equivalent": 24000.0
+     },
+     {
+      "seed": 15,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 128.0,
+      "deployment_request_equivalent": 12000.0
+     },
+     {
+      "seed": 16,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 213.76,
+      "deployment_request_equivalent": 7185.62874251497
+     },
+     {
+      "seed": 17,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 64.0,
+      "deployment_request_equivalent": 24000.0
+     },
+     {
+      "seed": 18,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 201.216,
+      "deployment_request_equivalent": 7633.587786259542
+     },
+     {
+      "seed": 19,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 64.0,
+      "deployment_request_equivalent": 24000.0
+     }
+    ]
+   }
+  },
+  "nominal": {
+   "label": "delta (nominal), per-chain delta/18",
+   "stored_source": "cc_a1_fixed_sequence_sb_ts.json per_seed[].procedures.primary",
+   "by_budget": {
+    "64": {
+     "budget": 64,
+     "n_deployed": 20,
+     "undeployed_seeds": [],
+     "policy_counts": {
+      "M64": 20
+     },
+     "mean_cal_shots": 64.0,
+     "cal_shots": {
+      "median": 64.0,
+      "min": 64.0,
+      "max": 64.0
+     },
+     "mean_test_shots": 64.0,
+     "test_shots": {
+      "median": 64.0,
+      "min": 64.0,
+      "max": 64.0
+     },
+     "n_test_shots_above_B": 0,
+     "seeds_test_shots_above_B": [],
+     "max_excess_ratio": null,
+     "max_test_shots_over_B": 1.0,
+     "max_request_shots": {
+      "mean": 64.0,
+      "median": 64.0,
+      "min": 64.0,
+      "max": 64.0,
+      "counts": {
+       "64": 20
+      }
+     },
+     "n_ladder_deployed": 0
+    },
+    "128": {
+     "budget": 128,
+     "n_deployed": 20,
+     "undeployed_seeds": [],
+     "policy_counts": {
+      "M128": 12,
+      "M64": 8
+     },
+     "mean_cal_shots": 102.4,
+     "cal_shots": {
+      "median": 128.0,
+      "min": 64.0,
+      "max": 128.0
+     },
+     "mean_test_shots": 102.4,
+     "test_shots": {
+      "median": 128.0,
+      "min": 64.0,
+      "max": 128.0
+     },
+     "n_test_shots_above_B": 0,
+     "seeds_test_shots_above_B": [],
+     "max_excess_ratio": null,
+     "max_test_shots_over_B": 1.0,
+     "max_request_shots": {
+      "mean": 102.4,
+      "median": 128.0,
+      "min": 64.0,
+      "max": 128.0,
+      "counts": {
+       "128": 12,
+       "64": 8
+      }
+     },
+     "n_ladder_deployed": 0
+    },
+    "256": {
+     "budget": 256,
+     "n_deployed": 20,
+     "undeployed_seeds": [],
+     "policy_counts": {
+      "ladder": 7,
+      "M256": 6,
+      "M128": 3,
+      "M64": 4
+     },
+     "mean_cal_shots": 180.04053333333331,
+     "cal_shots": {
+      "median": 210.92266666666666,
+      "min": 64.0,
+      "max": 256.0
+     },
+     "mean_test_shots": 180.8192,
+     "test_shots": {
+      "median": 217.05599999999998,
+      "min": 64.0,
+      "max": 256.0
+     },
+     "n_test_shots_above_B": 0,
+     "seeds_test_shots_above_B": [],
+     "max_excess_ratio": null,
+     "max_test_shots_over_B": 1.0,
+     "max_request_shots": {
+      "mean": 467.2,
+      "median": 256.0,
+      "min": 64.0,
+      "max": 1024.0,
+      "counts": {
+       "1024": 7,
+       "256": 6,
+       "128": 3,
+       "64": 4
+      }
+     },
+     "n_ladder_deployed": 7
+    },
+    "512": {
+     "budget": 512,
+     "n_deployed": 20,
+     "undeployed_seeds": [],
+     "policy_counts": {
+      "ladder": 7,
+      "M512": 5,
+      "M256": 4,
+      "M128": 1,
+      "M64": 3
+     },
+     "mean_cal_shots": 277.60853333333336,
+     "cal_shots": {
+      "median": 256.0,
+      "min": 64.0,
+      "max": 512.0
+     },
+     "mean_test_shots": 279.8656,
+     "test_shots": {
+      "median": 256.0,
+      "min": 64.0,
+      "max": 512.0
+     },
+     "n_test_shots_above_B": 0,
+     "seeds_test_shots_above_B": [],
+     "max_excess_ratio": null,
+     "max_test_shots_over_B": 1.0,
+     "max_request_shots": {
+      "mean": 553.6,
+      "median": 512.0,
+      "min": 64.0,
+      "max": 1024.0,
+      "counts": {
+       "1024": 7,
+       "512": 5,
+       "256": 4,
+       "128": 1,
+       "64": 3
+      }
+     },
+     "n_ladder_deployed": 7
+    },
+    "1024": {
+     "budget": 1024,
+     "n_deployed": 20,
+     "undeployed_seeds": [],
+     "policy_counts": {
+      "ladder": 6,
+      "M1024": 4,
+      "M256": 3,
+      "M128": 1,
+      "M512": 3,
+      "M64": 3
+     },
+     "mean_cal_shots": 409.64266666666674,
+     "cal_shots": {
+      "median": 256.0,
+      "min": 64.0,
+      "max": 1024.0
+     },
+     "mean_test_shots": 411.87199999999996,
+     "test_shots": {
+      "median": 256.0,
+      "min": 64.0,
+      "max": 1024.0
+     },
+     "n_test_shots_above_B": 0,
+     "seeds_test_shots_above_B": [],
+     "max_excess_ratio": null,
+     "max_test_shots_over_B": 1.0,
+     "max_request_shots": {
+      "mean": 643.2,
+      "median": 768.0,
+      "min": 64.0,
+      "max": 1024.0,
+      "counts": {
+       "1024": 10,
+       "256": 3,
+       "128": 1,
+       "512": 3,
+       "64": 3
+      }
+     },
+     "n_ladder_deployed": 6
+    }
+   },
+   "calibration_cost": {
+    "definition": "n_cal x 1024 shots (one 1024-shot record per calibration input shared by all configurations; a 'would suffice' count, the experiment drew a fresh stream per policy); per seed divided by the mean test shots of that seed's B = 256 deployed configuration; mean of the per-seed values",
+    "per_seed_unit": "deployment requests",
+    "n_cal_values": [
+     1500
+    ],
+    "calibration_record_shots_values": [
+     1536000
+    ],
+    "n_seeds_converted": 20,
+    "seeds_without_B256_deployment": [],
+    "request_equivalent": {
+     "mean": 11129.871571996917,
+     "median": 7083.111431346136,
+     "min": 6000.0,
+     "max": 24000.0
+    },
+    "per_seed": [
+     {
+      "seed": 0,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 233.344,
+      "deployment_request_equivalent": 6582.5562260010975
+     },
+     {
+      "seed": 1,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 256.0,
+      "deployment_request_equivalent": 6000.0
+     },
+     {
+      "seed": 2,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 256.0,
+      "deployment_request_equivalent": 6000.0
+     },
+     {
+      "seed": 3,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 242.816,
+      "deployment_request_equivalent": 6325.77754348972
+     },
+     {
+      "seed": 4,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 226.24,
+      "deployment_request_equivalent": 6789.250353606789
+     },
+     {
+      "seed": 5,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 128.0,
+      "deployment_request_equivalent": 12000.0
+     },
+     {
+      "seed": 6,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 256.0,
+      "deployment_request_equivalent": 6000.0
+     },
+     {
+      "seed": 7,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 128.0,
+      "deployment_request_equivalent": 12000.0
+     },
+     {
+      "seed": 8,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 223.68,
+      "deployment_request_equivalent": 6866.9527896995705
+     },
+     {
+      "seed": 9,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 256.0,
+      "deployment_request_equivalent": 6000.0
+     },
+     {
+      "seed": 10,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 128.0,
+      "deployment_request_equivalent": 12000.0
+     },
+     {
+      "seed": 11,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 64.0,
+      "deployment_request_equivalent": 24000.0
+     },
+     {
+      "seed": 12,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 128.0,
+      "deployment_request_equivalent": 12000.0
+     },
+     {
+      "seed": 13,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 64.0,
+      "deployment_request_equivalent": 24000.0
+     },
+     {
+      "seed": 14,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 64.0,
+      "deployment_request_equivalent": 24000.0
+     },
+     {
+      "seed": 15,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 175.872,
+      "deployment_request_equivalent": 8733.62445414847
+     },
+     {
+      "seed": 16,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 256.0,
+      "deployment_request_equivalent": 6000.0
+     },
+     {
+      "seed": 17,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 210.432,
+      "deployment_request_equivalent": 7299.270072992701
+     },
+     {
+      "seed": 18,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 256.0,
+      "deployment_request_equivalent": 6000.0
+     },
+     {
+      "seed": 19,
+      "n_cal": 1500,
+      "calibration_record_shots": 1536000,
+      "test_shots_B256_deployed": 64.0,
+      "deployment_request_equivalent": 24000.0
+     }
+    ]
+   }
+  }
+ }
+}
